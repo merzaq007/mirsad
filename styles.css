@@ -152,3 +152,9 @@ body{font-size:15px}
 @media(max-width:880px){.app-footer{inset-inline-start:76px;gap:10px}}
 @media(max-width:660px){.app-footer{inset-inline-start:0;height:36px;gap:8px;padding:0 12px}.app-footer-brand{display:none}.app-footer-author{font-size:10px}.app-footer-author strong{font-size:11px}.app-footer-wa span{display:none}.app-footer-wa{padding:4px 8px}}
 @media print{.app-footer{display:none!important}}
+
+
+/* ============================================================
+   WHATSAPP FLOATING BUTTON — أيقونة واتساب عائمة
+   ============================================================ */
+.wa-fab{position:fixed;inset-inline-end:22px;bottom:60px;z-index:200;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#25d366,#1da851);box-shadow:0 4px 20px #25d36650;color:#fff;text-decoration:none;transition:transform .22s,box-shadow .22s}.wa-fab:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 8px 28px #25d36670}.wa-fab svg{width:28px;height:28px}@media print{.wa-fab{display:none!important}}
