@@ -137,3 +137,18 @@ body{font-size:15px}
   .stat-value{font-size:28px}
   .page-heading h1{font-size:24px}
 }
+
+
+/* ============================================================
+   FOOTER REDESIGN — تحسين الفوتر
+   ============================================================ */
+.app-footer{position:fixed;inset-inline-start:258px;bottom:0;inset-inline-end:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:14px;height:40px;padding:0 24px;border-top:1px solid #1f3447;background:linear-gradient(90deg,#07121ef7,#0a1a28f7);backdrop-filter:blur(12px);transition:inset-inline-start .22s ease}
+.app-footer-brand{color:#3a6a7e;font:700 10px Manrope,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.app-footer-sep{color:#1e3344;font-size:14px}
+.app-footer-author{color:#7fafc2;font-size:11px;white-space:nowrap}.app-footer-author strong{color:#a8d8ea;font-weight:700;font-size:12px}
+.app-footer-wa{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid #1a4d2e;border-radius:20px;background:#0d2b1a;color:#4cd964;font-size:10px;font-weight:600;text-decoration:none;transition:.18s;white-space:nowrap}.app-footer-wa:hover{background:#143d24;border-color:#2a7a44;color:#6ee87a;transform:translateY(-1px)}
+.app-footer-wa svg{flex:none}
+.is-collapsed .app-footer{inset-inline-start:76px}
+@media(max-width:880px){.app-footer{inset-inline-start:76px;gap:10px}}
+@media(max-width:660px){.app-footer{inset-inline-start:0;height:36px;gap:8px;padding:0 12px}.app-footer-brand{display:none}.app-footer-author{font-size:10px}.app-footer-author strong{font-size:11px}.app-footer-wa span{display:none}.app-footer-wa{padding:4px 8px}}
+@media print{.app-footer{display:none!important}}
