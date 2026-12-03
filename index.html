@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#081522" />
+  <meta name="description" content="MIRṢĀD — نموذج تجريبي تفاعلي لدورة اليقظة المعلوماتية في المكتبات ومراكز الأرشيف." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MIRṢĀD | مرصد اليقظة المعلوماتية" />
+  <meta property="og:description" content="نموذج تجريبي تفاعلي لدورة اليقظة المعلوماتية — من الإشارة الأولى إلى التنبيه والتوصية." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_DZ" />
+
+  <title>MIRṢĀD | مرصد اليقظة المعلوماتية</title>
+
+  <!-- Favicon: inline SVG MIRṢĀD brand mark (radar/eye) -->
+  <link rel="icon" href="brand-mark.svg" type="image/svg+xml" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <header class="dialog-header">
+        <div>
+          <span class="eyebrow" id="dialogEyebrow">MIRṢĀD · DEMO</span>
+          <h2 id="dialogTitle"></h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">×</button>
+      </header>
+      <div class="dialog-body" id="dialogBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="app-footer">
+    <span>تصميم وتطوير: <strong>عبد الرزاق بوضلعة</strong></span>
+    <span class="app-footer-sep">·</span>
+    <span>MIRṢĀD © 2026</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

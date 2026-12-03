@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="14" fill="#081522"/>
+  <!-- outer ring -->
+  <circle cx="24" cy="24" r="17" stroke="#50d6e7" stroke-width="1.5" stroke-opacity="0.35"/>
+  <!-- mid ring -->
+  <circle cx="24" cy="24" r="11" stroke="#50d6e7" stroke-width="1.5" stroke-opacity="0.55"/>
+  <!-- inner ring -->
+  <circle cx="24" cy="24" r="5.5" stroke="#50d6e7" stroke-width="1.5"/>
+  <!-- center dot -->
+  <circle cx="24" cy="24" r="1.8" fill="#50d6e7"/>
+  <!-- sweep line -->
+  <path d="M24 24 L38.5 9.5" stroke="#50d6e7" stroke-width="2" stroke-linecap="round" stroke-opacity="0.75"/>
+  <!-- tick marks -->
+  <path d="M24 7v3M24 38v3M7 24h3M38 24h3" stroke="#50d6e7" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+</svg>
