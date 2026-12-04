@@ -73,7 +73,15 @@ const I = {
     priorityHigh:'عالية',priorityMedium:'متوسطة',priorityLow:'منخفضة',
     // Domains
     domainsTitle:'مجالات اليقظة',domainsSub:'تعريف المجالات الموضوعية التي تُنظَّم تحتها الاحتياجات والمصادر.',
-    addDomain:'إضافة مجال',domainName:'اسم المجال',domainDesc:'وصف المجال',domainColor:'لون المجال',
+    addDomain:'إضافة مجال',editDomain:'تعديل المجال',domainName:'اسم المجال',domainDesc:'وصف المجال',domainColor:'لون المجال',
+    domainNameRequired:'اسم المجال مطلوب (بالعربية)',domainNamePlaceholder:'مثال: الحفظ الرقمي',
+    domainDescPlaceholder:'وصف موجز للمجال الموضوعي',
+    confirmDeleteDomain:'هل تريد حذف المجال "{name}"؟',
+    domainHasLinks:'المجال مرتبط بـ {needs} احتياج و{sources} مصدر و{items} مادة. سيتم إزالة هذه الارتباطات.',
+    manageDomainsList:'جدول المجالات مع خيارات الإدارة',
+    domainsOverview:'نظرة عامة على المجالات',
+    domainStatistics:'إحصائيات ومعلومات تفصيلية',
+    list:'قائمة',cards:'بطاقات',
     // Profiles
     profilesTitle:'ملفات الاهتمام',profilesSub:'تفصيل أسئلة اليقظة ومعايير المتابعة لكل احتياج.',
     addProfile:'إضافة ملف اهتمام',profileNeed:'الاحتياج المرتبط',
@@ -737,8 +745,9 @@ function makeSeed() {
     version:4,
     language:'ar',
     page:'overview',
+    subPage:null,
     collapsed:false,
-    collapsedSections:['sources-section','publication-section','evaluation-section'],
+    collapsedSections:['needs-section','sources-section','monitoring-section','alerts-section','publication-section','evaluation-section'],
     notice:true,
     globalSearch:'',
     selectedRecord:null,
@@ -748,7 +757,8 @@ function makeSeed() {
     filters:{
       q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false,
       needId:'all',domainId:'all',sourceType:'all',sourceStatus:'all',sourceDomain:'all',
-      alertStatus:'all',alertType:'all',distGroup:'all'
+      alertStatus:'all',alertType:'all',distGroup:'all',
+      needsSearch:'',needsPriority:'all',needsDomain:'all'
     },
     demo:null,
     logs:[]
@@ -977,14 +987,15 @@ function statusLabel(s) {
 }
 
 // ============================================================
-// SETPAGE — التوجيه
+// SETPAGE — التوجيه (SPA Routing)
 // ============================================================
-function setPage(pageKey) {
+function setPage(pageKey, subPageKey) {
   state.page = pageKey;
+  state.subPage = subPageKey || null;
   state.selectedIds = [];
   state.mobileOpen = false;
   save();
-  render();
+  renderPage();
   // Update bottom nav active state
   document.querySelectorAll('.bottom-nav-item[data-nav]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.nav === pageKey);
@@ -1100,6 +1111,13 @@ function renderShell() {
               <small>${esc(formatDate(a.createdAt))}</small>
             </button>`).join('') || `<div style="padding:12px;text-align:center;color:var(--text-muted);font-size:11px">${esc(t('noNotifications'))}</div>`}
         </div>
+      </div>
+      <button class="icon-btn" type="button" data-action="toggle-profile" aria-label="${esc(t('profile'))}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+      </button>
+      <div class="profile-menu-header" id="profileMenuHeader" hidden>
+        <button type="button" data-action="export-data">${icon('download')} ${esc(t('exportData'))}</button>
+        <button type="button" data-action="reset-data">${icon('refresh')} ${esc(t('resetData'))}</button>
       </div>
       <button class="primary-button" type="button" data-action="start-demo" style="gap:6px">
         ${icon('play')}<span>${esc(t('startDemo'))}</span>
@@ -1300,27 +1318,69 @@ function renderCycle() {
 // NEEDS LIST — قائمة الاحتياجات المعلوماتية
 // ============================================================
 function renderNeedsList() {
-  const needs = state.needs;
+  // Initialize filters for needs if not exist
+  if (!state.filters.needsPriority) state.filters.needsPriority = 'all';
+  if (!state.filters.needsDomain) state.filters.needsDomain = 'all';
+  if (!state.filters.needsSearch) state.filters.needsSearch = '';
+
+  let needs = [...state.needs];
   const domains = state.domains;
-  const needRows = needs.map(n=>{
+
+  // Apply text search filter (searches in title and description)
+  const searchTerm = state.filters.needsSearch.toLowerCase();
+  if (searchTerm) {
+    needs = needs.filter(n => 
+      tl(n.title).toLowerCase().includes(searchTerm) ||
+      tl(n.description).toLowerCase().includes(searchTerm)
+    );
+  }
+
+  // Apply priority filter
+  if (state.filters.needsPriority !== 'all') {
+    needs = needs.filter(n => n.priority === state.filters.needsPriority);
+  }
+
+  // Apply domain filter
+  if (state.filters.needsDomain !== 'all') {
+    needs = needs.filter(n => n.domainIds && n.domainIds.includes(state.filters.needsDomain));
+  }
+
+  // Build table rows
+  const needRows = needs.map(n => {
     const cov = computeCoverage(n.id);
-    const domain = domains.find(d=>n.domainIds&&n.domainIds.includes(d.id));
-    const covLabel = cov.status==='full'?t('coverageFull'):cov.status==='partial'?t('coveragePartial'):t('coverageNone');
+    const domain = domains.find(d => n.domainIds && n.domainIds.includes(d.id));
+    const covLabel = cov.status === 'full' ? t('coverageFull') : 
+                     cov.status === 'partial' ? t('coveragePartial') : 
+                     t('coverageNone');
+    
+    // Determine priority color
+    const priorityColor = n.priority === 'عالية' || n.priority === 'High' || n.priority === 'Élevée' ? '#DC2626' :
+                         n.priority === 'متوسطة' || n.priority === 'Medium' || n.priority === 'Moyenne' ? '#D97706' :
+                         '#64748B';
+
     return `<tr>
       <td>
         <div style="font-weight:600;color:var(--text-primary)">${esc(tl(n.title))}</div>
         <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${esc(tl(n.responsible))}</div>
       </td>
-      <td>${priorityBadge(n.priority)}</td>
-      <td>${domain?`<span class="tag" style="border-color:${domain.color}30;color:${domain.color}">${esc(tl(domain.name))}</span>`:'—'}</td>
+      <td style="text-align:center">
+        <span style="display:inline-block;padding:4px 8px;background:${priorityColor}20;color:${priorityColor};border-radius:4px;font-size:11px;font-weight:600">
+          ${esc(n.priority)}
+        </span>
+      </td>
+      <td>
+        ${domain ? `<span class="tag" style="border-color:${domain.color}30;color:${domain.color}">${esc(tl(domain.name))}</span>` : '—'}
+      </td>
       <td>
         <div class="coverage-bar-track"><div class="coverage-bar-fill ${cov.status}" style="width:${cov.percent}%"></div></div>
-        <div class="coverage-pct">${num(cov.percent)}% · ${esc(covLabel)}</div>
+        <div class="coverage-pct" style="font-size:10px;color:var(--text-muted);margin-top:2px">${num(cov.percent)}% · ${esc(covLabel)}</div>
       </td>
-      <td style="font-size:11px;color:var(--text-muted)">${esc(formatDate(n.createdAt,true))}</td>
-      <td>${n.synthetic?simBadge():''}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${esc(formatDate(n.createdAt, true))}</td>
+      <td style="text-align:center">
+        ${n.synthetic ? `<span class="simulated-badge">${esc(t('simulatedData'))}</span>` : ''}
+      </td>
       <td>
-        <div style="display:flex;gap:4px">
+        <div style="display:flex;gap:4px;justify-content:flex-end">
           <button class="quiet-button" type="button" data-open-need="${esc(n.id)}" style="font-size:11px">${esc(t('details'))}</button>
         </div>
       </td>
@@ -1340,20 +1400,68 @@ function renderNeedsList() {
   </div>
 
   <div class="panel">
+    <!-- Filters Row -->
+    <div class="filter-row" style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+      <input 
+        type="search" 
+        placeholder="${esc(t('search'))}" 
+        value="${esc(state.filters.needsSearch)}" 
+        data-filter="needsSearch" 
+        style="min-width:200px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px"
+        aria-label="${esc(t('search'))}"
+      />
+      <select 
+        data-filter="needsPriority" 
+        style="min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px"
+        aria-label="${esc(t('needPriority'))}"
+      >
+        <option value="all">${esc(t('all'))}</option>
+        <option value="عالية" ${state.filters.needsPriority === 'عالية' ? 'selected' : ''}>${esc(t('priorityHigh'))}</option>
+        <option value="متوسطة" ${state.filters.needsPriority === 'متوسطة' ? 'selected' : ''}>${esc(t('priorityMedium'))}</option>
+        <option value="منخفضة" ${state.filters.needsPriority === 'منخفضة' ? 'selected' : ''}>${esc(t('priorityLow'))}</option>
+      </select>
+      <select 
+        data-filter="needsDomain" 
+        style="min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px"
+        aria-label="${esc(t('needDomain'))}"
+      >
+        <option value="all">${esc(t('all'))}</option>
+        ${domains.map(d => `<option value="${esc(d.id)}" ${state.filters.needsDomain === d.id ? 'selected' : ''}>${esc(tl(d.name))}</option>`).join('')}
+      </select>
+      <button 
+        class="quiet-button" 
+        type="button" 
+        data-action="reset-needs-filters" 
+        style="font-size:11px"
+      >
+        ${esc(t('resetFilters'))}
+      </button>
+    </div>
+
+    <!-- Results Count -->
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">
+      ${esc(t('selected'))}: <strong>${num(needs.length)}</strong> من <strong>${num(state.needs.length)}</strong>
+    </div>
+
+    <!-- Table -->
     <div style="overflow-x:auto">
       <table class="data-table">
         <thead>
           <tr>
             <th>${esc(t('needTitle'))}</th>
-            <th>${esc(t('needPriority'))}</th>
-            <th>${esc(t('needDomain'))}</th>
-            <th>${esc(t('needCoverage'))}</th>
-            <th>${esc(t('date'))}</th>
-            <th></th>
-            <th></th>
+            <th style="text-align:center;min-width:100px">${esc(t('needPriority'))}</th>
+            <th style="min-width:140px">${esc(t('needDomain'))}</th>
+            <th style="min-width:160px">${esc(t('needCoverage'))}</th>
+            <th style="min-width:100px">${esc(t('date'))}</th>
+            <th style="text-align:center;width:140px"></th>
+            <th style="width:100px"></th>
           </tr>
         </thead>
-        <tbody>${needRows||`<tr><td colspan="7"><div class="empty-state"><p>لا توجد احتياجات مسجلة بعد</p></div></td></tr>`}</tbody>
+        <tbody>
+          ${needs.length > 0 
+            ? needRows 
+            : `<tr><td colspan="7"><div class="empty-state"><p>${esc(t('noRecords'))}</p><p style="font-size:11px;color:var(--text-muted)">${esc(t('noRecordsSub'))}</p></div></td></tr>`}
+        </tbody>
       </table>
     </div>
   </div>`;
@@ -1363,19 +1471,63 @@ function renderNeedsList() {
 // DOMAINS — مجالات اليقظة
 // ============================================================
 function renderDomains() {
+  // جدول المجالات مع أزرار التعديل والحذف
+  const domainRows = state.domains.map(d=>{
+    const count = state.items.filter(r=>r.domainId===d.id).length;
+    const needsCount = state.needs.filter(n=>n.domainIds&&n.domainIds.includes(d.id)).length;
+    const sourcesCount = state.sources.filter(s=>s.domainIds&&s.domainIds.includes(d.id)).length;
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:16px;height:16px;border-radius:50%;background:${d.color};flex:none"></span>
+          <div>
+            <div style="font-weight:600;color:var(--text-primary);font-size:13px">${esc(tl(d.name))}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${esc(tl(d.description)||t('noDescription')).substring(0,60)}${tl(d.description).length>60?'…':''}</div>
+          </div>
+        </div>
+      </td>
+      <td style="text-align:center">${d.synthetic?simBadge():''}</td>
+      <td style="text-align:center;font-weight:600">${num(needsCount)}</td>
+      <td style="text-align:center;font-weight:600">${num(sourcesCount)}</td>
+      <td style="text-align:center;font-weight:600">${num(count)}</td>
+      <td style="text-align:center">
+        <button class="icon-button" type="button" data-action="edit-domain" data-id="${esc(d.id)}" title="${esc(t('edit'))}">${icon('edit')}</button>
+        <button class="icon-button" type="button" data-action="delete-domain" data-id="${esc(d.id)}" title="${esc(t('delete'))}" style="color:var(--red)">${icon('trash')}</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // بطاقات المجالات مع إحصائيات
   const domCards = state.domains.map(d=>{
     const count = state.items.filter(r=>r.domainId===d.id).length;
     const needsCount = state.needs.filter(n=>n.domainIds&&n.domainIds.includes(d.id)).length;
+    const sourcesCount = state.sources.filter(s=>s.domainIds&&s.domainIds.includes(d.id)).length;
     return `<div class="data-card" style="border-top:3px solid ${d.color}">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <span style="width:14px;height:14px;border-radius:50%;background:${d.color};flex:none"></span>
-        <strong style="font-size:14px;color:var(--accent-blue)">${esc(tl(d.name))}</strong>
-        ${d.synthetic?simBadge():''}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <span style="width:14px;height:14px;border-radius:50%;background:${d.color};flex:none"></span>
+          <strong style="font-size:14px;color:var(--accent-blue)">${esc(tl(d.name))}</strong>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${d.synthetic?simBadge():''}
+          <button class="icon-button" type="button" data-action="edit-domain" data-id="${esc(d.id)}" title="${esc(t('edit'))}">${icon('edit')}</button>
+          <button class="icon-button" type="button" data-action="delete-domain" data-id="${esc(d.id)}" title="${esc(t('delete'))}" style="color:var(--red)">${icon('trash')}</button>
+        </div>
       </div>
-      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">${esc(tl(d.description)||t('noDescription'))}</p>
-      <div style="display:flex;gap:12px;font-size:11px;color:var(--text-muted)">
-        <span>${esc(t('kpiItems'))}: <strong style="color:var(--text-primary)">${num(count)}</strong></span>
-        <span>${esc(t('needsTitle'))}: <strong style="color:var(--text-primary)">${num(needsCount)}</strong></span>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;min-height:32px">${esc(tl(d.description)||t('noDescription'))}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--border-light)">
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--accent-blue)">${num(needsCount)}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${esc(t('needsTitle'))}</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--accent-teal)">${num(sourcesCount)}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${esc(t('sourcesTitle'))}</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--text-primary)">${num(count)}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${esc(t('kpiItems'))}</div>
+        </div>
       </div>
     </div>`;
   }).join('');
@@ -1391,11 +1543,53 @@ function renderDomains() {
       <button class="primary-button" type="button" data-action="new-domain">${icon('plus')} ${esc(t('addDomain'))}</button>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-    ${domCards}
+  
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head">
+      <div>
+        <span class="panel-kicker">${esc(t('list'))}</span>
+        <h2>${esc(t('domainsTitle'))}</h2>
+        <p>${esc(t('manageDomainsList'))}</p>
+      </div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>${esc(t('domainName'))}</th>
+          <th style="text-align:center;width:100px">${esc(t('status'))}</th>
+          <th style="text-align:center;width:80px">${esc(t('needsTitle'))}</th>
+          <th style="text-align:center;width:80px">${esc(t('sourcesTitle'))}</th>
+          <th style="text-align:center;width:80px">${esc(t('kpiItems'))}</th>
+          <th style="text-align:center;width:100px">${esc(t('actions'))}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${domainRows}
+      </tbody>
+    </table>
   </div>
-  <div class="panel" style="margin-top:16px">
-    <div class="panel-head"><div><span class="panel-kicker">خريطة</span><h2>${esc(t('dsmTitle'))}</h2><p>${esc(t('dsmSub'))}</p></div></div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head">
+      <div>
+        <span class="panel-kicker">${esc(t('cards'))}</span>
+        <h2>${esc(t('domainsOverview'))}</h2>
+        <p>${esc(t('domainStatistics'))}</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+      ${domCards}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <span class="panel-kicker">خريطة</span>
+        <h2>${esc(t('dsmTitle'))}</h2>
+        <p>${esc(t('dsmSub'))}</p>
+      </div>
+    </div>
     ${renderDSMTable()}
   </div>`;
 }
@@ -2271,7 +2465,10 @@ function openNeedDetail(needId) {
     <div style="font-size:11px;font-weight:600;color:var(--accent-blue);margin-bottom:8px">${esc(t('profilesTitle'))}</div>
     ${(profile.surveillanceQuestions||[]).map(q=>`<p style="font-size:12px;color:var(--text-muted);margin:0 0 6px">• ${esc(tl(q))}</p>`).join('')}
     ${(profile.keyTerms||[]).length?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${profile.keyTerms.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
-  </div>`:''}`;
+  </div>`:''}
+  <div class="form-actions" style="margin-top:16px">
+    <button class="primary-button" type="button" data-edit-need="${esc(n.id)}">${icon('edit')} ${esc(t('editNeed'))}</button>
+  </div>`;
   openDialog(tl(n.title), body);
 }
 
@@ -2467,10 +2664,11 @@ function attachPageEvents() {
 
   // Page-level interactions
   $('#pageRoot')?.addEventListener('click', e => {
-    const btn = e.target.closest('[data-nav],[data-open-item],[data-open-need],[data-toggle-save],[data-monitor],[data-change-status],[data-set-status],[data-accept-item],[data-archive-item],[data-ignore-item],[data-save-note],[data-create-alert],[data-alert-status],[data-open-report],[data-action],[data-select],[data-bulk-status],[data-filter],[data-topic-go],[data-dsm-click]');
+    const btn = e.target.closest('[data-nav],[data-open-item],[data-open-need],[data-edit-need],[data-toggle-save],[data-monitor],[data-change-status],[data-set-status],[data-accept-item],[data-archive-item],[data-ignore-item],[data-save-note],[data-create-alert],[data-alert-status],[data-open-report],[data-action],[data-select],[data-bulk-status],[data-filter],[data-topic-go],[data-dsm-click]');
     if (!btn) return;
     if (btn.dataset.openItem) { openItemDetail(btn.dataset.openItem); return; }
     if (btn.dataset.openNeed) { openNeedDetail(btn.dataset.openNeed); return; }
+    if (btn.dataset.editNeed) { openNeedForm(btn.dataset.editNeed); return; }
     if (btn.dataset.toggleSave) {
       const r=recordOf(btn.dataset.toggleSave); if(r){r.saved=!r.saved; save(); render();}
       return;
@@ -2517,6 +2715,7 @@ function attachPageEvents() {
       showToast(t('reportSaved')); return;
     }
     if (btn.dataset.action==='reset-filters') { state.filters={q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false,needId:'all',domainId:'all',sourceType:'all',sourceStatus:'all',sourceDomain:'all',alertStatus:'all',alertType:'all',distGroup:'all'}; save(); render(); return; }
+    if (btn.dataset.action==='reset-needs-filters') { state.filters.needsSearch=''; state.filters.needsPriority='all'; state.filters.needsDomain='all'; save(); render(); return; }
     if (btn.dataset.action==='export-csv') { exportCsv(); return; }
     if (btn.dataset.action==='export-kpis') { exportKpis(); return; }
     if (btn.dataset.action==='start-demo') { startDemo(); return; }
@@ -2532,7 +2731,7 @@ function attachPageEvents() {
   });
   $('#pageRoot')?.addEventListener('input', e=>{
     const el=e.target;
-    if (el.dataset.filter==='q') { state.filters.q=el.value; renderRecordRegion(); }
+    if (el.dataset.filter) { state.filters[el.dataset.filter]=el.value; save(); render(); }
   });
 }
 
@@ -2549,6 +2748,7 @@ document.addEventListener('click', e=>{
   }
   if (btn.dataset.action==='close-mobile') { state.mobileOpen=false; save(); render(); return; }
   if (btn.dataset.action==='toggle-notif') { const m=$('#notifMenu'); if(m) m.hidden=!m.hidden; return; }
+  if (btn.dataset.action==='toggle-profile') { const m=$('#profileMenuHeader'); if(m) m.hidden=!m.hidden; return; }
   if (btn.dataset.action==='start-demo') { startDemo(); return; }
   if (btn.dataset.action==='mark-all-read') { state.alerts.forEach(a=>{if(a.status==='new')a.status='investigating';}); save(); render(); return; }
   if (btn.dataset.toggle) { toggleSection(btn.dataset.toggle); return; }
@@ -2567,8 +2767,9 @@ $('#modalBackdrop')?.addEventListener('click', e=>{ if(e.target===$('#modalBackd
 document.addEventListener('input', e=>{
   if (e.target.id==='globalSearchInput') {
     state.globalSearch = e.target.value;
+    state.filters.q = state.globalSearch;
     if (state.page!=='records') setPage('records');
-    else { state.filters.q=state.globalSearch; renderRecordRegion(); }
+    else { renderRecordRegion(); }
   }
 });
 
@@ -2580,11 +2781,23 @@ document.addEventListener('change', e=>{
 function closeDropdowns() {
   const nm=$('#notifMenu'); if(nm) nm.hidden=true;
   const pm=$('#profileMenu'); if(pm) pm.hidden=true;
+  const pmh=$('#profileMenuHeader'); if(pmh) pmh.hidden=true;
 }
 
 function toggleSection(sectionId) {
-  const idx = state.collapsedSections.indexOf(sectionId);
-  if (idx>=0) state.collapsedSections.splice(idx,1); else state.collapsedSections.push(sectionId);
+  // Accordion behavior: only one section open at a time
+  // If clicking the currently open section, collapse it
+  // Otherwise, collapse all others and open the clicked one
+  const wasOpen = !state.collapsedSections.includes(sectionId);
+  if (wasOpen) {
+    // Collapse this section
+    state.collapsedSections.push(sectionId);
+  } else {
+    // Collapse all sections except this one
+    state.collapsedSections = NAV_STRUCTURE
+      .map(s => s.id)
+      .filter(id => id !== sectionId);
+  }
   save(); renderShell(); renderPage();
 }
 
@@ -2622,52 +2835,173 @@ function exportKpis() {
 function openNeedForm(needId) {
   const n = needId ? needOf(needId) : null;
   const domainOpts = state.domains.map(d=>`<option value="${esc(d.id)}"${n&&n.domainIds&&n.domainIds.includes(d.id)?' selected':''}>${esc(tl(d.name))}</option>`).join('');
+  
   const body = `
   <div class="form-grid">
-    <div class="field full"><label>${esc(t('needTitle'))} *</label><input type="text" id="nf-title" value="${esc(n?tl(n.title):'')}" placeholder="عنوان الاحتياج…"></div>
-    <div class="field full"><label>${esc(t('needDesc'))}</label><textarea id="nf-desc">${esc(n?tl(n.description):'')}</textarea></div>
-    <div class="field"><label>${esc(t('needPriority'))} *</label>
+    <!-- Title (multilingual - required) -->
+    <div class="field full">
+      <label>${esc(t('needTitle'))} (عربي) *</label>
+      <input type="text" id="nf-title-ar" value="${esc(n&&n.title&&n.title.ar?n.title.ar:'')}" placeholder="عنوان الاحتياج بالعربية…">
+    </div>
+    <div class="field">
+      <label>${esc(t('needTitle'))} (Français)</label>
+      <input type="text" id="nf-title-fr" value="${esc(n&&n.title&&n.title.fr?n.title.fr:'')}" placeholder="Titre en français…">
+    </div>
+    <div class="field">
+      <label>${esc(t('needTitle'))} (English)</label>
+      <input type="text" id="nf-title-en" value="${esc(n&&n.title&&n.title.en?n.title.en:'')}" placeholder="Title in English…">
+    </div>
+    
+    <!-- Description (multilingual - optional) -->
+    <div class="field full">
+      <label>${esc(t('needDesc'))} (عربي)</label>
+      <textarea id="nf-desc-ar" rows="3">${esc(n&&n.description&&n.description.ar?n.description.ar:'')}</textarea>
+    </div>
+    <div class="field">
+      <label>${esc(t('needDesc'))} (Français)</label>
+      <textarea id="nf-desc-fr" rows="3">${esc(n&&n.description&&n.description.fr?n.description.fr:'')}</textarea>
+    </div>
+    <div class="field">
+      <label>${esc(t('needDesc'))} (English)</label>
+      <textarea id="nf-desc-en" rows="3">${esc(n&&n.description&&n.description.en?n.description.en:'')}</textarea>
+    </div>
+    
+    <!-- Priority (required) -->
+    <div class="field">
+      <label>${esc(t('needPriority'))} *</label>
       <select id="nf-priority">
+        <option value="">— اختر —</option>
         <option value="عالية"${n&&n.priority==='عالية'?' selected':''}>عالية</option>
         <option value="متوسطة"${n&&n.priority==='متوسطة'?' selected':''}>متوسطة</option>
         <option value="منخفضة"${n&&n.priority==='منخفضة'?' selected':''}>منخفضة</option>
       </select>
     </div>
-    <div class="field"><label>${esc(t('needDomain'))} *</label>
-      <select id="nf-domain">${domainOpts}</select>
+    
+    <!-- Domain (required - support multiple) -->
+    <div class="field">
+      <label>${esc(t('needDomain'))} *</label>
+      <select id="nf-domain">
+        <option value="">— اختر —</option>
+        ${domainOpts}
+      </select>
     </div>
-    <div class="field"><label>${esc(t('needResponsible'))}</label><input type="text" id="nf-responsible" value="${esc(n?tl(n.responsible):'')}" placeholder="وحدة أو قسم…"></div>
-    <div class="field"><label>${esc(t('needKeywords'))}</label><input type="text" id="nf-keywords" value="${esc(n?(n.keywords||[]).join(', '):'')}" placeholder="كلمة، كلمة…"></div>
-    <div class="field"><label>${esc(t('needStartDate'))}</label><input type="date" id="nf-date" value="${esc(n?n.startDate:'')}"></div>
+    
+    <!-- Responsible (multilingual - optional) -->
+    <div class="field full">
+      <label>${esc(t('needResponsible'))} (عربي)</label>
+      <input type="text" id="nf-responsible-ar" value="${esc(n&&n.responsible&&n.responsible.ar?n.responsible.ar:'')}" placeholder="وحدة أو قسم…">
+    </div>
+    <div class="field">
+      <label>${esc(t('needResponsible'))} (Français)</label>
+      <input type="text" id="nf-responsible-fr" value="${esc(n&&n.responsible&&n.responsible.fr?n.responsible.fr:'')}" placeholder="Unité ou département…">
+    </div>
+    <div class="field">
+      <label>${esc(t('needResponsible'))} (English)</label>
+      <input type="text" id="nf-responsible-en" value="${esc(n&&n.responsible&&n.responsible.en?n.responsible.en:'')}" placeholder="Unit or department…">
+    </div>
+    
+    <!-- Keywords (optional) -->
+    <div class="field">
+      <label>${esc(t('needKeywords'))}</label>
+      <input type="text" id="nf-keywords" value="${esc(n?(n.keywords||[]).join(', '):'')}" placeholder="كلمة، كلمة…">
+    </div>
+    
+    <!-- Start Date (optional) -->
+    <div class="field">
+      <label>${esc(t('needStartDate'))}</label>
+      <input type="date" id="nf-date" value="${esc(n?n.startDate:'')}">
+    </div>
   </div>
-  <div id="nf-error" style="color:var(--priority-high);font-size:11px;margin-top:4px"></div>
-  <div class="form-actions" style="margin-top:12px">
+  
+  <div id="nf-error" style="color:var(--priority-high);font-size:12px;font-weight:600;margin-top:8px;padding:8px;background:#FEE;border-radius:4px;display:none"></div>
+  
+  <div class="form-actions" style="margin-top:16px">
     <button class="primary-button" type="button" id="nf-save">${esc(t('save'))}</button>
     <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
   </div>`;
+  
   openDialog(n ? tl(n.title) : t('addNeed'), body);
+  
   $('#nf-save')?.addEventListener('click', () => {
-    const title = $('#nf-title')?.value?.trim();
+    const errorEl = $('#nf-error');
+    errorEl.style.display = 'none';
+    errorEl.textContent = '';
+    
+    // Validate required fields
+    const titleAr = $('#nf-title-ar')?.value?.trim();
     const priority = $('#nf-priority')?.value;
     const domainId = $('#nf-domain')?.value;
-    if (!title) { $('#nf-error').textContent = 'الحقل «عنوان الاحتياج» مطلوب.'; return; }
-    if (!priority) { $('#nf-error').textContent = 'الحقل «الأولوية» مطلوب.'; return; }
-    if (!domainId) { $('#nf-error').textContent = 'الحقل «مجال اليقظة» مطلوب.'; return; }
-    const kw = $('#nf-keywords')?.value?.split(',').map(k=>k.trim()).filter(Boolean)||[];
-    if (n) {
-      n.title = {ar:title,fr:title,en:title};
-      n.description = {ar:$('#nf-desc')?.value||'',fr:$('#nf-desc')?.value||'',en:$('#nf-desc')?.value||''};
-      n.priority = priority; n.domainIds = [domainId];
-      n.responsible = {ar:$('#nf-responsible')?.value||'',fr:$('#nf-responsible')?.value||'',en:$('#nf-responsible')?.value||''};
-      n.keywords = kw; n.startDate = $('#nf-date')?.value||'';
-    } else {
-      state.needs.push({ id:`need-${uid()}`, domainIds:[domainId],
-        title:{ar:title,fr:title,en:title}, description:{ar:$('#nf-desc')?.value||'',fr:'',en:''},
-        priority, responsible:{ar:$('#nf-responsible')?.value||'',fr:'',en:''},
-        keywords:kw, startDate:$('#nf-date')?.value||'', coverageStatus:'none',
-        createdAt:nowISO2(), synthetic:false });
+    
+    // Check required fields
+    if (!titleAr) {
+      errorEl.textContent = 'الحقل «عنوان الاحتياج (عربي)» مطلوب.';
+      errorEl.style.display = 'block';
+      $('#nf-title-ar')?.focus();
+      return; // STOP - do not save
     }
-    save(); closeDialog(); render(); showToast(t('saved'));
+    
+    if (!priority) {
+      errorEl.textContent = 'الحقل «درجة الأولوية» مطلوب.';
+      errorEl.style.display = 'block';
+      $('#nf-priority')?.focus();
+      return; // STOP - do not save
+    }
+    
+    if (!domainId) {
+      errorEl.textContent = 'الحقل «مجال اليقظة» مطلوب. اختر مجالاً واحداً على الأقل.';
+      errorEl.style.display = 'block';
+      $('#nf-domain')?.focus();
+      return; // STOP - do not save
+    }
+    
+    // Collect all field values
+    const titleFr = $('#nf-title-fr')?.value?.trim() || '';
+    const titleEn = $('#nf-title-en')?.value?.trim() || '';
+    
+    const descAr = $('#nf-desc-ar')?.value?.trim() || '';
+    const descFr = $('#nf-desc-fr')?.value?.trim() || '';
+    const descEn = $('#nf-desc-en')?.value?.trim() || '';
+    
+    const respAr = $('#nf-responsible-ar')?.value?.trim() || '';
+    const respFr = $('#nf-responsible-fr')?.value?.trim() || '';
+    const respEn = $('#nf-responsible-en')?.value?.trim() || '';
+    
+    const keywords = $('#nf-keywords')?.value?.split(',').map(k=>k.trim()).filter(Boolean) || [];
+    const startDate = $('#nf-date')?.value || '';
+    
+    // Update or create
+    if (n) {
+      // Edit mode: update existing need
+      n.title = { ar: titleAr, fr: titleFr, en: titleEn };
+      n.description = { ar: descAr, fr: descFr, en: descEn };
+      n.priority = priority;
+      n.domainIds = [domainId];
+      n.responsible = { ar: respAr, fr: respFr, en: respEn };
+      n.keywords = keywords;
+      n.startDate = startDate;
+    } else {
+      // Create mode: add new need
+      const newNeed = {
+        id: `need-${Date.now()}`,
+        domainIds: [domainId],
+        title: { ar: titleAr, fr: titleFr, en: titleEn },
+        description: { ar: descAr, fr: descFr, en: descEn },
+        priority: priority,
+        responsible: { ar: respAr, fr: respFr, en: respEn },
+        keywords: keywords,
+        startDate: startDate,
+        coverageStatus: 'none',
+        createdAt: nowISO2(),
+        synthetic: false
+      };
+      state.needs.push(newNeed);
+    }
+    
+    // Save to localStorage and refresh UI
+    save();
+    closeDialog();
+    render();
+    showToast(t('saved'));
   });
 }
 
@@ -2821,26 +3155,141 @@ function openDistributionForm() {
   });
 }
 
-function openDomainForm() {
+function openDomainForm(domainId) {
+  const existing = domainId ? state.domains.find(d=>d.id===domainId) : null;
+  const isEdit = !!existing;
+  
   const body = `
   <div class="form-grid">
-    <div class="field full"><label>${esc(t('domainName'))} *</label><input type="text" id="dmf-name" placeholder="اسم المجال…"></div>
-    <div class="field full"><label>${esc(t('domainDesc'))}</label><textarea id="dmf-desc" placeholder="وصف المجال…"></textarea></div>
-    <div class="field"><label>${esc(t('domainColor'))}</label><input type="color" id="dmf-color" value="#2A7F6F" style="width:60px;height:36px;border:1px solid var(--border);border-radius:6px;cursor:pointer"></div>
+    <div class="field full">
+      <label>${esc(t('domainName'))} (${esc(t('arabic'))}) *</label>
+      <input type="text" id="dmf-name-ar" placeholder="${esc(t('domainNamePlaceholder'))}…" value="${esc(existing?tl(existing.name,'ar'):'')}">
+    </div>
+    <div class="field">
+      <label>${esc(t('domainName'))} (${esc(t('french'))})</label>
+      <input type="text" id="dmf-name-fr" placeholder="Nom du domaine…" value="${esc(existing&&existing.name.fr?existing.name.fr:'')}">
+    </div>
+    <div class="field">
+      <label>${esc(t('domainName'))} (${esc(t('english'))})</label>
+      <input type="text" id="dmf-name-en" placeholder="Domain name…" value="${esc(existing&&existing.name.en?existing.name.en:'')}">
+    </div>
+    <div class="field full">
+      <label>${esc(t('domainDesc'))} (${esc(t('arabic'))})</label>
+      <textarea id="dmf-desc-ar" placeholder="${esc(t('domainDescPlaceholder'))}…">${esc(existing?tl(existing.description,'ar'):'')}</textarea>
+    </div>
+    <div class="field full">
+      <label>${esc(t('domainDesc'))} (${esc(t('french'))})</label>
+      <textarea id="dmf-desc-fr" placeholder="Description du domaine…">${esc(existing&&existing.description.fr?existing.description.fr:'')}</textarea>
+    </div>
+    <div class="field full">
+      <label>${esc(t('domainDesc'))} (${esc(t('english'))})</label>
+      <textarea id="dmf-desc-en" placeholder="Domain description…">${esc(existing&&existing.description.en?existing.description.en:'')}</textarea>
+    </div>
+    <div class="field">
+      <label>${esc(t('domainColor'))}</label>
+      <div style="display:flex;align-items:center;gap:10px">
+        <input type="color" id="dmf-color" value="${existing?existing.color:'#2A7F6F'}" style="width:60px;height:36px;border:1px solid var(--border);border-radius:6px;cursor:pointer">
+        <span id="dmf-color-preview" style="font-size:12px;color:var(--text-muted)">${existing?existing.color:'#2A7F6F'}</span>
+      </div>
+    </div>
   </div>
   <div class="form-actions">
-    <button class="primary-button" type="button" id="dmf-save">${esc(t('save'))}</button>
+    <button class="primary-button" type="button" id="dmf-save">${icon('save')} ${esc(t('save'))}</button>
     <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
   </div>`;
-  openDialog(t('addDomain'), body);
+  
+  openDialog(isEdit ? t('editDomain') : t('addDomain'), body);
+  
+  // تحديث معاينة اللون عند التغيير
+  const colorInput = $('#dmf-color');
+  const colorPreview = $('#dmf-color-preview');
+  if (colorInput && colorPreview) {
+    colorInput.addEventListener('input', (e) => {
+      colorPreview.textContent = e.target.value;
+    });
+  }
+  
   $('#dmf-save')?.addEventListener('click', () => {
-    const name = $('#dmf-name')?.value?.trim();
-    if (!name) return;
-    state.domains.push({ id:`dom-${uid()}`, name:{ar:name,fr:name,en:name},
-      description:{ar:$('#dmf-desc')?.value||'',fr:'',en:''},
-      color:$('#dmf-color')?.value||'#2A7F6F', createdAt:nowISO2(), synthetic:false });
-    save(); closeDialog(); render(); showToast(t('saved'));
+    const nameAr = $('#dmf-name-ar')?.value?.trim();
+    if (!nameAr) {
+      showToast(t('domainNameRequired'), 'error');
+      return;
+    }
+    
+    const nameFr = $('#dmf-name-fr')?.value?.trim() || nameAr;
+    const nameEn = $('#dmf-name-en')?.value?.trim() || nameAr;
+    const descAr = $('#dmf-desc-ar')?.value?.trim() || '';
+    const descFr = $('#dmf-desc-fr')?.value?.trim() || '';
+    const descEn = $('#dmf-desc-en')?.value?.trim() || '';
+    const color = $('#dmf-color')?.value || '#2A7F6F';
+    
+    if (isEdit) {
+      // تعديل مجال موجود
+      const domain = state.domains.find(d=>d.id===domainId);
+      if (domain) {
+        domain.name = { ar: nameAr, fr: nameFr, en: nameEn };
+        domain.description = { ar: descAr, fr: descFr, en: descEn };
+        domain.color = color;
+      }
+    } else {
+      // إضافة مجال جديد
+      state.domains.push({
+        id: `dom-${uid()}`,
+        name: { ar: nameAr, fr: nameFr, en: nameEn },
+        description: { ar: descAr, fr: descFr, en: descEn },
+        color: color,
+        createdAt: nowISO2(),
+        synthetic: false
+      });
+    }
+    
+    save();
+    closeDialog();
+    render();
+    showToast(t('saved'));
   });
+}
+
+function deleteDomain(domainId) {
+  const domain = state.domains.find(d=>d.id===domainId);
+  if (!domain) return;
+  
+  // التحقق من الارتباطات
+  const linkedNeeds = state.needs.filter(n=>n.domainIds&&n.domainIds.includes(domainId));
+  const linkedSources = state.sources.filter(s=>s.domainIds&&s.domainIds.includes(domainId));
+  const linkedItems = state.items.filter(r=>r.domainId===domainId);
+  
+  const hasLinks = linkedNeeds.length > 0 || linkedSources.length > 0 || linkedItems.length > 0;
+  
+  let confirmMsg = t('confirmDeleteDomain').replace('{name}', tl(domain.name));
+  if (hasLinks) {
+    confirmMsg += '\n\n' + t('domainHasLinks')
+      .replace('{needs}', linkedNeeds.length)
+      .replace('{sources}', linkedSources.length)
+      .replace('{items}', linkedItems.length);
+  }
+  
+  if (!confirm(confirmMsg)) return;
+  
+  // حذف المجال
+  state.domains = state.domains.filter(d=>d.id!==domainId);
+  
+  // تنظيف الارتباطات
+  linkedNeeds.forEach(n=>{
+    n.domainIds = n.domainIds.filter(id=>id!==domainId);
+  });
+  linkedSources.forEach(s=>{
+    s.domainIds = s.domainIds.filter(id=>id!==domainId);
+  });
+  linkedItems.forEach(r=>{
+    if (r.domainId===domainId) {
+      r.domainId = null;
+    }
+  });
+  
+  save();
+  render();
+  showToast(t('deleted'));
 }
 
 function openProfileForm() {
@@ -2880,11 +3329,15 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
+  const id = btn.dataset.id;
+  
   if (action === 'new-need') { openNeedForm(); return; }
   if (action === 'new-source') { openSourceForm(); return; }
   if (action === 'new-alert') { openAlertForm(); return; }
   if (action === 'new-distribution') { openDistributionForm(); return; }
   if (action === 'new-domain') { openDomainForm(); return; }
+  if (action === 'edit-domain') { openDomainForm(id); return; }
+  if (action === 'delete-domain') { deleteDomain(id); return; }
   if (action === 'new-profile') { openProfileForm(); return; }
 });
 
