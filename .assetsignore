@@ -1,0 +1,7 @@
+.git/
+*.md
+wrangler.json
+.assetsignore
+.gitignore
+test-*.html
+test-*.js
