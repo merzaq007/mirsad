@@ -982,8 +982,13 @@ function statusLabel(s) {
 function setPage(pageKey) {
   state.page = pageKey;
   state.selectedIds = [];
+  state.mobileOpen = false;
   save();
   render();
+  // Update bottom nav active state
+  document.querySelectorAll('.bottom-nav-item[data-nav]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nav === pageKey);
+  });
   window.scrollTo(0,0);
 }
 
