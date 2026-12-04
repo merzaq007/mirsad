@@ -1,4 +1,13 @@
-const ICON={
+/* MIRṢĀD — مِرْصَاد | منظومة اليقظة المعلوماتية v4.0
+   HTML/CSS/JS خالص · SPA · RTL · localStorage
+   تصميم وتطوير: عبد الرزاق بوضلعة */
+
+'use strict';
+
+// ============================================================
+// ICONS
+// ============================================================
+const ICON = {
   radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><path d="m12 12 6.4-6.4M12 3v2M21 12h-2M12 21v-2M3 12h2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
   inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4.5h16l1 11.3a2 2 0 0 1-2 2.2H5a2 2 0 0 1-2-2.2L4 4.5Z"/><path d="M3.5 13.5h5l1.2 2.3h4.6l1.2-2.3h5M8 8h8"/></svg>',
@@ -24,130 +33,2858 @@ const ICON={
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12.5 4.5 4L19 7"/></svg>',
   external:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 5h6v6M19 5l-9 9"/><path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>'
 };
-const I={
- ar:{sub:'منصة اليقظة المعلوماتية',work:'مساحة الرصد',navOverview:'مركز القيادة',navRecords:'سجل المعلومات',navSources:'مصادر الرصد',navAnalysis:'مختبر التحليل',navAlerts:'الإنذار المبكر',navDecisions:'دعم القرار',navReports:'مركز التقارير',prototype:'نموذج تجريبي',demoDisclaimer:'البيانات والمخرجات محاكاة محلية للعرض؛ لا يوجد جلب حي أو اتصال بـ RSS / API أو ذكاء اصطناعي حقيقي.',search:'ابحث في المواد والمصادر والوسوم…',startDemo:'تشغيل العرض التجريبي',profile:'فريق المعرفة',profileSub:'مكتبة / مركز أرشيف تجريبي',exportData:'تصدير نسخة البيانات المحلية',resetData:'إعادة البيانات التجريبية',close:'إغلاق',cancel:'إلغاء',save:'حفظ',add:'إضافة',all:'الكل',overviewTitle:'صورة مترابطة للمشهد المعلوماتي',overviewSub:'من الإشارة الأولى إلى التنبيه والتوصية — ضمن بيئة تجريبية واضحة.',today:'مؤشرات مباشرة من بيانات مساحة العمل',kpiItems:'المواد المرصودة',kpiSources:'مصادر نشطة',kpiPending:'بانتظار التحليل',kpiAlerts:'تنبيهات عالية',monitorLevel:'تغطية المصادر',topicDistribution:'التوزيع حسب الموضوع',activityTrend:'وتيرة تدفق المعلومات',last7:'آخر ٧ أيام',highlights:'Intelligence Highlights',topSignals:'أهم الإشارات حسب درجة الأهمية وسبب الإبراز',recentEvents:'أحدث الأحداث',whyFlagged:'سبب الإبراز',view:'عرض',allHighlights:'عرض كل الإشارات',runMonitor:'محاكاة الرصد',addSource:'إضافة مصدر',recordsTitle:'سجل المعلومات المرصودة',recordsSub:'بحث وتصفية وفرز ومراجعة المواد المحاكية؛ الحالة والمصدر محفوظان على هذا الجهاز.',searchRecords:'ابحث في العنوان أو المصدر أو النص أو الوسوم…',topic:'الموضوع',source:'المصدر',status:'الحالة',dateRange:'الفترة',sort:'الترتيب',allTopics:'كل الموضوعات',allSources:'كل المصادر',allStates:'كل الحالات',allDates:'كل التواريخ',last30:'آخر ٣٠ يومًا',last7Filter:'آخر ٧ أيام',oldest:'الأقدم',newest:'الأحدث',prioritySort:'الأولوية',savedOnly:'المحفوظة فقط',selectAll:'تحديد الظاهر',selected:'مواد محددة',markWatching:'قيد المتابعة',markReviewed:'تمت المراجعة',exportCsv:'تصدير CSV',resetFilters:'مسح المرشحات',noRecords:'لا توجد مواد مطابقة',noRecordsSub:'غيّر كلمات البحث أو المرشحات، أو أضف مادة عبر محاكاة الرصد.',openDetails:'التفاصيل',saveItem:'حفظ المادة',unsaveItem:'إزالة من المحفوظات',new:'جديدة',watching:'قيد الدراسة',analyzing:'تم تحليلها',reviewed:'تمت المعالجة',synthetic:'محاكاة',sourceTitle:'محرك الرصد ومصادر المعلومات',sourceSub:'بطاقات مصادر محلية وسير رصد تجريبي؛ لا يتم الاتصال بروابطها أو قراءة محتواها.',active:'نشط',paused:'متوقف',error:'به خطأ',lastCheck:'آخر تحقق',never:'لم يُشغّل',itemsCount:'مواد',sourceType:'نوع المصدر',scope:'مجال الرصد',description:'الوصف',sourceFormTitle:'إضافة بطاقة مصدر',name:'اسم المصدر',url:'رابط الموقع',type:'النوع',topics:'موضوعات المتابعة',website:'موقع مؤسسي',rss:'خلاصة RSS',journal:'مجلة أو دورية',network:'شبكة مهنية',addSourceNote:'تُسجل البطاقة محليًا؛ لا يُختبر الرابط ولا يبدأ جلب خارجي.',monitorSource:'تشغيل رصد تجريبي',changeState:'تغيير الحالة',sourceAdded:'أُضيفت بطاقة المصدر محليًا. لم يبدأ اتصال خارجي.',sourceDuplicate:'يوجد مصدر بهذا الرابط بالفعل.',invalidUrl:'أدخل رابط HTTP أو HTTPS صالحًا.',monitorDone:'اكتمل الرصد المحاكى: أضيفت {added} مادة وكُشف {duplicates} مكررًا. لا توجد طلبات إلى المصدر.',monitorPaused:'المصدر متوقف. غيّر حالته إلى نشط لتشغيل المحاكاة.',noTopics:'اختر موضوع متابعة واحدًا على الأقل.',analysisTitle:'مختبر التحليل الذكي',analysisSub:'تحليل تجريبي شفاف لمادة مختارة، لا يتصل بنموذج ذكاء اصطناعي.',selectRecord:'اختر مادة لتحليلها',runAnalysis:'تشغيل التحليل التجريبي',analysisReady:'نتيجة تحليل تجريبية',importance:'الأهمية المعلوماتية',analysisReason:'أسباب التقييم',executiveSummary:'الملخص التنفيذي',keywords:'الكلمات المفتاحية',mainTopic:'الموضوع الرئيسي والفرعي',entities:'الجهات والأشخاص والتقنيات',nature:'طبيعة المعلومة',institutionImpact:'الأهمية للمؤسسة',potentialImpact:'التأثير المحتمل',evidence:'الدليل والمصدر',analysisNone:'لم تُحلل هذه المادة بعد',analysisNoneSub:'شغّل التحليل التجريبي لتوليد قالب مراجعة واضح الوسم.',high:'مرتفعة',medium:'متوسطة',low:'منخفضة',alertTitle:'نظام الإنذار المبكر',alertSub:'تنبيهات مرتبطة بمواد ومصادر وأدلة، وحالاتها قابلة للتحديث.',alertReason:'سبب التنبيه',eventType:'نوع الإشارة',impact:'الأثر المحتمل',followup:'المتابعة المقترحة',alertState:'حالة التنبيه',newAlert:'جديد',investigating:'قيد الدراسة',resolved:'تمت المعالجة',openEvidence:'فتح المادة المرتبطة',createAlert:'إنشاء تنبيه من المادة',noAlerts:'لا توجد تنبيهات بعد',noAlertsSub:'حلّل مادة ذات أهمية مرتفعة أو شغّل وضع العرض التجريبي.',alertCreated:'أُنشئ تنبيه مرتبط بالمادة.',decisionTitle:'دعم القرار المؤسسي',decisionSub:'تحويل الملاحظات والأدلة إلى خيارات قابلة للمراجعة؛ القرار النهائي للفريق.',situation:'ملخص الموقف المعلوماتي',opportunities:'فرص',threats:'تهديدات ومخاطر',scenarios:'سيناريوهات محتملة',recommendations:'توصيات قابلة للمراجعة',humanDecision:'اقتراحات مساعدة فقط؛ لا يصدر النظام قرارات نهائية.',sourceEvidence:'الدليل المرتبط',reviewRecommendation:'مراجعة بشرية مطلوبة',reportsTitle:'مركز التقارير',reportsSub:'إنشاء معاينة عربية أو متعددة اللغة من السجلات والتنبيهات المحفوظة.',createReport:'إنشاء تقرير',reportTitle:'عنوان التقرير',reportTopic:'موضوع اليقظة',period:'الفترة الزمنية',reportPreview:'معاينة التقرير',summary:'الملخص التنفيذي',findings:'أهم المعلومات والنتائج',trends:'الاتجاهات الملحوظة',recommendation:'التوصيات',references:'المصادر والمراجع',exportPdf:'طباعة / حفظ PDF',noReport:'لا يوجد تقرير للمعاينة',noReportSub:'أنشئ تقريرًا لبناء ملخص من بيانات مساحة العمل الحالية.',reportSaved:'تم إنشاء التقرير من بيانات مساحة العمل المحفوظة.',reportDisclaimer:'تقرير تجريبي؛ المواد والاستنتاجات والتوصيات محاكاة للمناقشة الأكاديمية وليست رصدًا حيًا أو نصيحة مؤسسية.',reportsHistory:'التقارير المحفوظة',generatedAt:'تاريخ الإنشاء',pageTitle:'الصفحة',items:'مواد',overview:'نظرة عامة',noSource:'لا توجد مصادر بعد',noSourceSub:'أضف بطاقة مصدر تجريبية لبدء عرض محرك الرصد.',startHere:'إضافة أول مصدر',noAnalysis:'اختر مادة للبدء',noEvidence:'لا توجد مادة مرتبطة',sampleSource:'مصدر تجريبي',sourceUrl:'موقع المصدر',simulationOnly:'محاكاة فقط',openSource:'فتح موقع المصدر',recentlyAdded:'أضيفت للتو',stageScope:'تحديد موضوع اليقظة',stageMonitor:'تشغيل الرصد المحاكى',stageCollect:'ظهور مواد تجريبية',stageAnalyze:'تحليل وتصنيف',stageSignal:'اكتشاف إشارة استراتيجية',stageAlert:'إطلاق التنبيه المبكر',stageReport:'توليد التقرير والتوصيات',demoProgress:'دورة العرض التجريبي',demoRunning:'جارٍ تنفيذ السيناريو…',demoComplete:'اكتمل السيناريو التجريبي',demoSelectTopic:'موضوع السيناريو',chooseTopic:'اختر الموضوع',demoStop:'إخفاء التقدم',demoStarted:'بدأ السيناريو. جميع المراحل محاكاة محلية.',demoAlready:'السيناريو يعمل بالفعل.',demoLog1:'ضُبط مجال الرصد على {topic}.',demoLog2:'شُغّل مسار رصد تمثيلي على مصدر محلي تجريبي.',demoLog3:'وصلت مادة اصطناعية جديدة وربطت بالمصدر.',demoLog4:'اكتمل قالب التحليل التجريبي مع أسباب الأولوية والأدلة.',demoLog5:'رُفعت المادة إلى إشارة استراتيجية عالية الأهمية.',demoLog6:'أُنشئ تنبيه مبكر مرتبط بالمادة والإشارة.',demoLog7:'أُنشئت معاينة تقرير وملخص توصيات من البيانات الحالية.',scoreWhyHigh:'أهمية مرتفعة لتأثيرها المحتمل على السياسات أو استمرارية الإتاحة.',scoreWhyMedium:'صلة عملية بعمليات المكتبة أو الأرشيف، مع أثر يحتاج إلى التحقق.',scoreWhyLow:'إشارة مفيدة للمراقبة، دون دليل حالي على أثر عاجل.',kindPolicy:'سياسة أو معيار',kindTechnology:'تحول تقني',kindContinuity:'استمرارية وحفظ',kindAccess:'إتاحة وخدمات',recOne:'إجراء مراجعة خبراء لسياسة الحفظ والاستعادة الرقمية وربطها بمخاطر المؤسسة.',recTwo:'تقييم توافق الميتاداتا وواجهات التبادل قبل توسيع أي تكامل تقني.',recThree:'تجربة محدودة ومراجعة بشرية لأي أداة ذكاء اصطناعي قبل اعتمادها للخدمات المرجعية.',recFour:'تحديد أدوار ومسؤوليات داخلية وتوثيق الأدلة قبل اتخاذ قرار أو تخصيص موارد.',topicPreservation:'الحفظ الرقمي',topicAI:'الذكاء الاصطناعي',topicKnowledge:'إدارة المعرفة',topicDescription:'الوصف الأرشيفي',topicOpen:'الوصول المفتوح',topicDigitalization:'الرقمنة',typeOrg:'مؤسسة',typeJournal:'دورية',typeRepo:'مستودع',loading:'جارٍ تجهيز النتائج…',errorMessage:'تعذر تنفيذ الإجراء. تحقق من المدخلات ثم أعد المحاولة.',noDescription:'لم يُضف وصف.',savedToast:'تم حفظ التغييرات على هذا الجهاز.',statusUpdated:'تم تحديث الحالة.',analysisGenerated:'أُنشئ قالب التحليل التجريبي مع وسم واضح.',csvReady:'تم تجهيز ملف CSV.',jsonReady:'تم تنزيل نسخة JSON محلية.',resetConfirm:'هل تريد إعادة بيانات مساحة العمل التجريبية إلى عينتها الأولى؟ سيؤدي ذلك إلى حذف التغييرات المحفوظة على هذا الجهاز.',resetDone:'أعيدت بيانات النموذج إلى العينة التجريبية.',relatedItems:'مواد متشابهة في الموضوع',processingHistory:'سجل المعالجة',recordCaptured:'أُدرجت مادة محاكاة في السجل.',profileTitle:'مساحة عمل تجريبية محلية',slogan:'إشارات أوضح. قرار أكثر استنارة.',sourceCount:'عدد المصادر النشطة',date:'التاريخ',priority:'الأولوية',scopeRequired:'أدخل مجال الرصد.',reportGenerated:'التقرير جاهز للمعاينة.',demoReport:'موجز يقظة تجريبي',allStatus:'جميع الحالات',dropped:'تم إخفاء التنبيه التجريبي.',statusLabel:'الحالة',topicCount:'مواد مرصودة',waitAnalysis:'بانتظار التحليل',analysisDone:'تحليل مكتمل',hours:'ساعة',min:'دقيقة',selectAllTopics:'كل الموضوعات',frequency:'وتيرة الرصد',errorLabel:'معلومات تشغيلية محاكية',decisionCaution:'تحتاج النتائج إلى تحقق الخبراء قبل أي قرار.',sourceFieldHint:'مثال: وحدة الحفظ الرقمي',dateFrom:'من',dateTo:'إلى',noSignal:'لا توجد إشارات كافية',changeLanguage:'لغة الواجهة'},
- fr:{sub:'Veille informationnelle',work:'Espace de veille',navOverview:'Centre de pilotage',navRecords:'Flux d’information',navSources:'Sources surveillées',navAnalysis:'Laboratoire d’analyse',navAlerts:'Alertes précoces',navDecisions:'Aide à la décision',navReports:'Rapports',prototype:'Prototype',demoDisclaimer:'Données et résultats simulés localement pour la démonstration ; aucune collecte en direct, connexion RSS/API ou IA réelle.',search:'Rechercher dans les éléments, sources et tags…',startDemo:'Lancer la démo',profile:'Équipe de veille',profileSub:'Bibliothèque / archives de démonstration',exportData:'Exporter les données locales',resetData:'Réinitialiser la démo',close:'Fermer',cancel:'Annuler',save:'Enregistrer',add:'Ajouter',all:'Tout',overviewTitle:'Une vue unifiée de l’environnement informationnel',overviewSub:'Du premier signal à l’alerte et à la recommandation, dans un environnement simulé.',today:'Indicateurs calculés à partir des données locales',kpiItems:'Informations surveillées',kpiSources:'Sources actives',kpiPending:'À analyser',kpiAlerts:'Alertes prioritaires',monitorLevel:'Couverture des sources',topicDistribution:'Répartition thématique',activityTrend:'Flux d’information',last7:'7 derniers jours',highlights:'Intelligence Highlights',topSignals:'Signaux prioritaires et raisons de leur mise en avant',recentEvents:'Événements récents',whyFlagged:'Raison de la mise en avant',view:'Voir',allHighlights:'Voir les signaux',runMonitor:'Simuler la veille',addSource:'Ajouter une source',recordsTitle:'Flux d’information surveillé',recordsSub:'Rechercher, filtrer et examiner les données simulées ; les modifications restent sur cet appareil.',searchRecords:'Rechercher dans le titre, la source, le texte ou les tags…',topic:'Thème',source:'Source',status:'État',dateRange:'Période',sort:'Tri',allTopics:'Tous les thèmes',allSources:'Toutes les sources',allStates:'Tous les états',allDates:'Toutes les dates',last30:'30 derniers jours',last7Filter:'7 derniers jours',oldest:'Plus ancien',newest:'Plus récent',prioritySort:'Priorité',savedOnly:'Favoris uniquement',selectAll:'Tout sélectionner',selected:'éléments sélectionnés',markWatching:'À étudier',markReviewed:'Traité',exportCsv:'Exporter en CSV',resetFilters:'Effacer les filtres',noRecords:'Aucun résultat',noRecordsSub:'Modifiez la recherche ou lancez une simulation de veille.',openDetails:'Détails',saveItem:'Enregistrer',unsaveItem:'Retirer des favoris',new:'Nouveau',watching:'À étudier',analyzing:'Analysé',reviewed:'Traité',synthetic:'Simulation',sourceTitle:'Moteur de veille et sources',sourceSub:'Cartes locales et veille simulée ; les URL ne sont ni consultées ni interrogées.',active:'Actif',paused:'En pause',error:'En erreur',lastCheck:'Dernière vérification',never:'Jamais lancée',itemsCount:'éléments',sourceType:'Type de source',scope:'Périmètre',description:'Description',sourceFormTitle:'Ajouter une source',name:'Nom de la source',url:'URL du site',type:'Type',topics:'Thèmes suivis',website:'Site institutionnel',rss:'Flux RSS',journal:'Revue ou périodique',network:'Réseau professionnel',addSourceNote:'La carte est enregistrée localement ; aucun test d’URL ni collecte n’est lancé.',monitorSource:'Simuler la veille',changeState:'Changer l’état',sourceAdded:'Carte enregistrée localement ; aucune connexion externe.',sourceDuplicate:'Une source utilise déjà cette URL.',invalidUrl:'Saisissez une URL HTTP ou HTTPS valide.',monitorDone:'Veille simulée terminée : {added} élément(s), {duplicates} doublon(s). Aucun appel externe.',monitorPaused:'Source en pause. Réactivez-la pour lancer la simulation.',noTopics:'Sélectionnez au moins un thème.',analysisTitle:'Laboratoire d’analyse',analysisSub:'Analyse simulée et transparente, sans connexion à un modèle d’IA.',selectRecord:'Sélectionner un élément',runAnalysis:'Lancer l’analyse simulée',analysisReady:'Résultat d’analyse simulé',importance:'Importance informationnelle',analysisReason:'Justification',executiveSummary:'Synthèse exécutive',keywords:'Mots-clés',mainTopic:'Thème principal et secondaire',entities:'Organisations, personnes et technologies',nature:'Nature de l’information',institutionImpact:'Intérêt pour l’institution',potentialImpact:'Impact potentiel',evidence:'Preuve et source',analysisNone:'Cet élément n’a pas encore été analysé',analysisNoneSub:'Lancez le modèle de démonstration, clairement identifié comme simulé.',high:'Élevée',medium:'Moyenne',low:'Faible',alertTitle:'Système d’alerte précoce',alertSub:'Alertes liées aux informations, aux sources et aux preuves ; leur statut est modifiable.',alertReason:'Motif',eventType:'Type de signal',impact:'Impact potentiel',followup:'Suivi proposé',alertState:'État',newAlert:'Nouveau',investigating:'En cours',resolved:'Traité',openEvidence:'Ouvrir l’information',createAlert:'Créer une alerte liée',noAlerts:'Aucune alerte pour le moment',noAlertsSub:'Analysez un signal important ou lancez la démonstration.',alertCreated:'Alerte créée et reliée à l’information.',decisionTitle:'Aide à la décision',decisionSub:'Des éléments étayés et révisables ; la décision finale appartient à l’équipe.',situation:'Synthèse informationnelle',opportunities:'Opportunités',threats:'Menaces et risques',scenarios:'Scénarios possibles',recommendations:'Recommandations à examiner',humanDecision:'Aide à l’analyse uniquement ; aucune décision n’est automatisée.',sourceEvidence:'Élément probant',reviewRecommendation:'Validation humaine nécessaire',reportsTitle:'Centre de rapports',reportsSub:'Créer un rapport à partir des informations et alertes enregistrées.',createReport:'Créer le rapport',reportTitle:'Titre',reportTopic:'Thème de veille',period:'Période',reportPreview:'Aperçu du rapport',summary:'Synthèse exécutive',findings:'Informations et constats',trends:'Tendances',recommendation:'Recommandations',references:'Sources et références',exportPdf:'Imprimer / PDF',noReport:'Aucun rapport à afficher',noReportSub:'Créez un rapport depuis les données de l’espace de travail.',reportSaved:'Rapport créé à partir des données locales.',reportDisclaimer:'Rapport de démonstration ; informations, analyses et recommandations simulées, sans veille en direct.',reportsHistory:'Rapports enregistrés',generatedAt:'Généré le',pageTitle:'Page',items:'éléments',overview:'Vue d’ensemble',noSource:'Aucune source',noSourceSub:'Ajoutez une carte de source pour simuler le moteur de veille.',startHere:'Ajouter la première source',noAnalysis:'Choisissez un élément pour commencer',noEvidence:'Aucune information liée',sampleSource:'Source de démonstration',sourceUrl:'Site de la source',simulationOnly:'Simulation uniquement',openSource:'Ouvrir le site source',recentlyAdded:'À l’instant',stageScope:'Définir le sujet de veille',stageMonitor:'Lancer la veille simulée',stageCollect:'Découvrir des éléments simulés',stageAnalyze:'Analyser et classifier',stageSignal:'Détecter un signal stratégique',stageAlert:'Déclencher une alerte précoce',stageReport:'Produire rapport et recommandations',demoProgress:'Cycle de démonstration',demoRunning:'Scénario en cours…',demoComplete:'Scénario terminé',demoSelectTopic:'Sujet du scénario',chooseTopic:'Choisir un thème',demoStop:'Masquer la progression',demoStarted:'Scénario lancé. Toutes les étapes sont simulées localement.',demoAlready:'La démonstration est déjà en cours.',demoLog1:'Périmètre défini : {topic}.',demoLog2:'Veille simulée lancée sur une source locale.',demoLog3:'Un nouvel élément synthétique est relié à la source.',demoLog4:'Analyse simulée créée, avec justification et preuve.',demoLog5:'L’élément est qualifié de signal stratégique prioritaire.',demoLog6:'Une alerte liée au signal et à sa source est créée.',demoLog7:'Rapport et recommandations prévisualisés à partir des données.',scoreWhyHigh:'Impact potentiel sur les politiques ou la continuité d’accès.',scoreWhyMedium:'Intérêt opérationnel pour la bibliothèque ou les archives ; impact à confirmer.',scoreWhyLow:'Signal utile au suivi, sans preuve d’urgence à ce stade.',kindPolicy:'Politique ou norme',kindTechnology:'Transformation technologique',kindContinuity:'Continuité et conservation',kindAccess:'Accès et services',recOne:'Évaluer la politique de conservation et de restauration numérique au regard des risques institutionnels.',recTwo:'Vérifier la compatibilité des métadonnées et des interfaces avant tout nouveau raccordement.',recThree:'Tester les outils d’IA à petite échelle avec contrôle humain avant toute adoption.',recFour:'Documenter les responsabilités et les preuves avant toute décision ou allocation de ressources.',topicPreservation:'Conservation numérique',topicAI:'Intelligence artificielle',topicKnowledge:'Gestion des connaissances',topicDescription:'Description archivistique',topicOpen:'Accès ouvert',topicDigitalization:'Numérisation',typeOrg:'Institution',typeJournal:'Périodique',typeRepo:'Dépôt',loading:'Préparation des résultats…',errorMessage:'Action impossible. Vérifiez les données et réessayez.',noDescription:'Aucune description.',savedToast:'Modifications enregistrées sur cet appareil.',statusUpdated:'État mis à jour.',analysisGenerated:'Modèle d’analyse simulé généré et identifié.',csvReady:'Fichier CSV préparé.',jsonReady:'Données locales exportées.',resetConfirm:'Réinitialiser l’espace de travail ? Les modifications locales seront supprimées.',resetDone:'Échantillon de démonstration restauré.',relatedItems:'Informations liées par thème',processingHistory:'Historique de traitement',recordCaptured:'Information simulée ajoutée au flux.',profileTitle:'Espace de démonstration local',slogan:'Des signaux plus clairs. Des décisions mieux éclairées.',sourceCount:'Sources actives',date:'Date',priority:'Priorité',scopeRequired:'Saisissez le périmètre.',reportGenerated:'Rapport prêt à prévisualiser.',demoReport:'Note de veille expérimentale',allStatus:'Tous les états',dropped:'Démo masquée.',statusLabel:'État',topicCount:'Informations surveillées',waitAnalysis:'À analyser',analysisDone:'Analyse terminée',hours:'h',min:'min',selectAllTopics:'Tous les thèmes',frequency:'Activité de veille',errorLabel:'Données opérationnelles simulées',decisionCaution:'Validation experte requise avant toute décision.',sourceFieldHint:'Ex. : conservation numérique',dateFrom:'Du',dateTo:'Au',noSignal:'Pas assez de signaux',changeLanguage:'Langue'},
- en:{sub:'Information vigilance platform',work:'Monitoring workspace',navOverview:'Command center',navRecords:'Information stream',navSources:'Monitoring sources',navAnalysis:'Analysis lab',navAlerts:'Early warning',navDecisions:'Decision support',navReports:'Intelligence reports',prototype:'Prototype',demoDisclaimer:'Data and outputs are locally simulated for demonstration; there is no live collection, RSS/API connection, or real AI.',search:'Search items, sources, and tags…',startDemo:'Run demo scenario',profile:'Knowledge team',profileSub:'Demo library / archive center',exportData:'Export local workspace data',resetData:'Reset demo data',close:'Close',cancel:'Cancel',save:'Save',add:'Add',all:'All',overviewTitle:'A connected view of the information landscape',overviewSub:'From first signal to alert and recommendation—in a clearly simulated workspace.',today:'Live indicators derived from workspace data',kpiItems:'Monitored items',kpiSources:'Active sources',kpiPending:'Awaiting analysis',kpiAlerts:'High-priority alerts',monitorLevel:'Source coverage',topicDistribution:'Distribution by topic',activityTrend:'Information flow',last7:'Last 7 days',highlights:'Intelligence Highlights',topSignals:'Top signals by importance and why they matter',recentEvents:'Recent activity',whyFlagged:'Reason for highlighting',view:'View',allHighlights:'View all signals',runMonitor:'Simulate monitoring',addSource:'Add source',recordsTitle:'Monitored information',recordsSub:'Search, filter, sort, and review simulated items; changes persist on this device.',searchRecords:'Search title, source, text, or tags…',topic:'Topic',source:'Source',status:'Status',dateRange:'Date range',sort:'Sort',allTopics:'All topics',allSources:'All sources',allStates:'All statuses',allDates:'All dates',last30:'Last 30 days',last7Filter:'Last 7 days',oldest:'Oldest',newest:'Newest',prioritySort:'Priority',savedOnly:'Saved only',selectAll:'Select visible',selected:'selected items',markWatching:'Mark for review',markReviewed:'Mark as handled',exportCsv:'Export CSV',resetFilters:'Clear filters',noRecords:'No matching items',noRecordsSub:'Adjust your search or run a simulated monitoring cycle.',openDetails:'Details',saveItem:'Save item',unsaveItem:'Remove saved item',new:'New',watching:'Under review',analyzing:'Analyzed',reviewed:'Handled',synthetic:'Simulated',sourceTitle:'Monitoring engine & sources',sourceSub:'Local source cards and simulated monitoring; source URLs are not visited or queried.',active:'Active',paused:'Paused',error:'Error',lastCheck:'Last check',never:'Never run',itemsCount:'items',sourceType:'Source type',scope:'Monitoring scope',description:'Description',sourceFormTitle:'Add source card',name:'Source name',url:'Website URL',type:'Type',topics:'Topics to monitor',website:'Institutional website',rss:'RSS feed',journal:'Journal or periodical',network:'Professional network',addSourceNote:'The card is saved locally; no URL test or external collection is performed.',monitorSource:'Simulate monitoring',changeState:'Change status',sourceAdded:'Source card saved locally; no external connection was made.',sourceDuplicate:'A source with this URL already exists.',invalidUrl:'Enter a valid HTTP or HTTPS URL.',monitorDone:'Simulated monitoring finished: {added} item(s) added, {duplicates} duplicate(s) found. No source was queried.',monitorPaused:'This source is paused. Set it to active to run the simulation.',noTopics:'Select at least one monitoring topic.',analysisTitle:'AI intelligence lab',analysisSub:'Transparent simulated analysis; no AI model is connected.',selectRecord:'Select an item to analyze',runAnalysis:'Run simulated analysis',analysisReady:'Simulated analysis result',importance:'Information importance',analysisReason:'Scoring rationale',executiveSummary:'Executive summary',keywords:'Keywords',mainTopic:'Primary and secondary topic',entities:'Organizations, people & technologies',nature:'Information type',institutionImpact:'Institutional relevance',potentialImpact:'Potential impact',evidence:'Evidence and source',analysisNone:'This item has not been analyzed yet',analysisNoneSub:'Run the clearly labeled analysis template.',high:'High',medium:'Medium',low:'Low',alertTitle:'Early warning system',alertSub:'Alerts link to information, sources, and evidence; statuses can be updated.',alertReason:'Alert rationale',eventType:'Signal type',impact:'Potential impact',followup:'Suggested follow-up',alertState:'Alert status',newAlert:'New',investigating:'Investigating',resolved:'Handled',openEvidence:'Open linked information',createAlert:'Create linked alert',noAlerts:'No alerts yet',noAlertsSub:'Analyze a high-importance item or run the demo scenario.',alertCreated:'Alert created and linked to the item.',decisionTitle:'Institutional decision support',decisionSub:'Evidence-based, reviewable options; final decisions remain with the team.',situation:'Information situation summary',opportunities:'Opportunities',threats:'Threats & risks',scenarios:'Possible scenarios',recommendations:'Recommendations for review',humanDecision:'Decision support only; the system does not make final decisions.',sourceEvidence:'Supporting evidence',reviewRecommendation:'Human review required',reportsTitle:'Intelligence reports',reportsSub:'Build a preview from saved information and alert data.',createReport:'Generate report',reportTitle:'Report title',reportTopic:'Monitoring topic',period:'Time period',reportPreview:'Report preview',summary:'Executive summary',findings:'Key information & findings',trends:'Observed trends',recommendation:'Recommendations',references:'Sources & references',exportPdf:'Print / Save PDF',noReport:'No report selected',noReportSub:'Generate a report from the current workspace data.',reportSaved:'Report generated from current workspace data.',reportDisclaimer:'Demonstration report; information, analysis, and recommendations are simulated—not live monitoring or institutional advice.',reportsHistory:'Saved reports',generatedAt:'Generated',pageTitle:'Page',items:'items',overview:'Overview',noSource:'No sources yet',noSourceSub:'Add a simulated source card to demonstrate the monitoring engine.',startHere:'Add first source',noAnalysis:'Choose an item to begin',noEvidence:'No linked information',sampleSource:'Demo source',sourceUrl:'Source website',simulationOnly:'Simulation only',openSource:'Open source website',recentlyAdded:'Just added',stageScope:'Set vigilance topic',stageMonitor:'Run simulated monitoring',stageCollect:'New simulated items appear',stageAnalyze:'Analyze and classify',stageSignal:'Detect a strategic signal',stageAlert:'Issue early warning',stageReport:'Generate report and recommendations',demoProgress:'Demo workflow',demoRunning:'Scenario in progress…',demoComplete:'Demo scenario complete',demoSelectTopic:'Scenario topic',chooseTopic:'Choose topic',demoStop:'Hide progress',demoStarted:'Scenario started. Every step is simulated locally.',demoAlready:'The demo is already running.',demoLog1:'Monitoring scope set to {topic}.',demoLog2:'A simulated collection pass ran on a local demo source.',demoLog3:'A synthetic item appeared and was linked to its source.',demoLog4:'A simulated analysis was generated with rationale and evidence.',demoLog5:'The item was elevated to a high-priority strategic signal.',demoLog6:'An early warning linked to the signal and source was created.',demoLog7:'A report preview and recommendations were generated from workspace data.',scoreWhyHigh:'Potential effect on policy or continuity of access.',scoreWhyMedium:'Operational relevance for library or archive work; impact needs validation.',scoreWhyLow:'Useful signal for monitoring, with no current evidence of urgency.',kindPolicy:'Policy or standard',kindTechnology:'Technology shift',kindContinuity:'Continuity & preservation',kindAccess:'Access & services',recOne:'Review digital preservation and recovery policies against institutional risks.',recTwo:'Assess metadata and interface compatibility before any new integration.',recThree:'Pilot AI tools with human review before adopting them in reference services.',recFour:'Document responsibilities and evidence before making decisions or allocating resources.',topicPreservation:'Digital preservation',topicAI:'Artificial intelligence',topicKnowledge:'Knowledge management',topicDescription:'Archival description',topicOpen:'Open access',topicDigitalization:'Digitization',typeOrg:'Institution',typeJournal:'Periodical',typeRepo:'Repository',loading:'Preparing results…',errorMessage:'Action failed. Check the input and try again.',noDescription:'No description provided.',savedToast:'Changes saved on this device.',statusUpdated:'Status updated.',analysisGenerated:'Clearly labeled simulated analysis created.',csvReady:'CSV file prepared.',jsonReady:'Local workspace data downloaded.',resetConfirm:'Reset the demo workspace? This deletes local changes on this device.',resetDone:'Demo sample restored.',relatedItems:'Related items by topic',processingHistory:'Processing history',recordCaptured:'Simulated item added to the stream.',profileTitle:'Local demonstration workspace',slogan:'Clearer signals. Better-informed decisions.',sourceCount:'Active sources',date:'Date',priority:'Priority',scopeRequired:'Enter the monitoring scope.',reportGenerated:'Report ready to preview.',demoReport:'Demonstration intelligence brief',allStatus:'All statuses',dropped:'Demo panel hidden.',statusLabel:'Status',topicCount:'Monitored items',waitAnalysis:'Awaiting analysis',analysisDone:'Analysis complete',hours:'h',min:'min',selectAllTopics:'All topics',frequency:'Monitoring activity',errorLabel:'Simulated operational data',decisionCaution:'Expert validation is required before any decision.',sourceFieldHint:'e.g., Digital preservation unit',dateFrom:'From',dateTo:'To',noSignal:'Not enough signals',changeLanguage:'Interface language'}
+
+// ============================================================
+// I18N — قاموس ثلاثي اللغات
+// ============================================================
+const I = {
+  ar: {
+    appName:'مِرْصَاد',appSub:'منظومة اليقظة المعلوماتية',prototype:'نموذج تجريبي',
+    demoDisclaimer:'البيانات والمخرجات محاكاة محلية للعرض الأكاديمي — لا يوجد اتصال خارجي أو ذكاء اصطناعي حقيقي.',
+    simulatedData:'بيانات محاكاة',demoLabel:'عرض تجريبي',
+    navOverview:'لوحة القيادة',navCycle:'دورة اليقظة',
+    navNeeds:'إدارة الاحتياجات المعلوماتية',navNeedsList:'الاحتياجات المعلوماتية',
+    navDomains:'مجالات اليقظة',navProfiles:'ملفات الاهتمام',
+    navSources:'إدارة مصادر المعلومات',navSourcesList:'مصادر المعلومات',
+    navSourcesClass:'تصنيف المصادر',navSourcesStatus:'متابعة حالة المصادر',
+    navMonitoring:'الرصد والمعالجة',navRecords:'المواد المرصودة',
+    navReview:'مراجعة وانتقاء',navAnalysis:'التحليل والتلخيص',
+    navAlerts:'متابعة المستجدات',navAlertsList:'التنبيهات والمستجدات',
+    navPriority:'المواد ذات الأولوية',navRelated:'المعلومات المرتبطة',
+    navPublication:'النشر والاستفادة',navReports:'التقارير المعلوماتية',
+    navDistributions:'توزيع المعلومات',navArchive:'الأرشيف المعلوماتي',
+    navEvaluation:'التقييم',navEffectiveness:'تقييم فعالية اليقظة',
+    search:'ابحث في المواد والمصادر والاحتياجات…',startDemo:'تشغيل العرض التجريبي',
+    profile:'فريق اليقظة',profileSub:'نموذج تجريبي أكاديمي',
+    exportData:'تصدير البيانات المحلية',resetData:'إعادة البيانات التجريبية',
+    close:'إغلاق',cancel:'إلغاء',save:'حفظ',add:'إضافة',edit:'تعديل',delete:'حذف',
+    all:'الكل',view:'عرض',details:'التفاصيل',back:'رجوع',
+    // Needs
+    needsTitle:'الاحتياجات المعلوماتية',needsSub:'تعريف وإدارة الاحتياجات المعلوماتية المؤسسية قبل بدء الرصد.',
+    addNeed:'إضافة احتياج جديد',editNeed:'تعديل الاحتياج',needTitle:'عنوان الاحتياج',
+    needDesc:'وصف الاحتياج',needPriority:'درجة الأولوية',needResponsible:'الجهة أو المسؤول',
+    needDomain:'مجال اليقظة',needKeywords:'الكلمات المفتاحية',needStartDate:'تاريخ البداية',
+    needCoverage:'حالة التغطية',coverageNone:'لم تُغطَّ',coveragePartial:'تغطية جزئية',
+    coverageFull:'مُغطاة بالكامل',
+    priorityHigh:'عالية',priorityMedium:'متوسطة',priorityLow:'منخفضة',
+    // Domains
+    domainsTitle:'مجالات اليقظة',domainsSub:'تعريف المجالات الموضوعية التي تُنظَّم تحتها الاحتياجات والمصادر.',
+    addDomain:'إضافة مجال',domainName:'اسم المجال',domainDesc:'وصف المجال',domainColor:'لون المجال',
+    // Profiles
+    profilesTitle:'ملفات الاهتمام',profilesSub:'تفصيل أسئلة اليقظة ومعايير المتابعة لكل احتياج.',
+    addProfile:'إضافة ملف اهتمام',profileNeed:'الاحتياج المرتبط',
+    profileQuestions:'أسئلة اليقظة',profileCriteria:'معايير الرصد',profileKeyTerms:'المصطلحات المفتاحية',
+    // Sources
+    sourcesTitle:'مصادر المعلومات',sourcesSub:'بطاقات المصادر والرصد التجريبي — لا يتم الاتصال بالروابط فعلياً.',
+    addSource:'إضافة مصدر',sourceName:'اسم المصدر',sourceUrl:'رابط المصدر',
+    sourceType:'نوع المصدر',sourceDomain:'المجالات المرتبطة',sourceDesc:'الوصف',
+    sourceFreq:'وتيرة الرصد',sourceStatus:'حالة المصدر',
+    active:'نشط',paused:'متوقف',error:'به خطأ',
+    lastCheck:'آخر تحقق',never:'لم يُشغَّل',itemsCount:'مواد',
+    monitorSource:'تشغيل رصد تجريبي',changeState:'تغيير الحالة',
+    sourceAdded:'أُضيف المصدر محلياً.',sourceDuplicate:'يوجد مصدر بهذا الرابط بالفعل.',
+    invalidUrl:'الرابط غير صالح — يجب أن يبدأ بـ http أو https.',
+    monitorDone:'اكتمل الرصد: أُضيفت {added} مادة وكُشف {dup} مكررًا.',
+    monitorPaused:'المصدر متوقف. غيِّر حالته إلى نشط أولاً.',
+    // Records / Items
+    recordsTitle:'المواد المرصودة',recordsSub:'جميع المواد المرصودة مع البحث والتصفية والفرز.',
+    searchRecords:'ابحث في العنوان أو المصدر أو النص أو الوسوم…',
+    topic:'الموضوع',source:'المصدر',status:'الحالة',dateRange:'الفترة',
+    sort:'الترتيب',allTopics:'كل الموضوعات',allSources:'كل المصادر',
+    allStates:'كل الحالات',allDates:'كل التواريخ',
+    newest:'الأحدث',oldest:'الأقدم',prioritySort:'الأولوية',
+    savedOnly:'المحفوظة فقط',selectAll:'تحديد الكل',
+    selected:'محدد',markWatching:'قيد المتابعة',markReviewed:'تمت المعالجة',
+    exportCsv:'تصدير CSV',resetFilters:'مسح المرشحات',
+    noRecords:'لا توجد مواد مطابقة',noRecordsSub:'غيّر مصطلحات البحث أو المرشحات.',
+    openDetails:'التفاصيل',saveItem:'حفظ',unsaveItem:'إزالة من المحفوظات',
+    statusNew:'جديدة',statusWatching:'قيد الدراسة',statusAnalyzing:'تم تحليلها',statusReviewed:'تمت المعالجة',
+    // Review Queue
+    reviewTitle:'مراجعة وانتقاء المعلومات',reviewSub:'مراجعة المواد الجديدة وقبول أو رفض أو تأجيل كل منها.',
+    acceptAnalyze:'قبول وتحليل',archiveItem:'أرشفة',ignoreItem:'تجاهل',
+    addNote:'إضافة ملاحظة…',reviewNote:'ملاحظة المراجعة',
+    reviewEmpty:'طابور المراجعة فارغ — جميع المواد تمت معالجتها.',
+    // Analysis
+    analysisTitle:'مختبر التحليل والتلخيص',analysisSub:'توليد قالب تحليل تجريبي لأي مادة — لا يتصل بنموذج ذكاء اصطناعي.',
+    selectRecord:'اختر مادة لتحليلها',runAnalysis:'تشغيل التحليل التجريبي',
+    analysisReady:'نتيجة تحليل تجريبية',importance:'الأهمية المعلوماتية',
+    analysisReason:'أسباب التقييم',executiveSummary:'الملخص التنفيذي',
+    keywords:'الكلمات المفتاحية',mainTopic:'الموضوع الرئيسي والفرعي',
+    entities:'الجهات والأشخاص والتقنيات',nature:'طبيعة المعلومة',
+    institutionImpact:'الأهمية للمؤسسة',potentialImpact:'التأثير المحتمل',
+    evidence:'الدليل والمصدر',analysisNone:'لم تُحلَّل هذه المادة بعد',
+    high:'مرتفعة',medium:'متوسطة',low:'منخفضة',
+    // Alerts
+    alertsTitle:'التنبيهات والمستجدات',alertsSub:'إشارات استراتيجية مرتبطة بمصادرها وموادها.',
+    alertReason:'سبب التنبيه',eventType:'نوع الإشارة',impact:'الأثر المحتمل',
+    followup:'المتابعة المقترحة',alertState:'حالة التنبيه',
+    newAlert:'جديد',investigating:'قيد الدراسة',resolved:'تمت المعالجة',
+    createAlert:'إنشاء تنبيه من المادة',noAlerts:'لا توجد تنبيهات بعد',
+    alertCreated:'أُنشئ التنبيه.',
+    // Distributions
+    distributionsTitle:'توزيع المعلومات',distributionsSub:'توجيه ملخصات المعلومات إلى الجهات المعنية — محاكاة.',
+    addDistribution:'إضافة ملاحظة توزيع',distTitle:'عنوان ملاحظة التوزيع',
+    distGroup:'الفريق أو الجهة المستلمة',distSummary:'ملخص المحتوى',
+    distPriority:'الأولوية',distItems:'المواد المرتبطة',distReports:'التقارير المرتبطة',
+    distDate:'تاريخ التوزيع',notSent:'بيانات محاكاة — لم يُرسَل فعلياً',
+    // Reports
+    reportsTitle:'التقارير المعلوماتية',reportsSub:'إنشاء تقارير من المواد والتنبيهات المحفوظة.',
+    createReport:'إنشاء تقرير',reportTitle:'عنوان التقرير',reportTopic:'موضوع اليقظة',
+    period:'الفترة الزمنية',reportPreview:'معاينة التقرير',summary:'الملخص التنفيذي',
+    findings:'أهم المعلومات والنتائج',trends:'الاتجاهات الملحوظة',
+    recommendation:'التوصيات',references:'المصادر والمراجع',
+    exportPdf:'طباعة / حفظ PDF',noReport:'لا يوجد تقرير للمعاينة',
+    reportSaved:'تم إنشاء التقرير.',
+    reportDisclaimer:'تقرير تجريبي — المحتوى محاكاة للمناقشة الأكاديمية.',
+    reportsHistory:'التقارير المحفوظة',generatedAt:'تاريخ الإنشاء',
+    // Effectiveness
+    effectivenessTitle:'تقييم فعالية اليقظة المعلوماتية',
+    effectivenessSub:'مؤشرات مشتقة من بيانات مساحة العمل الحالية.',
+    kpiItems:'المواد المرصودة',kpiSources:'مصادر نشطة',kpiPending:'بانتظار التحليل',
+    kpiAlerts:'تنبيهات جديدة',kpiNeeds:'احتياجات مسجلة',kpiReports:'تقارير منشأة',
+    kpiCoverage:'معدل التغطية',kpiAnalysisRate:'معدل التحليل',
+    trendInsufficient:'البيانات غير كافية للتحليل الاتجاهي',
+    // Cycle
+    cycleTitle:'دورة اليقظة المعلوماتية',cycleSub:'المراحل المتكاملة من تحديد الاحتياج إلى التقييم.',
+    // Dashboard
+    overviewTitle:'لوحة القيادة',overviewSub:'صورة مترابطة للمشهد المعلوماتي المؤسسي.',
+    lastItems:'آخر المواد المرصودة',activeAlerts:'التنبيهات النشطة',
+    quickActions:'إجراءات سريعة',demoCycle:'دورة اليقظة',
+    // Misc
+    noSource:'لا توجد مصادر بعد',noSourceSub:'أضف مصدراً تجريبياً.',
+    startHere:'إضافة أول مصدر',
+    loading:'جارٍ التحميل…',errorMsg:'حدث خطأ. تحقق من المدخلات.',
+    saved:'تم الحفظ.',statusUpdated:'تم تحديث الحالة.',
+    analysisGenerated:'أُنشئ قالب التحليل التجريبي.',
+    csvReady:'ملف CSV جاهز.',jsonReady:'تم تصدير البيانات.',
+    resetConfirm:'إعادة البيانات التجريبية؟ ستُحذف جميع التغييرات المحفوظة.',
+    resetDone:'أعيدت البيانات التجريبية.',
+    relatedItems:'مواد في نفس الموضوع',processingHistory:'سجل المعالجة',
+    noDescription:'لم يُضَف وصف.',scopeRequired:'أدخل مجال الرصد.',
+    noSignal:'لا توجد إشارات كافية',changeLanguage:'لغة الواجهة',
+    demoProgress:'دورة العرض التجريبي',demoRunning:'جارٍ تنفيذ السيناريو…',
+    demoComplete:'اكتمل السيناريو التجريبي',demoStop:'إيقاف العرض',
+    demoStarted:'بدأ السيناريو. جميع المراحل محاكاة محلية.',demoAlready:'السيناريو يعمل بالفعل.',
+    stageScope:'تحديد الاحتياج المعلوماتي',stageMonitor:'تشغيل الرصد المحاكى',
+    stageCollect:'ظهور مواد جديدة',stageAnalyze:'تحليل وتصنيف المادة',
+    stageSignal:'اكتشاف إشارة استراتيجية',stageAlert:'إطلاق التنبيه المبكر',
+    stageReport:'توليد التقرير والتوصيات',
+    // Topics
+    topicPreservation:'الحفظ الرقمي',topicAI:'الذكاء الاصطناعي',
+    topicKnowledge:'إدارة المعرفة',topicMetadata:'معايير الميتاداتا',
+    topicOpen:'الوصول المفتوح',topicDigitalization:'الرقمنة',
+    // Signal types
+    kindPolicy:'سياسة أو معيار',kindTechnology:'تحول تقني',
+    kindContinuity:'استمرارية وحفظ',kindAccess:'إتاحة وخدمات',
+    // Recommendations
+    recOne:'إجراء مراجعة خبراء لسياسة الحفظ والاستعادة الرقمية.',
+    recTwo:'تقييم توافق الميتاداتا قبل توسيع أي تكامل تقني.',
+    recThree:'مراجعة بشرية لأي أداة ذكاء اصطناعي قبل اعتمادها.',
+    recFour:'توثيق الأدوار والأدلة قبل اتخاذ قرار أو تخصيص موارد.',
+    scoreWhyHigh:'أهمية مرتفعة لتأثيرها المحتمل على السياسات أو استمرارية الإتاحة.',
+    scoreWhyMedium:'صلة عملية بعمليات المكتبة أو الأرشيف، مع أثر يحتاج إلى التحقق.',
+    scoreWhyLow:'إشارة مفيدة للمراقبة، دون دليل حالي على أثر عاجل.',
+    // Archive
+    archiveTitle:'الأرشيف المعلوماتي',archiveSub:'المواد التي تمت معالجتها ومراجعتها.',
+    // Priority
+    priorityItemsTitle:'المواد ذات الأولوية',priorityItemsSub:'مواد بأهمية مرتفعة لم يُنشأ لها تنبيه بعد.',
+    // Related
+    relatedTitle:'المعلومات المرتبطة',relatedSub:'تجميع المواد حسب الموضوع والمصدر.',
+    // Source classification
+    sourceClassTitle:'تصنيف المصادر',sourceClassSub:'المصادر مجمعة حسب النوع.',
+    sourceStatusTitle:'متابعة حالة المصادر',sourceStatusSub:'حالة كل مصدر مع إمكانية التحديث.',
+    // Notifications
+    notifications:'الإشعارات',markAllRead:'تعليم الكل كمقروء',noNotifications:'لا توجد إشعارات جديدة',
+    // DSM
+    dsmTitle:'خريطة الطلب والعرض المعلوماتي',dsmSub:'ربط الاحتياجات بالمصادر والمواد المتاحة.',
+    noItems:'لا توجد مواد',items:'مواد',
+    // Profile menu
+    workspaceInfo:'معلومات مساحة العمل',
+    hours:'ساعة',min:'دقيقة',date:'التاريخ',priority:'الأولوية',
+    allStatus:'جميع الحالات',dateFrom:'من',dateTo:'إلى',
+    noAnalysis:'لم يُجرَ تحليل بعد',
+    confirmOverwrite:'يوجد تحليل سابق. هل تريد الكتابة فوقه؟'
+  }
 };
-const TOPICS=['preservation','ai','knowledge','description','open','digitization'];
-const TOPIC_KEY={preservation:'topicPreservation',ai:'topicAI',knowledge:'topicKnowledge',description:'topicDescription',open:'topicOpen',digitization:'topicDigitalization'};
-const NAV=[['overview','grid','navOverview'],['records','inbox','navRecords'],['sources','radar','navSources'],['analysis','analysis','navAnalysis'],['alerts','bell','navAlerts'],['decisions','target','navDecisions'],['reports','report','navReports']];
-const STAGES=['stageScope','stageMonitor','stageCollect','stageAnalyze','stageSignal','stageAlert','stageReport'];
-const KEY='mirsad-workspace-v3';
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=s=>document.querySelector(s);
-const langCode={ar:'ar',fr:'fr-FR',en:'en-US'};
-const t=(key,vars={})=>{let s=(I[state?.language||'ar']||I.ar)[key]??I.ar[key]??key;return s.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'')};
-const localized=obj=>typeof obj==='string'?obj:(obj?.[state.language]||obj?.ar||'');
-const num=n=>new Intl.NumberFormat(langCode[state.language]||'ar').format(n||0);
-const nowISO=()=>new Date().toISOString();
-const agoDays=(days)=>new Date(Date.now()-days*86400000).toISOString();
-const formatDate=(v,short=false)=>{if(!v)return t('never');const d=new Date(v);return new Intl.DateTimeFormat(langCode[state.language]||'ar',{year:'numeric',month:short?'short':'long',day:'numeric'}).format(d)};
-const topicName=id=>t(TOPIC_KEY[id]||'topicKnowledge');
-const icon=name=>ICON[name]||ICON.file;
-function makeSeed(){
-  const sources=[
-    {id:'src-dpc',name:{ar:'تحالف الحفظ الرقمي',fr:'Digital Preservation Coalition',en:'Digital Preservation Coalition'},url:'https://www.dpconline.org',type:'network',description:{ar:'مصدر مهني تجريبي لموضوعات الاستدامة والحفظ الرقمي.',fr:'Source professionnelle de démonstration sur la conservation numérique.',en:'Demo professional source for digital preservation topics.'},topics:['preservation','digitization'],scope:'preservation',status:'active',lastCheck:agoDays(0)},
-    {id:'src-ifla',name:{ar:'الاتحاد الدولي لجمعيات المكتبات',fr:'IFLA',en:'International Federation of Library Associations'},url:'https://www.ifla.org',type:'network',description:{ar:'جهة مهنية تجريبية لخدمات المكتبات والتقنيات.',fr:'Organisation professionnelle de démonstration.',en:'Demo professional body for library services and technology.'},topics:['ai','knowledge','open'],scope:'ai',status:'active',lastCheck:agoDays(1)},
-    {id:'src-ica',name:{ar:'المجلس الدولي للأرشيف',fr:'Conseil international des archives',en:'International Council on Archives'},url:'https://www.ica.org',type:'institution',description:{ar:'مصدر تجريبي للمعايير والوصف والإتاحة الأرشيفية.',fr:'Source de démonstration sur les normes et la description archivistiques.',en:'Demo source for archival standards and description.'},topics:['description','open'],scope:'description',status:'active',lastCheck:agoDays(2)},
-    {id:'src-national',name:{ar:'المكتبة الوطنية · بوابة تجريبية',fr:'Bibliothèque nationale · portail démo',en:'National Library · Demo Portal'},url:'https://www.loc.gov',type:'institution',description:{ar:'بطاقة تمثيلية لبوابة وطنية؛ المواد المعروضة ليست منشورات فعلية.',fr:'Carte de démonstration ; les éléments affichés ne sont pas réels.',en:'Representative demo card; displayed items are not actual publications.'},topics:['knowledge','digitization'],scope:'knowledge',status:'paused',lastCheck:null}
-  ];
-  const data=[
-    ['preservation','src-dpc',3,86,'new','dp-risk','إطار لإدارة مخاطر الحفظ الرقمي في مؤسسات الذاكرة','A framework for digital preservation risk management in memory institutions','Cadre de gestion des risques de conservation numérique dans les institutions de mémoire','تعرض هذه المادة التجريبية مؤشرات لتقييم مخاطر فقدان الملفات الرقمية، وتربط خطط الاستعادة باستمرارية خدمات المكتبات ومراكز الأرشيف.','This simulated item outlines indicators for assessing digital file-loss risks and links recovery plans to continuity of library and archive services.','Cette information simulée présente des indicateurs de risque de perte de fichiers numériques et relie les plans de reprise à la continuité des services.',['استمرارية الإتاحة','مخاطر رقمية','الاستعادة'],'policy'],
-    ['ai','src-ifla',2,78,'new','ai-reference','الذكاء الاصطناعي التوليدي في خدمات البحث المرجعي','Generative AI in reference and research services','IA générative dans les services de référence et de recherche','إشارة افتراضية حول استخدام الأدوات التوليدية في تقديم الإجابات المرجعية، مع ضرورة التحقق البشري من الإحالات ودقة المصادر.','A hypothetical signal about generative tools in reference services, emphasizing human verification of citations and source accuracy.','Signal hypothétique sur les outils génératifs dans les services de référence, avec vérification humaine des citations et des sources.',['ذكاء اصطناعي','خدمات مرجعية','تحقق بشري'],'technology'],
-    ['description','src-ica',1,69,'watching','linked-data','البيانات المترابطة لتوسيع اكتشاف المجموعات الأرشيفية','Linked data to improve archival collection discovery','Les données liées pour faciliter la découverte des fonds d’archives','توضح المادة التوضيحية كيف يمكن لتوحيد عناصر الوصف والروابط الدلالية أن يحسن اكتشاف المجموعات عبر منصات الأرشيف.','This illustrative item describes how consistent description elements and semantic links may improve discovery across archive platforms.','Cette information illustrative montre comment des éléments descriptifs cohérents et des liens sémantiques peuvent améliorer la découverte.',['بيانات مترابطة','معايير وصف','اكتشاف'],'access'],
-    ['knowledge','src-national',2,62,'analyzing','metadata-exchange','قابلية تبادل البيانات الوصفية بين المستودعات','Metadata exchange across repositories','Échange des métadonnées entre dépôts','بطاقة تدريبية عن نقل السجلات بين أنظمة مؤسسية مع المحافظة على الاتساق وتقليل تكرار الإدخال.','A training example about transferring records between systems while preserving consistency and reducing duplicate entry.','Exemple pédagogique de transfert de notices entre systèmes, en préservant la cohérence et en limitant les doublons.',['تبادل البيانات','توافق الأنظمة','فهرسة'],'technology'],
-    ['preservation','src-dpc',5,72,'watching','fixity','التحقق الدوري من سلامة الملفات الرقمية','Periodic fixity checks for digital files','Vérification périodique de l’intégrité des fichiers numériques','مثال لمحور مراقبة البصمات الرقمية وسجلات التحقق في مستودعات الحفظ المؤسسي.','A sample topic on fixity checks and audit logs in institutional preservation repositories.','Exemple de contrôle d’empreintes numériques et de journaux d’audit dans les dépôts institutionnels.',['بصمة رقمية','سلامة الملفات','مستودعات'],'continuity'],
-    ['ai','src-ifla',4,58,'reviewed','arabic-ocr','تحسين التعرف الضوئي على النصوص العربية في المجموعات الممسوحة','Improving OCR for Arabic-language collections','Améliorer l’OCR des collections en langue arabe','إشارة نموذجية إلى أثر جودة التعرف الضوئي على قابلية البحث في المجموعات العربية، مع تنبيه إلى ضرورة مراجعة المخرجات.','A sample signal on OCR quality and searchability of Arabic collections, with a reminder to review generated text.','Signal d’exemple sur la qualité de l’OCR et la recherche dans les collections arabes, avec une vérification nécessaire.',['OCR','مجموعات عربية','إتاحة رقمية'],'technology'],
-    ['open','src-ica',6,51,'reviewed','open-heritage','مبادئ إتاحة المجموعات التراثية الرقمية','Principles for access to digital heritage collections','Principes d’accès aux collections patrimoniales numériques','ملخص تدريبي يوازن بين تحسين الإتاحة وقيود الحقوق والخصوصية والسياق الأرشيفي.','A training summary balancing access with rights, privacy, and archival context.','Synthèse pédagogique conciliant accès, droits, vie privée et contexte archivistique.',['إتاحة','حقوق','خصوصية'],'access']
-  ];
-  const records=data.map((d,i)=>({id:`seed-${i+1}`,topic:d[0],sourceId:d[1],createdAt:agoDays(d[2]),priority:d[3],status:d[4],slug:d[5],title:{ar:d[6],en:d[7],fr:d[8]},summary:{ar:d[9],en:d[10],fr:d[11]},keywords:d[12],signalType:d[13],saved:i===0,synthetic:true,history:[{key:'recordCaptured',params:{},createdAt:agoDays(d[2])}]}));
-  const alert={id:'alert-seed-1',recordId:'seed-1',priority:'high',status:'new',type:'continuity',createdAt:agoDays(0),reason:{ar:'أهمية مرتفعة لاستمرارية الوصول إلى الملفات الرقمية؛ الإشارة قابلة للمراجعة مع دليل المصدر.',fr:'Priorité élevée pour la continuité d’accès aux fichiers numériques ; signal à vérifier avec la source.',en:'High priority for continued access to digital files; verify the signal against its source.'},impact:{ar:'قد تتأثر استمرارية إتاحة المجموعات الرقمية إذا لم تُراجع خطط النسخ والاستعادة.',fr:'La continuité d’accès aux collections peut être affectée si les plans de copie et de reprise ne sont pas examinés.',en:'Access to digital collections may be affected if backup and recovery plans are not reviewed.'},action:{ar:'راجع سياسة الحفظ والنسخ الاحتياطي مع مسؤول المستودع الرقمي.',fr:'Examiner la politique de conservation et de sauvegarde avec le responsable du dépôt numérique.',en:'Review preservation and backup policy with the digital repository lead.'}};
-  return {version:3,language:'ar',page:'overview',collapsed:false,notice:true,sources,records,alerts:[alert],analyses:{},reports:[],logs:[{key:'demoLog1',params:{topic:'الحفظ الرقمي'},createdAt:agoDays(0)},{key:'demoLog2',params:{},createdAt:agoDays(0)},{key:'demoLog3',params:{},createdAt:agoDays(1)}],filters:{q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false},selectedIds:[],selectedRecord:'seed-1',currentReport:null,demo:null};
+// Add French and English as aliases (simplified — same keys, translated values)
+I.fr = { ...I.ar,
+  appName:'MIRṢĀD', appSub:'Système de veille informationnelle', prototype:'Prototype',
+  demoDisclaimer:'Données simulées localement ; aucune connexion externe ni IA réelle.',
+  simulatedData:'Simulation', demoLabel:'Démo',
+  navOverview:'Tableau de bord', navCycle:'Cycle de veille',
+  navNeeds:'Gestion des besoins', navNeedsList:'Besoins informationnels',
+  navDomains:'Domaines de veille', navProfiles:'Profils d\'intérêt',
+  navSources:'Gestion des sources', navSourcesList:'Sources d\'information',
+  navSourcesClass:'Classification', navSourcesStatus:'Suivi des sources',
+  navMonitoring:'Surveillance', navRecords:'Éléments surveillés',
+  navReview:'Révision et sélection', navAnalysis:'Analyse et résumé',
+  navAlerts:'Alertes', navAlertsList:'Alertes et actualités',
+  navPriority:'Éléments prioritaires', navRelated:'Informations liées',
+  navPublication:'Publication', navReports:'Rapports de veille',
+  navDistributions:'Distribution', navArchive:'Archive informationnelle',
+  navEvaluation:'Évaluation', navEffectiveness:'Efficacité de la veille',
+  startDemo:'Lancer la démo', active:'Actif', paused:'En pause', error:'Erreur',
+  high:'Élevée', medium:'Moyenne', low:'Faible',
+  statusNew:'Nouveau', statusWatching:'À étudier', statusAnalyzing:'Analysé', statusReviewed:'Traité'
+};
+I.en = { ...I.ar,
+  appName:'MIRṢĀD', appSub:'Information vigilance platform', prototype:'Prototype',
+  demoDisclaimer:'Data and outputs are locally simulated; no external connection or real AI.',
+  simulatedData:'Simulated', demoLabel:'Demo',
+  navOverview:'Dashboard', navCycle:'Intelligence Cycle',
+  navNeeds:'Information Needs Mgmt', navNeedsList:'Information Needs',
+  navDomains:'Watch Domains', navProfiles:'Interest Profiles',
+  navSources:'Source Management', navSourcesList:'Information Sources',
+  navSourcesClass:'Classification', navSourcesStatus:'Source Status',
+  navMonitoring:'Monitoring', navRecords:'Monitored Items',
+  navReview:'Review Queue', navAnalysis:'Analysis Lab',
+  navAlerts:'Updates Monitoring', navAlertsList:'Alerts & Updates',
+  navPriority:'Priority Items', navRelated:'Related Information',
+  navPublication:'Publication', navReports:'Intelligence Reports',
+  navDistributions:'Distribution', navArchive:'Information Archive',
+  navEvaluation:'Evaluation', navEffectiveness:'Effectiveness Assessment',
+  startDemo:'Run Demo Scenario', active:'Active', paused:'Paused', error:'Error',
+  high:'High', medium:'Medium', low:'Low',
+  statusNew:'New', statusWatching:'Under Review', statusAnalyzing:'Analyzed', statusReviewed:'Handled'
+};
+
+// ============================================================
+// NAV STRUCTURE — هيكل القائمة الجانبية
+// ============================================================
+const NAV_STRUCTURE = [
+  { id:'main-section', label:'navOverview', icon:'grid', items:[
+    { id:'overview', label:'navOverview', icon:'radar' },
+    { id:'cycle', label:'navCycle', icon:'refresh' }
+  ]},
+  { id:'needs-section', label:'navNeeds', icon:'target', items:[
+    { id:'needs-list', label:'navNeedsList', icon:'inbox' },
+    { id:'domains', label:'navDomains', icon:'archive' },
+    { id:'profiles', label:'navProfiles', icon:'bookmark' }
+  ]},
+  { id:'sources-section', label:'navSources', icon:'building', items:[
+    { id:'sources', label:'navSourcesList', icon:'building' },
+    { id:'sources-classification', label:'navSourcesClass', icon:'archive' },
+    { id:'sources-status', label:'navSourcesStatus', icon:'clock' }
+  ]},
+  { id:'monitoring-section', label:'navMonitoring', icon:'radar', items:[
+    { id:'records', label:'navRecords', icon:'inbox' },
+    { id:'review-queue', label:'navReview', icon:'check' },
+    { id:'analysis', label:'navAnalysis', icon:'analysis' }
+  ]},
+  { id:'alerts-section', label:'navAlerts', icon:'bell', items:[
+    { id:'alerts', label:'navAlertsList', icon:'bell' },
+    { id:'priority-items', label:'navPriority', icon:'spark' },
+    { id:'related-info', label:'navRelated', icon:'eye' }
+  ]},
+  { id:'publication-section', label:'navPublication', icon:'report', items:[
+    { id:'reports', label:'navReports', icon:'report' },
+    { id:'distributions', label:'navDistributions', icon:'download' },
+    { id:'archive', label:'navArchive', icon:'archive' }
+  ]},
+  { id:'evaluation-section', label:'navEvaluation', icon:'analysis', items:[
+    { id:'effectiveness', label:'navEffectiveness', icon:'spark' }
+  ]}
+];
+
+// ============================================================
+// SEED DATA — البيانات التجريبية المترابطة
+// ============================================================
+function nowISO(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return d.toISOString();
 }
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(!raw||raw.version!==3)return makeSeed();const seed=makeSeed();return {...seed,...raw,filters:{...seed.filters,...raw.filters},demo:raw.demo?.running?{...raw.demo,running:false,completed:raw.demo.completed||0}:raw.demo}}catch{return makeSeed()}}
-let state=loadState();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast(t('errorMessage'))}};
-const nameOf=s=>localized(s?.name)||t('sampleSource');
-const sourceOf=id=>state.sources.find(s=>s.id===id);
-const recordOf=id=>state.records.find(r=>r.id===id);
-function addRecordHistory(r,key,params={}){r.history=[...(r.history||[]),{key,params,createdAt:nowISO()}].slice(-30)}
-const statusLabel=status=>t(({new:'new',watching:'watching',analyzing:'analyzing',reviewed:'reviewed',active:'active',paused:'paused',error:'error',investigating:'investigating',resolved:'resolved'})[status]||status);
-const priorityWord=n=>n>=80?t('high'):n>=60?t('medium'):t('low');
-const reasonFor=r=>r.priority>=80?t('scoreWhyHigh'):r.priority>=60?t('scoreWhyMedium'):t('scoreWhyLow');
-function pushLog(key,params={}){state.logs.unshift({key,params,createdAt:nowISO()});state.logs=state.logs.slice(0,30)}
-function setPage(page){if(!NAV.some(n=>n[0]===page))return;state.page=page;save();renderShell();renderPage();closeMobile()}
-function renderShell(){
-  document.documentElement.lang=state.language;document.documentElement.dir=state.language==='ar'?'rtl':'ltr';
-  const labels=NAV.map(([id,ic,key])=>`<button class="nav-link ${state.page===id?'active':''}" type="button" data-nav="${id}" title="${esc(t(key))}"><span class="nav-icon">${icon(ic)}</span><span class="nav-label">${esc(t(key))}</span>${id==='alerts'&&unreadAlerts()?`<span class="nav-count">${num(unreadAlerts())}</span>`:''}</button>`).join('');
-  $('#app').className=`app-shell ${state.collapsed?'is-collapsed':''}`;
-  $('#app').innerHTML=`<div class="mobile-backdrop ${mobileOpen?'active':''}" data-action="close-mobile"></div><aside class="sidebar ${mobileOpen?'mobile-open':''}" id="sidebar"><a href="#overview" class="brand" data-nav="overview"><span class="brand-mark">${icon('radar')}</span><span class="brand-copy"><strong>MIRṢĀD</strong><small>${esc(t('sub'))}</small></span></a><div class="side-kicker">${esc(t('work'))}</div><nav class="primary-nav" aria-label="${esc(t('work'))}">${labels}</nav><div class="side-spacer"></div><div class="side-note"><span class="side-note-mark">MIRṢĀD / LAB</span><strong>${esc(t('slogan'))}</strong><p>${esc(t('demoDisclaimer'))}</p></div><div class="profile-block"><span class="avatar">م</span><span class="profile-copy"><strong>${esc(t('profile'))}</strong><small>${esc(t('profileSub'))}</small></span><button class="icon-btn" type="button" data-action="profile" aria-label="${esc(t('profileTitle'))}">${icon('more')}</button></div><div class="profile-menu" id="profileMenu" hidden><button type="button" data-action="export-json">${icon('download')} ${esc(t('exportData'))}</button><button type="button" data-action="reset-data">${icon('refresh')} ${esc(t('resetData'))}</button></div></aside><main class="main-column"><header class="topbar"><button class="icon-btn mobile-menu" type="button" data-action="mobile-menu" aria-label="Menu">${icon('menu')}</button><button class="icon-btn collapse-menu" type="button" data-action="collapse" aria-label="Toggle menu">${icon('grid')}</button><div class="breadcrumbs"><small>MIRṢĀD / ${esc(t('prototype'))}</small><strong>${esc(t(NAV.find(n=>n[0]===state.page)?.[2]||'navOverview'))}</strong></div><div class="topbar-spacer"></div><label class="global-search">${icon('search')}<span class="sr-only">${esc(t('search'))}</span><input id="globalSearch" type="search" placeholder="${esc(t('search'))}" value="${esc(state.globalSearch||'')}" /></label><select class="lang-select" id="languageSelect" aria-label="${esc(t('changeLanguage'))}"><option value="ar" ${state.language==='ar'?'selected':''}>عربي</option><option value="fr" ${state.language==='fr'?'selected':''}>FR</option><option value="en" ${state.language==='en'?'selected':''}>EN</option></select><div class="header-notif-wrap"><button class="icon-btn" type="button" data-action="notifications" aria-label="${esc(t('alertTitle'))}">${icon('bell')}${unreadAlerts()?'<span class="notif-dot"></span>':''}</button><div class="notification-menu" id="notificationMenu" hidden></div></div><button class="demo-button" type="button" data-action="demo">${icon('play')}<span>${esc(t('startDemo'))}</span></button></header><section class="page-wrap" id="pageRoot"></section></main>`;
+function pastISO(daysAgo) { return nowISO(-daysAgo); }
+
+function makeSeed() {
+  const domains = [
+    { id:'dom-1', name:{ar:'الحفظ الرقمي',fr:'Préservation numérique',en:'Digital Preservation'},
+      description:{ar:'متابعة معايير وممارسات الحفظ الرقمي طويل المدى.',fr:'Suivi des normes de préservation numérique à long terme.',en:'Monitoring digital preservation standards and practices.'},
+      color:'#2A7F6F', createdAt:pastISO(90), synthetic:true },
+    { id:'dom-2', name:{ar:'الذكاء الاصطناعي في المكتبات',fr:'IA en bibliothèques',en:'AI in Libraries'},
+      description:{ar:'رصد تطبيقات الذكاء الاصطناعي في المكتبات والأرشيف.',fr:'Surveillance des applications IA en bibliothèques et archives.',en:'Monitoring AI applications in libraries and archives.'},
+      color:'#1A3A5C', createdAt:pastISO(85), synthetic:true },
+    { id:'dom-3', name:{ar:'معايير الميتاداتا',fr:'Standards de métadonnées',en:'Metadata Standards'},
+      description:{ar:'متابعة تطور معايير وصف المعلومات والميتاداتا.',fr:'Suivi de l\'évolution des normes de description et de métadonnées.',en:'Tracking metadata description standards evolution.'},
+      color:'#7C3AED', createdAt:pastISO(80), synthetic:true }
+  ];
+
+  const needs = [
+    { id:'need-1', domainIds:['dom-1'],
+      title:{ar:'رصد معايير OAIS وتطبيقاتها',fr:'Suivi des normes OAIS et leurs applications',en:'Monitoring OAIS Standards and Applications'},
+      description:{ar:'متابعة أحدث تطورات معيار OAIS (نظام المعلومات الأرشيفي المفتوح) وتطبيقاته في مؤسسات الأرشيف.',fr:'Suivi des derniers développements du standard OAIS et ses applications.',en:'Following latest developments of the OAIS standard and its institutional applications.'},
+      priority:'عالية', responsible:{ar:'وحدة الأرشيف الرقمي',fr:'Unité archives numériques',en:'Digital Archives Unit'},
+      keywords:['OAIS','حفظ','معايير','أرشيف رقمي','استمرارية'],
+      startDate:'2025-01-01', coverageStatus:'partial', createdAt:pastISO(80), synthetic:true },
+    { id:'need-2', domainIds:['dom-2'],
+      title:{ar:'متابعة أدوات الذكاء الاصطناعي للفهرسة',fr:'Suivi des outils IA pour l\'indexation',en:'Tracking AI Tools for Cataloging'},
+      description:{ar:'رصد الأدوات والتطبيقات التي تعتمد الذكاء الاصطناعي في الفهرسة وتنظيم المعلومات.',fr:'Surveiller les outils d\'IA utilisés pour le catalogage et l\'organisation de l\'information.',en:'Monitoring AI-powered cataloging and information organization tools.'},
+      priority:'عالية', responsible:{ar:'قسم الفهرسة والتصنيف',fr:'Service catalogage',en:'Cataloging Department'},
+      keywords:['ذكاء اصطناعي','فهرسة','تصنيف','تلقائي','NLP'],
+      startDate:'2025-02-01', coverageStatus:'partial', createdAt:pastISO(75), synthetic:true },
+    { id:'need-3', domainIds:['dom-3'],
+      title:{ar:'تطور معايير Dublin Core والميتاداتا',fr:'Évolution des normes Dublin Core et métadonnées',en:'Evolution of Dublin Core and Metadata Standards'},
+      description:{ar:'متابعة تطور مجموعات الميتاداتا ومعايير الوصف كـ Dublin Core وEAD وMARC.',fr:'Suivi de l\'évolution des schémas de métadonnées et normes de description.',en:'Tracking metadata schema evolution including Dublin Core, EAD, and MARC.'},
+      priority:'متوسطة', responsible:{ar:'وحدة التوثيق والوصف',fr:'Unité description documentaire',en:'Documentation Unit'},
+      keywords:['Dublin Core','EAD','MARC','ميتاداتا','وصف'],
+      startDate:'2025-01-15', coverageStatus:'none', createdAt:pastISO(70), synthetic:true },
+    { id:'need-4', domainIds:['dom-1'],
+      title:{ar:'استراتيجيات الحفظ الرقمي طويل المدى',fr:'Stratégies de préservation numérique à long terme',en:'Long-term Digital Preservation Strategies'},
+      description:{ar:'رصد الاستراتيجيات والممارسات الفضلى لضمان استمرارية الوصول إلى المحتوى الرقمي.',fr:'Surveiller les stratégies et meilleures pratiques pour assurer la continuité d\'accès au contenu numérique.',en:'Monitoring strategies and best practices for digital content accessibility continuity.'},
+      priority:'متوسطة', responsible:{ar:'إدارة المركز',fr:'Direction du centre',en:'Center Management'},
+      keywords:['حفظ طويل المدى','emulation','migration','PDF/A','استمرارية'],
+      startDate:'2025-03-01', coverageStatus:'partial', createdAt:pastISO(60), synthetic:true },
+    { id:'need-5', domainIds:['dom-1','dom-3'],
+      title:{ar:'المستودعات الرقمية الموثوقة (TDR)',fr:'Dépôts numériques de confiance (TDR)',en:'Trusted Digital Repositories (TDR)'},
+      description:{ar:'متابعة معايير اعتماد وتقييم المستودعات الرقمية الموثوقة كـ ISO 16363.',fr:'Suivi des normes d\'accréditation des dépôts numériques de confiance.',en:'Monitoring trusted digital repository accreditation standards including ISO 16363.'},
+      priority:'منخفضة', responsible:{ar:'مجموعة عمل الجودة',fr:'Groupe de travail qualité',en:'Quality Working Group'},
+      keywords:['TDR','ISO 16363','اعتماد','جودة','موثوقية'],
+      startDate:'2025-04-01', coverageStatus:'none', createdAt:pastISO(50), synthetic:true }
+  ];
+
+  const profiles = [
+    { id:'prof-1', needId:'need-1',
+      surveillanceQuestions:[
+        {ar:'ما أحدث مراجعات معيار OAIS (ISO 14721)؟',fr:'Quelles sont les dernières révisions de la norme OAIS?',en:'What are the latest revisions to the OAIS standard?'},
+        {ar:'كيف تُطبّق مؤسسات الأرشيف معيار OAIS عملياً؟',fr:'Comment les archives appliquent-elles concrètement OAIS?',en:'How do archival institutions practically implement OAIS?'}
+      ],
+      monitoringCriteria:{ar:'المراجعات الرسمية للمعيار والمقالات العلمية والتقارير المؤسسية.',fr:'Révisions officielles du standard, articles scientifiques, rapports institutionnels.',en:'Official standard revisions, scientific articles, institutional reports.'},
+      keyTerms:['OAIS','ISO 14721','Open Archival Information System','نظام المعلومات الأرشيفي','SIP DIP AIP'],
+      createdAt:pastISO(78), synthetic:true },
+    { id:'prof-2', needId:'need-2',
+      surveillanceQuestions:[
+        {ar:'ما أدوات الذكاء الاصطناعي المستخدمة في الفهرسة التلقائية؟',fr:'Quels outils IA sont utilisés pour le catalogage automatique?',en:'What AI tools are used for automated cataloging?'},
+        {ar:'ما مدى دقة وموثوقية الفهرسة التلقائية؟',fr:'Quelle est la précision du catalogage automatisé?',en:'What is the accuracy of AI-based cataloging?'}
+      ],
+      monitoringCriteria:{ar:'الأبحاث التقنية والتجارب العملية في المكتبات.',fr:'Recherches techniques et expériences pratiques en bibliothèques.',en:'Technical research and practical library experiments.'},
+      keyTerms:['ML cataloging','NLP','automated indexing','فهرسة ذكية','تصنيف تلقائي'],
+      createdAt:pastISO(72), synthetic:true },
+    { id:'prof-3', needId:'need-3',
+      surveillanceQuestions:[
+        {ar:'ما التغييرات الأخيرة في معيار Dublin Core؟',fr:'Quels sont les changements récents dans Dublin Core?',en:'What are recent changes to Dublin Core?'},
+        {ar:'كيف تتكامل الميتاداتا مع تقنيات الويب الدلالي؟',fr:'Comment les métadonnées s\'intègrent au web sémantique?',en:'How do metadata standards integrate with semantic web technologies?'}
+      ],
+      monitoringCriteria:{ar:'توثيق المعايير والمقالات المتخصصة في علم المعلومات.',fr:'Documentation des normes et articles spécialisés en sciences de l\'information.',en:'Standard documentation and specialized library science articles.'},
+      keyTerms:['Dublin Core','RDF','Linked Data','schema.org','وصف بيانات'],
+      createdAt:pastISO(68), synthetic:true },
+    { id:'prof-4', needId:'need-4',
+      surveillanceQuestions:[
+        {ar:'ما استراتيجيات الهجرة والمحاكاة الأكثر استخداماً؟',fr:'Quelles stratégies de migration et d\'émulation sont les plus utilisées?',en:'What migration and emulation strategies are most commonly used?'},
+        {ar:'كيف تضمن المؤسسات استمرارية الوصول للأصول الرقمية؟',fr:'Comment les institutions garantissent-elles la continuité d\'accès aux actifs numériques?',en:'How do institutions ensure continuous access to digital assets?'}
+      ],
+      monitoringCriteria:{ar:'التقارير التقنية والدراسات الميدانية.',fr:'Rapports techniques et études de cas.',en:'Technical reports and case studies.'},
+      keyTerms:['digital migration','emulation','format obsolescence','PDF/A','format normalization'],
+      createdAt:pastISO(58), synthetic:true },
+    { id:'prof-5', needId:'need-5',
+      surveillanceQuestions:[
+        {ar:'ما متطلبات الاعتماد وفق ISO 16363؟',fr:'Quelles sont les exigences d\'accréditation selon ISO 16363?',en:'What are the accreditation requirements under ISO 16363?'},
+        {ar:'كيف يمكن تقييم موثوقية المستودع الرقمي؟',fr:'Comment évaluer la fiabilité d\'un dépôt numérique?',en:'How can digital repository trustworthiness be assessed?'}
+      ],
+      monitoringCriteria:{ar:'وثائق معايير ISO والأدلة التقنية.',fr:'Documents ISO et guides techniques.',en:'ISO standard documents and technical guides.'},
+      keyTerms:['TDR','ISO 16363','TRAC','nestor','audit criteria'],
+      createdAt:pastISO(48), synthetic:true }
+  ];
+
+  const sources = [
+    { id:'src-1', name:{ar:'مجلة المكتبات والمعلومات العربية',fr:'Revue des bibliothèques et de l\'information arabes',en:'Arab Libraries and Information Journal'},
+      url:'https://journals.example.org/lia', type:'journal',
+      description:{ar:'مجلة علمية محكّمة متخصصة في علم المكتبات والمعلومات في العالم العربي.',fr:'Revue scientifique spécialisée en sciences de l\'information dans le monde arabe.',en:'Peer-reviewed journal specializing in library and information science in the Arab world.'},
+      domainIds:['dom-1','dom-3'], status:'active', monitoringFrequency:'weekly',
+      lastCheck:pastISO(2), createdAt:pastISO(85), synthetic:true },
+    { id:'src-2', name:{ar:'مستودع DSpace IFLA',fr:'Dépôt DSpace IFLA',en:'IFLA DSpace Repository'},
+      url:'https://repository.ifla.org/dspace', type:'repository',
+      description:{ar:'المستودع الرقمي للاتحاد الدولي لجمعيات ومؤسسات المكتبات.',fr:'Dépôt numérique de la Fédération internationale des associations de bibliothèques.',en:'Digital repository of the International Federation of Library Associations.'},
+      domainIds:['dom-1'], status:'active', monitoringFrequency:'weekly',
+      lastCheck:pastISO(3), createdAt:pastISO(80), synthetic:true },
+    { id:'src-3', name:{ar:'موقع UNESCO للتوثيق',fr:'Site UNESCO documentation',en:'UNESCO Documentation Site'},
+      url:'https://www.unesco.org/documentation', type:'institution',
+      description:{ar:'بوابة وثائق ومطبوعات منظمة اليونسكو المتعلقة بالمكتبات والأرشيف.',fr:'Portail de documents et publications UNESCO sur les bibliothèques et archives.',en:'UNESCO documentation portal covering libraries and archives.'},
+      domainIds:['dom-2','dom-3'], status:'active', monitoringFrequency:'monthly',
+      lastCheck:pastISO(7), createdAt:pastISO(75), synthetic:true },
+    { id:'src-4', name:{ar:'موقع COPTR للأدوات الرقمية',fr:'Site COPTR outils numériques',en:'COPTR Digital Tools Site'},
+      url:'https://coptr.digipres.org', type:'institution',
+      description:{ar:'سجل أدوات الحفظ الرقمي المجتمعي — قاعدة بيانات شاملة لأدوات حفظ المحتوى الرقمي.',fr:'Registre communautaire des outils de préservation numérique.',en:'Community Owned digital Preservation Tool Registry.'},
+      domainIds:['dom-1'], status:'active', monitoringFrequency:'monthly',
+      lastCheck:pastISO(10), createdAt:pastISO(70), synthetic:true },
+    { id:'src-5', name:{ar:'شبكة PASIG المهنية',fr:'Réseau professionnel PASIG',en:'PASIG Professional Network'},
+      url:'https://pasig.org/network', type:'network',
+      description:{ar:'مجموعة حفظ الأصول الرقمية للصناعة والحكومة — شبكة متخصصة في الحفظ الرقمي.',fr:'Preservation and Archiving Special Interest Group — réseau spécialisé en préservation numérique.',en:'Preservation and Archiving Special Interest Group — specialized digital preservation network.'},
+      domainIds:['dom-1','dom-2'], status:'paused', monitoringFrequency:'weekly',
+      lastCheck:null, createdAt:pastISO(65), synthetic:true },
+    { id:'src-6', name:{ar:'خلاصة RSS المكتبات الرقمية',fr:'Flux RSS bibliothèques numériques',en:'Digital Libraries RSS Feed'},
+      url:'https://dlib.org/rss/feed', type:'rss',
+      description:{ar:'خلاصة آر إس إس لأحدث المقالات في مجال الذكاء الاصطناعي والميتاداتا.',fr:'Flux RSS des derniers articles sur l\'IA et les métadonnées en bibliothèques.',en:'RSS feed for latest articles on AI and metadata in digital libraries.'},
+      domainIds:['dom-2','dom-3'], status:'active', monitoringFrequency:'daily',
+      lastCheck:pastISO(1), createdAt:pastISO(60), synthetic:true }
+  ];
+
+  const items = [
+    // dom-1: الحفظ الرقمي (6 مواد)
+    { id:'item-1', sourceId:'src-2', needId:'need-1', domainId:'dom-1', topic:'preservation',
+      title:{ar:'المراجعة الثالثة لمعيار OAIS: تحديثات جوهرية في نموذج المعلومات',fr:'3e révision OAIS : mises à jour majeures du modèle d\'information',en:'OAIS 3rd Revision: Major Updates to the Information Model'},
+      summary:{ar:'تستعرض هذه الدراسة التحديثات الجوهرية في المراجعة الثالثة لمعيار OAIS، مع التركيز على تحسينات نموذج المعلومات وآليات الوصول.',fr:'Cette étude présente les mises à jour de la 3e révision OAIS.',en:'This study reviews major updates in the third OAIS revision.'},
+      body:{ar:'يُعدّ معيار OAIS (ISO 14721) الركيزة الأساسية لتصميم مستودعات الأرشيف الرقمية. تتناول المراجعة الثالثة تحديثات جوهرية تشمل توسيع نموذج المعلومات وتوضيح آليات الحفاظ على البيانات. تُقدّم الدراسة تحليلاً مقارناً بين النسختين السابقة والحالية.',fr:'La norme OAIS constitue le fondement des archives numériques.',en:'The OAIS standard is fundamental to digital archive design.'},
+      keywords:['OAIS','ISO 14721','نموذج معلومات','حفظ رقمي','مراجعة معيار'],
+      priority:88, status:'analyzing', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://repository.ifla.org/dspace/item/oais-rev3',
+      history:[{key:'recordCaptured',createdAt:pastISO(25)},{key:'statusUpdated',value:'analyzing',createdAt:pastISO(10)}],
+      createdAt:pastISO(25), synthetic:true },
+    { id:'item-2', sourceId:'src-1', needId:'need-1', domainId:'dom-1', topic:'preservation',
+      title:{ar:'تقييم أداء مستودعات الأرشيف الرقمي وفق معايير ISO',fr:'Évaluation des dépôts d\'archives numériques selon les normes ISO',en:'Evaluating Digital Archive Repositories Against ISO Standards'},
+      summary:{ar:'تقييم منهجي لأداء مستودعات الأرشيف الرقمي وفق المعايير الدولية.',fr:'Évaluation systématique des dépôts d\'archives numériques.',en:'Systematic evaluation of digital archive repositories against international standards.'},
+      body:{ar:'تعتمد المؤسسات الأرشيفية معايير ISO 16363 وISO 14721 لتقييم جودة وموثوقية مستودعاتها الرقمية. تستعرض هذه الدراسة منهجية تقييم متكاملة.',fr:'Les institutions archivistiques s\'appuient sur ISO 16363.',en:'Archival institutions rely on ISO 16363 and 14721 for quality assessment.'},
+      keywords:['ISO 16363','تقييم','مستودع رقمي','جودة','اعتماد'],
+      priority:72, status:'watching', saved:true, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://journals.example.org/lia/item/iso-eval',
+      history:[{key:'recordCaptured',createdAt:pastISO(22)},{key:'savedToggled',createdAt:pastISO(20)}],
+      createdAt:pastISO(22), synthetic:true },
+    { id:'item-3', sourceId:'src-4', needId:'need-4', domainId:'dom-1', topic:'preservation',
+      title:{ar:'أدوات المحاكاة في الحفظ الرقمي: مقارنة بين QEMU وBwFLA',fr:'Outils d\'émulation en préservation numérique : comparaison QEMU et BwFLA',en:'Emulation Tools in Digital Preservation: QEMU vs BwFLA Comparison'},
+      summary:{ar:'مقارنة تقنية بين أبرز أدوات المحاكاة المستخدمة في الحفظ الرقمي.',fr:'Comparaison technique entre les principaux outils d\'émulation.',en:'Technical comparison of leading emulation tools for digital preservation.'},
+      body:{ar:'تُعدّ المحاكاة إحدى الاستراتيجيات الأساسية للحفظ الرقمي طويل المدى، وتتيح إعادة تشغيل البرامج القديمة على البنية التحتية الحديثة.',fr:'L\'émulation est l\'une des stratégies fondamentales de préservation.',en:'Emulation is a core long-term digital preservation strategy.'},
+      keywords:['emulation','QEMU','BwFLA','محاكاة','حفظ تقني'],
+      priority:92, status:'analyzing', saved:false, reviewNote:null,
+      signalType:'technology', syntheticUrl:'https://coptr.digipres.org/item/emulation-tools',
+      history:[{key:'recordCaptured',createdAt:pastISO(18)},{key:'statusUpdated',value:'analyzing',createdAt:pastISO(8)}],
+      createdAt:pastISO(18), synthetic:true },
+    { id:'item-4', sourceId:'src-2', needId:'need-1', domainId:'dom-1', topic:'preservation',
+      title:{ar:'تطبيق معيار OAIS في مؤسسات الأرشيف المغاربي',fr:'Application de la norme OAIS dans les archives maghrébines',en:'OAIS Standard Application in Maghrebi Archival Institutions'},
+      summary:{ar:'دراسة ميدانية حول تطبيق معيار OAIS في مؤسسات الأرشيف بالمنطقة المغاربية.',fr:'Étude de terrain sur l\'application d\'OAIS dans les archives maghrébines.',en:'Field study on OAIS implementation in Maghrebi archival institutions.'},
+      keywords:['OAIS','أرشيف مغاربي','تطبيق','دراسة ميدانية','شمال أفريقيا'],
+      priority:65, status:'new', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://repository.ifla.org/dspace/item/oais-maghreb',
+      history:[{key:'recordCaptured',createdAt:pastISO(15)}],
+      createdAt:pastISO(15), synthetic:true },
+    { id:'item-5', sourceId:'src-1', needId:'need-4', domainId:'dom-1', topic:'continuity',
+      title:{ar:'هجرة الأصول الرقمية: تجارب وتحديات المكتبات الوطنية',fr:'Migration des actifs numériques : expériences des bibliothèques nationales',en:'Digital Asset Migration: National Library Experiences and Challenges'},
+      summary:{ar:'تجارب المكتبات الوطنية في هجرة الأصول الرقمية وإدارة التقادم.',fr:'Expériences des bibliothèques nationales dans la migration d\'actifs numériques.',en:'National library experiences in digital asset migration and obsolescence management.'},
+      body:{ar:'تواجه المكتبات الوطنية تحديات متزايدة في إدارة تقادم التنسيقات وضمان استمرارية الوصول للموارد الرقمية.',fr:'Les bibliothèques nationales font face à des défis croissants.',en:'National libraries face growing challenges in format obsolescence management.'},
+      keywords:['هجرة رقمية','تقادم التنسيقات','PDF/A','استمرارية الوصول','مكتبة وطنية'],
+      priority:75, status:'analyzing', saved:true, reviewNote:'مادة مهمة للتقرير الفصلي',
+      signalType:'continuity', syntheticUrl:'https://journals.example.org/lia/item/migration-national',
+      history:[{key:'recordCaptured',createdAt:pastISO(12)},{key:'savedToggled',createdAt:pastISO(10)},{key:'statusUpdated',value:'analyzing',createdAt:pastISO(5)}],
+      createdAt:pastISO(12), synthetic:true },
+    { id:'item-6', sourceId:'src-4', needId:'need-4', domainId:'dom-1', topic:'preservation',
+      title:{ar:'دليل أدوات الحفظ الرقمي المفتوحة المصدر',fr:'Guide des outils de préservation numérique open source',en:'Guide to Open Source Digital Preservation Tools'},
+      summary:{ar:'دليل شامل لأدوات الحفظ الرقمي مفتوحة المصدر المتاحة للمؤسسات.',fr:'Guide complet des outils de préservation numérique open source.',en:'Comprehensive guide to open source digital preservation tools for institutions.'},
+      keywords:['أدوات مفتوحة','Archivematica','DSpace','open source','حفظ رقمي'],
+      priority:58, status:'reviewed', saved:false, reviewNote:null,
+      signalType:'technology', syntheticUrl:'https://coptr.digipres.org/item/oss-guide',
+      history:[{key:'recordCaptured',createdAt:pastISO(30)},{key:'statusUpdated',value:'reviewed',createdAt:pastISO(20)}],
+      createdAt:pastISO(30), synthetic:true },
+
+    // dom-2: الذكاء الاصطناعي (5 مواد)
+    { id:'item-7', sourceId:'src-3', needId:'need-2', domainId:'dom-2', topic:'ai',
+      title:{ar:'تطبيقات GPT-4 في الفهرسة الآلية للمجموعات المكتبية',fr:'Applications GPT-4 dans le catalogage automatisé des collections',en:'GPT-4 Applications in Automated Library Collection Cataloging'},
+      summary:{ar:'تقييم استخدام نماذج اللغة الكبيرة (LLM) في الفهرسة الآلية للمجموعات المكتبية.',fr:'Évaluation de l\'utilisation des grands modèles de langage dans le catalogage automatisé.',en:'Evaluation of large language models for automated library cataloging.'},
+      body:{ar:'تُقدّم هذه الدراسة تجربة عملية لاستخدام GPT-4 في الفهرسة الآلية، مقارنةً بمعايير الجودة التقليدية.',fr:'Cette étude présente une expérience pratique d\'utilisation de GPT-4.',en:'This study presents a practical GPT-4 cataloging experiment.'},
+      keywords:['GPT-4','LLM','فهرسة آلية','ذكاء اصطناعي','MARC'],
+      priority:85, status:'analyzing', saved:false, reviewNote:null,
+      signalType:'technology', syntheticUrl:'https://www.unesco.org/documentation/item/gpt4-cataloging',
+      history:[{key:'recordCaptured',createdAt:pastISO(20)},{key:'statusUpdated',value:'analyzing',createdAt:pastISO(7)}],
+      createdAt:pastISO(20), synthetic:true },
+    { id:'item-8', sourceId:'src-6', needId:'need-2', domainId:'dom-2', topic:'ai',
+      title:{ar:'خوارزميات التصنيف التلقائي للوثائق الأرشيفية',fr:'Algorithmes de classification automatique des documents d\'archives',en:'Automatic Classification Algorithms for Archival Documents'},
+      summary:{ar:'استعراض للخوارزميات والأساليب المستخدمة في التصنيف التلقائي للوثائق الأرشيفية.',fr:'Revue des algorithmes de classification automatique des documents d\'archives.',en:'Review of algorithms for automatic archival document classification.'},
+      keywords:['تصنيف تلقائي','NLP','وثائق أرشيفية','خوارزمية','تعلم آلي'],
+      priority:70, status:'watching', saved:false, reviewNote:null,
+      signalType:'technology', syntheticUrl:'https://dlib.org/rss/item/auto-class',
+      history:[{key:'recordCaptured',createdAt:pastISO(16)}],
+      createdAt:pastISO(16), synthetic:true },
+    { id:'item-9', sourceId:'src-3', needId:'need-2', domainId:'dom-2', topic:'ai',
+      title:{ar:'التحيز في نماذج الذكاء الاصطناعي وأثره على إتاحة المعلومات',fr:'Les biais dans les modèles IA et leur impact sur l\'accès à l\'information',en:'Bias in AI Models and Its Impact on Information Access'},
+      summary:{ar:'دراسة تبحث في التحيزات الكامنة في نماذج الذكاء الاصطناعي المستخدمة في خدمات المكتبات.',fr:'Étude sur les biais dans les modèles IA utilisés dans les services de bibliothèques.',en:'Study on inherent biases in AI models used in library services.'},
+      keywords:['تحيز','fairness','AI bias','إتاحة','نموذج لغوي'],
+      priority:63, status:'new', saved:false, reviewNote:null,
+      signalType:'access', syntheticUrl:'https://www.unesco.org/documentation/item/ai-bias',
+      history:[{key:'recordCaptured',createdAt:pastISO(8)}],
+      createdAt:pastISO(8), synthetic:true },
+    { id:'item-10', sourceId:'src-6', needId:'need-2', domainId:'dom-2', topic:'ai',
+      title:{ar:'ChatGPT كأداة مساعدة للباحثين في خدمات المرجع المكتبي',fr:'ChatGPT comme outil d\'aide aux chercheurs dans les services de référence',en:'ChatGPT as a Research Aid in Library Reference Services'},
+      summary:{ar:'تجربة استخدام ChatGPT في خدمات المرجع المكتبي ومساعدة الباحثين.',fr:'Expérience d\'utilisation de ChatGPT dans les services de référence bibliothécaire.',en:'Experience using ChatGPT in library reference services.'},
+      body:{ar:'تتزايد تجارب المكتبات في توظيف نماذج المحادثة الذكية كـ ChatGPT لدعم خدمات الإحالة والإجابة عن استفسارات الباحثين.',fr:'Les expériences de bibliothèques avec les chatbots intelligents se multiplient.',en:'Library experiments with intelligent chatbots are multiplying.'},
+      keywords:['ChatGPT','خدمة مرجع','مساعد بحثي','تفاعل','مكتبة'],
+      priority:68, status:'analyzing', saved:true, reviewNote:null,
+      signalType:'access', syntheticUrl:'https://dlib.org/rss/item/chatgpt-reference',
+      history:[{key:'recordCaptured',createdAt:pastISO(14)},{key:'savedToggled',createdAt:pastISO(12)},{key:'statusUpdated',value:'analyzing',createdAt:pastISO(6)}],
+      createdAt:pastISO(14), synthetic:true },
+    { id:'item-11', sourceId:'src-5', needId:'need-2', domainId:'dom-2', topic:'ai',
+      title:{ar:'الأخلاقيات في تطبيق الذكاء الاصطناعي بمؤسسات المعلومات',fr:'Éthique de l\'IA dans les institutions d\'information',en:'Ethics in AI Applications for Information Institutions'},
+      summary:{ar:'إطار أخلاقي لتطبيق الذكاء الاصطناعي في مؤسسات المعلومات والمكتبات.',fr:'Cadre éthique pour l\'IA dans les institutions d\'information.',en:'Ethical framework for AI in information institutions.'},
+      keywords:['أخلاقيات','مسؤولية','ذكاء اصطناعي أخلاقي','شفافية','خصوصية'],
+      priority:55, status:'reviewed', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://pasig.org/item/ai-ethics',
+      history:[{key:'recordCaptured',createdAt:pastISO(35)},{key:'statusUpdated',value:'reviewed',createdAt:pastISO(25)}],
+      createdAt:pastISO(35), synthetic:true },
+
+    // dom-3: معايير الميتاداتا (4 مواد)
+    { id:'item-12', sourceId:'src-1', needId:'need-3', domainId:'dom-3', topic:'metadata',
+      title:{ar:'Dublin Core المحسّن: نحو معيار أكثر مرونة للمستودعات الرقمية',fr:'Dublin Core amélioré : vers un standard plus flexible pour les dépôts numériques',en:'Enhanced Dublin Core: Toward a More Flexible Standard for Digital Repositories'},
+      summary:{ar:'تحليل التطورات الأخيرة في معيار Dublin Core ومقترحات تحسينه.',fr:'Analyse des évolutions récentes de Dublin Core.',en:'Analysis of recent Dublin Core developments and improvement proposals.'},
+      keywords:['Dublin Core','qualified DC','DCMI','interopérabilité','مرونة'],
+      priority:60, status:'new', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://journals.example.org/lia/item/dc-enhanced',
+      history:[{key:'recordCaptured',createdAt:pastISO(11)}],
+      createdAt:pastISO(11), synthetic:true },
+    { id:'item-13', sourceId:'src-6', needId:'need-3', domainId:'dom-3', topic:'metadata',
+      title:{ar:'MARC21 مقابل RDA: أيهما أنسب لمكتبات العالم العربي؟',fr:'MARC21 vs RDA : lequel convient mieux aux bibliothèques du monde arabe?',en:'MARC21 vs RDA: Which is Better Suited for Arab World Libraries?'},
+      summary:{ar:'دراسة مقارنة بين معياريَي MARC21 وRDA في سياق المكتبات العربية.',fr:'Étude comparative entre MARC21 et RDA dans le contexte des bibliothèques arabes.',en:'Comparative study of MARC21 and RDA in the Arab library context.'},
+      keywords:['MARC21','RDA','مكتبات عربية','فهرسة','معيار وصف'],
+      priority:58, status:'watching', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://dlib.org/rss/item/marc-rda',
+      history:[{key:'recordCaptured',createdAt:pastISO(9)}],
+      createdAt:pastISO(9), synthetic:true },
+    { id:'item-14', sourceId:'src-3', needId:'need-5', domainId:'dom-3', topic:'metadata',
+      title:{ar:'Linked Data والويب الدلالي في الأرشيف الوطني',fr:'Linked Data et web sémantique dans les archives nationales',en:'Linked Data and Semantic Web in National Archives'},
+      summary:{ar:'تجارب تطبيق Linked Data والويب الدلالي في الأرشيفات الوطنية الأوروبية.',fr:'Expériences d\'application du Linked Data dans les archives nationales européennes.',en:'Linked Data and Semantic Web implementation in European national archives.'},
+      keywords:['Linked Data','RDF','SPARQL','ويب دلالي','أرشيف وطني'],
+      priority:62, status:'new', saved:false, reviewNote:null,
+      signalType:'technology', syntheticUrl:'https://www.unesco.org/documentation/item/linked-data-archives',
+      history:[{key:'recordCaptured',createdAt:pastISO(7)}],
+      createdAt:pastISO(7), synthetic:true },
+    { id:'item-15', sourceId:'src-1', needId:'need-3', domainId:'dom-3', topic:'metadata',
+      title:{ar:'تحديات توحيد الميتاداتا في المستودعات الرقمية العربية',fr:'Défis de l\'harmonisation des métadonnées dans les dépôts arabes',en:'Metadata Harmonization Challenges in Arab Digital Repositories'},
+      summary:{ar:'دراسة تستكشف التحديات التقنية والمؤسسية في توحيد الميتاداتا عبر المستودعات الرقمية العربية.',fr:'Étude explorant les défis d\'harmonisation des métadonnées.',en:'Study exploring metadata harmonization challenges in Arab repositories.'},
+      keywords:['توحيد','تشغيل بيني','OAI-PMH','مستودع رقمي','عربي'],
+      priority:55, status:'reviewed', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:'https://journals.example.org/lia/item/metadata-harmony',
+      history:[{key:'recordCaptured',createdAt:pastISO(28)},{key:'statusUpdated',value:'reviewed',createdAt:pastISO(18)}],
+      createdAt:pastISO(28), synthetic:true }
+  ];
+
+  const analyses = {
+    'item-1': {
+      score:88, kindKey:'kindPolicy', createdAt:pastISO(10),
+      summary:{ar:'المراجعة الثالثة لمعيار OAIS تُدخل تحسينات جوهرية على نموذج المعلومات وآليات الوصول، مما يستوجب مراجعة بنية المستودعات الحالية للتوافق مع المتطلبات الجديدة.',fr:'La 3e révision OAIS introduit des améliorations majeures justifiant une révision des dépôts.',en:'The 3rd OAIS revision introduces major improvements requiring current repository structure review.'},
+      keywords:['OAIS','ISO 14721','نموذج المعلومات','SIP','DIP','AIP','مستودع رقمي'],
+      primaryTopic:'preservation', secondaryTopic:'standards',
+      entities:{organisations:['ISO','CCSDS','IFLA'],persons:[],technologies:['OAIS','ISO 14721','DSpace']},
+      relevance:{ar:'بالغة الأهمية لمؤسسات الأرشيف التي تعتمد OAIS كمرجع تصميمي.',fr:'Très pertinent pour les archives utilisant OAIS.',en:'Highly relevant for archival institutions using OAIS as a design reference.'},
+      impact:{ar:'قد تستلزم المراجعة تحديثات في بنية المستودعات وسياسات الحفظ.',fr:'La révision peut nécessiter des mises à jour des dépôts.',en:'The revision may require repository architecture and policy updates.'},
+      reason:{ar:'أهمية مرتفعة لتأثيرها المحتمل على سياسات الحفظ وبنية المستودعات الرقمية.',fr:'Impact potentiel élevé sur les politiques de préservation.',en:'High importance due to potential impact on preservation policies and repository architecture.'},
+      reasons:[
+        {ar:'التحديثات الجوهرية في نموذج المعلومات تؤثر مباشرة على تصميم أنظمة الحفظ الرقمي.',fr:'Les mises à jour du modèle d\'information affectent directement la conception des systèmes.',en:'Core updates to the information model directly affect digital preservation system design.'},
+        {ar:'الامتثال للمراجعة الجديدة قد يستلزم تعديلات تقنية ومؤسسية معتبرة.',fr:'La conformité peut nécessiter des ajustements techniques et institutionnels.',en:'Compliance with the new revision may require significant technical and institutional adjustments.'}
+      ],
+      synthetic:true
+    },
+    'item-3': {
+      score:92, kindKey:'kindTechnology', createdAt:pastISO(8),
+      summary:{ar:'المقارنة بين QEMU وBwFLA تكشف عن مزايا وعيوب لكل أداة في سياقات الحفظ الرقمي المختلفة، مما يوفر دليلاً عملياً للمؤسسات في اختيار الأداة المناسبة.',fr:'La comparaison QEMU/BwFLA révèle des avantages et inconvénients pour chaque outil.',en:'QEMU vs BwFLA comparison reveals strengths and weaknesses in different preservation contexts.'},
+      keywords:['emulation','QEMU','BwFLA','محاكاة','حفظ تقني','تقادم','استمرارية'],
+      primaryTopic:'preservation', secondaryTopic:'emulation',
+      entities:{organisations:['DigiPres','KB National Library'],persons:[],technologies:['QEMU','BwFLA','Emulation as a Service']},
+      relevance:{ar:'ضرورية لمؤسسات تعتمد استراتيجية المحاكاة في خططها للحفظ طويل المدى.',fr:'Essentiel pour les institutions utilisant l\'émulation.',en:'Essential for institutions relying on emulation in long-term preservation plans.'},
+      impact:{ar:'قد يساعد في اتخاذ قرار مؤسسي بشأن اعتماد إحدى الأداتين.',fr:'Peut aider à prendre une décision institutionnelle.',en:'May inform institutional decision on tool adoption.'},
+      reason:{ar:'أهمية تقنية مرتفعة جداً لكونها تقارن أدوات مباشرة مستخدمة في الحفظ الرقمي.',fr:'Très haute importance technique comparant des outils directement utilisés.',en:'Very high technical importance comparing tools directly used in digital preservation.'},
+      reasons:[
+        {ar:'الأداتان من أبرز أدوات المحاكاة المستخدمة في مؤسسات الحفظ الرقمي الكبرى.',fr:'Ces outils sont parmi les plus utilisés dans les grandes institutions de préservation.',en:'Both tools are among the most used in major digital preservation institutions.'},
+        {ar:'المقارنة توفر معايير قرار واضحة لاختيار الأداة المناسبة لكل سياق.',fr:'La comparaison fournit des critères de décision clairs.',en:'The comparison provides clear decision criteria for context-appropriate tool selection.'}
+      ],
+      synthetic:true
+    },
+    'item-5': {
+      score:75, kindKey:'kindContinuity', createdAt:pastISO(5),
+      summary:{ar:'تجارب المكتبات الوطنية في هجرة الأصول الرقمية تكشف عن تحديات متكررة في إدارة تقادم التنسيقات وضمان استمرارية الوصول.',fr:'Les expériences de migration révèlent des défis récurrents en gestion de l\'obsolescence.',en:'National library migration experiences reveal recurring challenges in format obsolescence management.'},
+      keywords:['هجرة رقمية','PDF/A','TIFF','تقادم','استمرارية الوصول','مكتبة وطنية'],
+      primaryTopic:'continuity', secondaryTopic:'migration',
+      entities:{organisations:['BnF','British Library','Library of Congress'],persons:[],technologies:['PDF/A','TIFF','FLAC']},
+      relevance:{ar:'ذات صلة عملية بمشاريع الرقمنة وإدارة المجموعات الرقمية.',fr:'Très pertinent pour les projets de numérisation.',en:'Practically relevant for digitization projects and digital collection management.'},
+      impact:{ar:'قد تُرشد هذه التجارب في وضع خطة هجرة مؤسسية.',fr:'Ces expériences peuvent guider l\'élaboration d\'un plan de migration institutionnel.',en:'These experiences may guide institutional migration planning.'},
+      reason:{ar:'أهمية متوسطة كونها دراسة تجارب عملية مع ضرورة التحقق من قابلية التطبيق محلياً.',fr:'Importance moyenne, étude d\'expériences pratiques à vérifier localement.',en:'Medium importance as a practical experience study requiring local applicability verification.'},
+      reasons:[
+        {ar:'التجارب موثقة من مؤسسات رائدة ذات مصداقية عالية.',fr:'Expériences documentées par des institutions de référence.',en:'Experiences documented by leading high-credibility institutions.'},
+        {ar:'التحديات الموصوفة قابلة للتعميم على سياقات مؤسسية مشابهة.',fr:'Les défis décrits sont généralisables à des contextes similaires.',en:'Described challenges are generalizable to similar institutional contexts.'}
+      ],
+      synthetic:true
+    },
+    'item-7': {
+      score:85, kindKey:'kindTechnology', createdAt:pastISO(7),
+      summary:{ar:'تجربة GPT-4 في الفهرسة الآلية تُظهر نتائج واعدة في الفهرسة الموضوعية مع قيود تتعلق بدقة التصنيف في السياقات المتخصصة.',fr:'L\'expérience GPT-4 montre des résultats prometteurs avec des limites de précision.',en:'GPT-4 cataloging experiment shows promising results with precision limitations in specialized contexts.'},
+      keywords:['GPT-4','LLM','فهرسة ذكية','MARC','تصنيف موضوعي','دقة'],
+      primaryTopic:'ai', secondaryTopic:'cataloging',
+      entities:{organisations:['OpenAI','Library of Congress'],persons:[],technologies:['GPT-4','MARC21','LC Classification']},
+      relevance:{ar:'بالغة الأهمية لمكتبات تبحث في دمج نماذج اللغة الكبيرة في خدماتها.',fr:'Très pertinent pour les bibliothèques explorant les LLM.',en:'Highly relevant for libraries exploring large language model integration.'},
+      impact:{ar:'قد تُسرّع تبني نماذج الذكاء الاصطناعي في خدمات الفهرسة المؤسسية.',fr:'Peut accélérer l\'adoption de l\'IA dans le catalogage institutionnel.',en:'May accelerate AI adoption in institutional cataloging services.'},
+      reason:{ar:'أهمية مرتفعة لتأثيرها المحتمل على استراتيجيات الفهرسة وتوظيف كفاءات المكتبة.',fr:'Importance élevée pour son impact sur les stratégies de catalogage.',en:'High importance for its potential impact on cataloging strategies and library staffing.'},
+      reasons:[
+        {ar:'التجربة تعتمد منهجية موضوعية لقياس الأداء مقارنةً بالفهرسة البشرية.',fr:'L\'expérience utilise une méthodologie objective pour mesurer la performance.',en:'The experiment uses objective methodology to measure AI vs human cataloging performance.'},
+        {ar:'النتائج تؤثر على قرارات الاستثمار في تقنيات الذكاء الاصطناعي للمكتبات.',fr:'Les résultats influencent les décisions d\'investissement en IA.',en:'Results inform investment decisions in AI technologies for libraries.'}
+      ],
+      synthetic:true
+    },
+    'item-10': {
+      score:68, kindKey:'kindAccess', createdAt:pastISO(6),
+      summary:{ar:'استخدام ChatGPT في خدمات المرجع يُظهر إمكانات واضحة في معالجة الاستفسارات الروتينية مع ضرورة الإشراف البشري للاستفسارات المعقدة.',fr:'ChatGPT en référence bibliothécaire montre un potentiel pour les requêtes routinières.',en:'ChatGPT in library reference shows potential for routine queries with human oversight needed for complex ones.'},
+      keywords:['ChatGPT','خدمة مرجع','تفاعل بشري','إشراف','استفسارات روتينية'],
+      primaryTopic:'ai', secondaryTopic:'reference services',
+      entities:{organisations:['ALA','IFLA'],persons:[],technologies:['ChatGPT','GPT-3.5','chatbot']},
+      relevance:{ar:'ذات صلة عملية بمكتبات تسعى لتحسين كفاءة خدمات المرجع.',fr:'Pertinent pour les bibliothèques cherchant à améliorer l\'efficacité des services de référence.',en:'Practically relevant for libraries seeking to improve reference service efficiency.'},
+      impact:{ar:'قد يُسهم في إعادة تصميم نموذج تقديم خدمات المرجع المكتبي.',fr:'Peut contribuer à repenser le modèle de service de référence.',en:'May contribute to redesigning the library reference service delivery model.'},
+      reason:{ar:'أهمية متوسطة كتجربة عملية مفيدة رغم ضرورة التحقق من قابلية التعميم.',fr:'Importance moyenne, expérience pratique utile mais à vérifier.',en:'Medium importance as a useful practical experience requiring generalizability verification.'},
+      reasons:[
+        {ar:'التجربة موثقة ومنهجية مما يرفع مصداقيتها العلمية.',fr:'L\'expérience est documentée et méthodique.',en:'The experiment is documented and methodical, raising its scientific credibility.'},
+        {ar:'النتائج تطرح أسئلة أخلاقية مهمة حول دور الذكاء الاصطناعي في الخدمات المكتبية.',fr:'Les résultats soulèvent des questions éthiques importantes.',en:'Results raise important ethical questions about AI\'s role in library services.'}
+      ],
+      synthetic:true
+    }
+  };
+
+  const alerts = [
+    { id:'alert-1', itemId:'item-1',
+      title:{ar:'مراجعة معيار OAIS قد تستلزم تحديث بنية المستودع',fr:'Révision OAIS peut nécessiter mise à jour du dépôt',en:'OAIS Revision May Require Repository Architecture Update'},
+      reason:{ar:'المراجعة الثالثة تُدخل تحسينات جوهرية تؤثر على تصميم أنظمة الحفظ الرقمي الحالية.',fr:'La 3e révision introduit des améliorations majeures affectant les systèmes de préservation.',en:'Third revision introduces major improvements affecting current digital preservation system design.'},
+      type:'policy', priority:'high',
+      impact:{ar:'قد تتطلب تحديثات في بنية المستودع وسياسات الحفظ خلال 12-18 شهراً.',fr:'Peut nécessiter des mises à jour dans 12-18 mois.',en:'May require repository and policy updates within 12-18 months.'},
+      action:{ar:'مراجعة الامتثال الحالي لمعيار OAIS وتحديد الفجوات مع المراجعة الجديدة.',fr:'Vérifier la conformité OAIS actuelle et identifier les lacunes.',en:'Review current OAIS compliance and identify gaps with the new revision.'},
+      status:'investigating',
+      history:[{status:'new',createdAt:pastISO(10)},{status:'investigating',createdAt:pastISO(7)}],
+      createdAt:pastISO(10), synthetic:true },
+    { id:'alert-2', itemId:'item-3',
+      title:{ar:'أداة BwFLA تتفوق على QEMU في أرشيف الوسائط المتعددة',fr:'BwFLA surpasse QEMU pour les archives multimédia',en:'BwFLA Outperforms QEMU for Multimedia Archive Preservation'},
+      reason:{ar:'المقارنة التقنية تُظهر تفوق BwFLA في أرشفة الوسائط المتعددة، مما يستوجب مراجعة قرار الأداة المعتمدة.',fr:'La comparaison montre la supériorité de BwFLA pour les archives multimédias.',en:'Technical comparison shows BwFLA superiority for multimedia archives, requiring tool selection review.'},
+      type:'technology', priority:'high',
+      impact:{ar:'قد يؤثر على قرار اعتماد أداة المحاكاة في مشاريع الحفظ المقبلة.',fr:'Peut affecter la décision d\'adoption d\'outil.',en:'May impact emulation tool adoption decision for upcoming preservation projects.'},
+      action:{ar:'إجراء اختبار تجريبي لـ BwFLA على عينة من المجموعات الرقمية الحساسة.',fr:'Réaliser un test pilote BwFLA sur un échantillon de collections.',en:'Conduct a pilot BwFLA test on a sample of sensitive digital collections.'},
+      status:'new',
+      history:[{status:'new',createdAt:pastISO(8)}],
+      createdAt:pastISO(8), synthetic:true },
+    { id:'alert-3', itemId:'item-7',
+      title:{ar:'GPT-4 يُحقق نتائج واعدة في الفهرسة الآلية',fr:'GPT-4 obtient des résultats prometteurs en catalogage automatisé',en:'GPT-4 Achieves Promising Results in Automated Cataloging'},
+      reason:{ar:'نتائج التجربة تُشير إلى إمكانية دمج GPT-4 في مسارات الفهرسة بنسبة أتمتة تصل إلى 60%.',fr:'Les résultats indiquent une possibilité d\'automatisation jusqu\'à 60%.',en:'Experiment results indicate possibility of GPT-4 integration with up to 60% automation rate.'},
+      type:'technology', priority:'high',
+      impact:{ar:'فرصة استراتيجية لتحسين كفاءة الفهرسة وتقليل أوقات المعالجة.',fr:'Opportunité stratégique d\'améliorer l\'efficacité du catalogage.',en:'Strategic opportunity to improve cataloging efficiency and reduce processing times.'},
+      action:{ar:'تشكيل فريق عمل لتقييم جدوى دمج GPT-4 في مسار الفهرسة المؤسسي.',fr:'Former un groupe de travail pour évaluer l\'intégration de GPT-4.',en:'Form a working group to assess GPT-4 integration feasibility in institutional cataloging workflow.'},
+      status:'new',
+      history:[{status:'new',createdAt:pastISO(7)}],
+      createdAt:pastISO(7), synthetic:true },
+    { id:'alert-4', itemId:'item-5',
+      title:{ar:'خطة هجرة تنسيقات الأصول الرقمية تحتاج إلى مراجعة',fr:'Le plan de migration de formats nécessite une révision',en:'Digital Asset Format Migration Plan Needs Review'},
+      reason:{ar:'تجارب المكتبات الوطنية تكشف عن فجوات في خطط هجرة التنسيقات الحالية.',fr:'Les expériences révèlent des lacunes dans les plans de migration actuels.',en:'National library experiences reveal gaps in current format migration plans.'},
+      type:'continuity', priority:'medium',
+      impact:{ar:'خطر متوسط على استمرارية الوصول للمجموعات الرقمية على المدى المتوسط.',fr:'Risque moyen sur la continuité d\'accès à moyen terme.',en:'Medium risk to digital collection access continuity over medium term.'},
+      action:{ar:'مراجعة خطة هجرة التنسيقات الحالية وتحديثها بناءً على التجارب الموثقة.',fr:'Réviser le plan de migration actuel.',en:'Review and update current format migration plan based on documented experiences.'},
+      status:'resolved',
+      history:[{status:'new',createdAt:pastISO(12)},{status:'investigating',createdAt:pastISO(9)},{status:'resolved',createdAt:pastISO(5)}],
+      createdAt:pastISO(12), synthetic:true }
+  ];
+
+  const reports = [
+    { id:'report-1',
+      title:{ar:'تقرير مستجدات الحفظ الرقمي — الربع الأول 2025',fr:'Rapport préservation numérique — T1 2025',en:'Digital Preservation Update Report — Q1 2025'},
+      topic:'preservation',
+      period:{from:'2025-01-01',to:'2025-03-31'},
+      itemIds:['item-1','item-2','item-3','item-4'],
+      alertIds:['alert-1','alert-2'],
+      content:{
+        summary:{ar:'يُقدّم هذا التقرير مستجدات مجال الحفظ الرقمي خلال الربع الأول من عام 2025، مع التركيز على المراجعة الثالثة لمعيار OAIS وأدوات المحاكاة.',fr:'Ce rapport présente les actualités de la préservation numérique au T1 2025.',en:'This report presents digital preservation updates for Q1 2025, focusing on OAIS revision and emulation tools.'},
+        findings:[
+          {ar:'المراجعة الثالثة لمعيار OAIS تُدخل تحسينات جوهرية على نموذج المعلومات تؤثر على تصميم المستودعات.',fr:'La 3e révision OAIS introduit des améliorations majeures au modèle d\'information.',en:'The third OAIS revision introduces major improvements to the information model affecting repository design.'},
+          {ar:'أداة BwFLA تتفوق تقنياً على QEMU في سياقات أرشفة الوسائط المتعددة.',fr:'BwFLA surpasse techniquement QEMU pour les archives multimédias.',en:'BwFLA technically outperforms QEMU in multimedia archiving contexts.'},
+          {ar:'تجارب المكتبات الوطنية في هجرة التنسيقات تكشف عن فجوات في خطط الاستمرارية.',fr:'Les expériences de migration révèlent des lacunes dans les plans de continuité.',en:'National library migration experiences reveal gaps in continuity plans.'}
+        ],
+        trends:{ar:'تتجه مؤسسات الحفظ الرقمي نحو اعتماد مقاربات هجينة تجمع بين الهجرة والمحاكاة.',fr:'Les institutions tendent vers des approches hybrides combinant migration et émulation.',en:'Digital preservation institutions trend toward hybrid approaches combining migration and emulation.'},
+        recommendations:[
+          {ar:'إجراء مراجعة شاملة للامتثال مع معيار OAIS المحدَّث خلال الأشهر الستة القادمة.',fr:'Effectuer une revue complète de conformité OAIS dans les 6 prochains mois.',en:'Conduct a comprehensive OAIS compliance review within the next six months.'},
+          {ar:'اختبار أداة BwFLA على عينة تجريبية من المجموعات الحساسة قبل اتخاذ قرار الاعتماد.',fr:'Tester BwFLA sur un échantillon pilote avant décision d\'adoption.',en:'Test BwFLA on a pilot sample of sensitive collections before adoption decision.'}
+        ]
+      },
+      createdAt:pastISO(5), synthetic:true },
+    { id:'report-2',
+      title:{ar:'مراجعة تطبيقات الذكاء الاصطناعي في المكتبات — 2025',fr:'Revue des applications IA en bibliothèques — 2025',en:'AI Applications in Libraries Review — 2025'},
+      topic:'ai',
+      period:{from:'2025-01-01',to:'2025-06-30'},
+      itemIds:['item-7','item-8','item-10'],
+      alertIds:['alert-3'],
+      content:{
+        summary:{ar:'تستعرض هذه المراجعة أبرز التطبيقات الحالية للذكاء الاصطناعي في المكتبات، مع تقييم الفرص والمخاطر.',fr:'Cette revue présente les principales applications IA actuelles en bibliothèques.',en:'This review presents current AI library applications with opportunity and risk assessment.'},
+        findings:[
+          {ar:'نماذج GPT-4 تُحقق نتائج واعدة في الفهرسة الموضوعية مع تحفظات على الدقة.',fr:'GPT-4 obtient des résultats prometteurs en indexation avec des réserves sur la précision.',en:'GPT-4 achieves promising subject cataloging results with accuracy reservations.'},
+          {ar:'التحيز في نماذج الذكاء الاصطناعي يُشكّل مخاطر على إتاحة المعلومات بشكل عادل.',fr:'Les biais IA représentent des risques pour l\'équité d\'accès à l\'information.',en:'AI bias represents risks to equitable information access.'},
+          {ar:'ChatGPT يُظهر إمكانات في الاستفسارات الروتينية مع ضرورة الإشراف البشري للحالات المعقدة.',fr:'ChatGPT montre un potentiel pour les requêtes routinières avec surveillance humaine requise.',en:'ChatGPT shows potential for routine queries with required human oversight for complex cases.'}
+        ],
+        trends:{ar:'تتسارع وتيرة تبني تقنيات الذكاء الاصطناعي في المكتبات مع تصاعد مخاوف الأخلاقيات والجودة.',fr:'L\'adoption de l\'IA en bibliothèques s\'accélère avec des préoccupations croissantes d\'éthique.',en:'AI adoption in libraries accelerates with growing ethics and quality concerns.'},
+        recommendations:[
+          {ar:'تشكيل لجنة أخلاقيات للإشراف على تطبيقات الذكاء الاصطناعي في الخدمات المكتبية.',fr:'Former un comité d\'éthique pour superviser les applications IA.',en:'Form an ethics committee to oversee AI applications in library services.'},
+          {ar:'إجراء تجربة محدودة النطاق لـ GPT-4 في الفهرسة مع قياس دقيق للأداء.',fr:'Réaliser un pilote GPT-4 en catalogage avec mesure précise des performances.',en:'Conduct limited-scope GPT-4 cataloging pilot with precise performance measurement.'}
+        ]
+      },
+      createdAt:pastISO(3), synthetic:true }
+  ];
+
+  const distributions = [
+    { id:'dist-1',
+      title:{ar:'ملاحظة توزيع: تقرير الحفظ الرقمي لفريق الأرشيف',fr:'Note de distribution : rapport préservation pour l\'équipe archives',en:'Distribution Note: Digital Preservation Report for Archives Team'},
+      recipientGroup:{ar:'فريق الحفظ الرقمي',fr:'Équipe préservation numérique',en:'Digital Preservation Team'},
+      contentSummary:{ar:'ملخص أهم نتائج تقرير مستجدات الحفظ الرقمي للربع الأول 2025.',fr:'Résumé des principaux résultats du rapport de préservation T1 2025.',en:'Summary of key findings from Digital Preservation Update Report Q1 2025.'},
+      priority:'عالية', itemIds:['item-1','item-3'],
+      reportIds:['report-1'], distributionDate:pastISO(4),
+      createdAt:pastISO(4), synthetic:true },
+    { id:'dist-2',
+      title:{ar:'ملاحظة توزيع: مراجعة الذكاء الاصطناعي للجنة الموارد الرقمية',fr:'Note de distribution : revue IA pour le comité ressources numériques',en:'Distribution Note: AI Review for Digital Resources Committee'},
+      recipientGroup:{ar:'لجنة الموارد الرقمية',fr:'Comité ressources numériques',en:'Digital Resources Committee'},
+      contentSummary:{ar:'أبرز نتائج وتوصيات مراجعة تطبيقات الذكاء الاصطناعي 2025.',fr:'Principales conclusions de la revue IA 2025.',en:'Key findings and recommendations from AI Applications Review 2025.'},
+      priority:'متوسطة', itemIds:['item-7','item-10'],
+      reportIds:['report-2'], distributionDate:pastISO(2),
+      createdAt:pastISO(2), synthetic:true }
+  ];
+
+  return {
+    version:4,
+    language:'ar',
+    page:'overview',
+    collapsed:false,
+    collapsedSections:['sources-section','publication-section','evaluation-section'],
+    notice:true,
+    globalSearch:'',
+    selectedRecord:null,
+    currentReport:null,
+    selectedIds:[],
+    domains, needs, profiles, sources, items, analyses, alerts, reports, distributions,
+    filters:{
+      q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false,
+      needId:'all',domainId:'all',sourceType:'all',sourceStatus:'all',sourceDomain:'all',
+      alertStatus:'all',alertType:'all',distGroup:'all'
+    },
+    demo:null,
+    logs:[]
+  };
 }
-let mobileOpen=false;
-function closeMobile(){mobileOpen=false;document.querySelector('.mobile-backdrop')?.classList.remove('active');$('#sidebar')?.classList.remove('mobile-open')}
-function unreadAlerts(){return state.alerts.filter(a=>a.status==='new').length}
-function titleOf(r){return localized(r.title)}
-function summaryOf(r){return localized(r.summary)}
-function localizedLang(obj,lang){return typeof obj==='string'?obj:(obj?.[lang]||obj?.ar||'')}
-function getFilteredRecords(){const f=state.filters,q=(f.q||state.globalSearch||'').trim().toLocaleLowerCase();const cutoff=f.range==='7'?Date.now()-7*86400000:f.range==='30'?Date.now()-30*86400000:0;let list=state.records.filter(r=>{const s=sourceOf(r.sourceId);const hay=[titleOf(r),summaryOf(r),nameOf(s),topicName(r.topic),...(r.keywords||[])].join(' ').toLocaleLowerCase();return(!q||hay.includes(q))&&(f.topic==='all'||r.topic===f.topic)&&(f.source==='all'||r.sourceId===f.source)&&(f.status==='all'||r.status===f.status)&&(!f.saved||r.saved)&&(!cutoff||new Date(r.createdAt).getTime()>=cutoff)});const cmp={newest:(a,b)=>b.createdAt.localeCompare(a.createdAt),oldest:(a,b)=>a.createdAt.localeCompare(b.createdAt),priority:(a,b)=>b.priority-a.priority};return list.sort(cmp[f.sort]||cmp.newest)}
-function pageHeading(eyebrow,title,sub,actions=''){return `<div class="page-heading"><div><span class="eyebrow">${esc(eyebrow)}</span><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${actions?`<div class="heading-actions">${actions}</div>`:''}</div>`}
-function notice(){return state.notice?`<div class="demo-notice"><span class="demo-dot"></span><span><strong>${esc(t('prototype'))} · </strong>${esc(t('demoDisclaimer'))}</span><button class="text-action" type="button" data-action="dismiss-notice" aria-label="${esc(t('close'))}">×</button></div>`:''}
-function demoProgress(){if(!state.demo)return'';const d=state.demo,complete=d.completed||0,pct=Math.round(complete/STAGES.length*100);return `<section class="demo-progress" aria-live="polite"><div class="demo-progress-head"><div><span class="eyebrow">${esc(t('demoProgress'))}</span><h3>${esc(d.running?t('demoRunning'):complete>=STAGES.length?t('demoComplete'):t('demoRunning'))}</h3></div><span class="demo-label">${esc(topicName(d.topic||'preservation'))} · ${num(complete)}/${num(STAGES.length)}</span></div><div class="progress-track"><span style="width:${pct}%"></span></div><div class="demo-steps">${STAGES.map((key,i)=>`<div class="demo-step ${i<complete?'done':''} ${d.running&&i===complete?'current':''}"><span class="step-index">${i<complete?icon('check'):num(i+1)}</span><span>${esc(t(key))}</span></div>`).join('')}</div><div class="source-meta"><span>${esc(d.lastLog||t('demoStarted'))}</span><button type="button" class="text-action" data-action="hide-demo">${esc(t('demoStop'))}</button></div></section>`}
-function renderPage(){const root=$('#pageRoot');if(!root)return;const renderers={overview:renderOverview,records:renderRecordsPage,sources:renderSourcesPage,analysis:renderAnalysisPage,alerts:renderAlertsPage,decisions:renderDecisionsPage,reports:renderReportsPage};root.innerHTML=`${notice()}${demoProgress()}${(renderers[state.page]||renderOverview)()}`;if(state.page==='records')renderRecordRegion()}
-function stats(){return{items:state.records.length,sources:state.sources.filter(s=>s.status==='active').length,pending:state.records.filter(r=>!state.analyses[r.id]).length,alerts:state.alerts.filter(a=>a.priority==='high'&&a.status!=='resolved').length}}
-function renderOverview(){const s=stats(),activeRatio=state.sources.length?Math.round(s.sources/state.sources.length*100):0;const topicSelect=`<label class="sr-only" for="demoTopic">${esc(t('demoSelectTopic'))}</label><select id="demoTopic" class="control demo-topic-select" aria-label="${esc(t('demoSelectTopic'))}">${TOPICS.map(x=>`<option value="${x}" ${(state.demo?.topic||'preservation')===x?'selected':''}>${esc(topicName(x))}</option>`).join('')}</select>`;const actions=`${topicSelect}<button class="secondary-button" type="button" data-nav="sources">${icon('plus')}${esc(t('addSource'))}</button><button class="primary-button" type="button" data-action="run-monitor-all">${icon('radar')}${esc(t('runMonitor'))}</button>`;return `${pageHeading('MIRṢĀD / INTELLIGENCE',t('overviewTitle'),t('overviewSub'),actions)}<div class="stats-grid">${statCard('file',t('kpiItems'),num(s.items),`${num(state.records.filter(r=>Date.now()-new Date(r.createdAt).getTime()<7*86400000).length)} · ${t('last7')}`)}${statCard('radar',t('kpiSources'),num(s.sources),`${num(activeRatio)}% · ${t('monitorLevel')}`)}${statCard('analysis',t('kpiPending'),num(s.pending),t('waitAnalysis'))}${statCard('bell',t('kpiAlerts'),num(s.alerts),t('errorLabel'),'alert-stat')}</div><div class="overview-grid"><article class="panel"><div class="panel-head"><div><span class="panel-kicker">${esc(t('frequency'))}</span><h2>${esc(t('activityTrend'))}</h2><p>${esc(t('last7'))} · ${esc(t('demoDisclaimer'))}</p></div><span class="demo-label">${esc(t('simulationOnly'))}</span></div>${activityChart()}</article><article class="panel"><div class="panel-head"><div><span class="panel-kicker">${esc(t('topicDistribution'))}</span><h2>${esc(t('topicDistribution'))}</h2><p>${esc(t('today'))}</p></div><span class="stat-icon">${icon('target')}</span></div>${topicBars()}</article></div><div class="dashboard-lower"><article class="panel"><div class="panel-head"><div><span class="panel-kicker">${esc(t('highlights'))}</span><h2>${esc(t('topSignals'))}</h2></div><button class="text-action" data-nav="records" type="button">${esc(t('allHighlights'))} →</button></div>${renderHighlights()}</article><article class="panel"><div class="panel-head"><div><span class="panel-kicker">${esc(t('recentEvents'))}</span><h2>${esc(t('recentEvents'))}</h2></div><span class="demo-label">${esc(t('simulationOnly'))}</span></div>${renderActivity()}</article></div><article class="panel"><div class="panel-head"><div><span class="panel-kicker">${esc(t('sourceTitle'))}</span><h2>${esc(t('sourceCount'))}: ${num(s.sources)} / ${num(state.sources.length)}</h2></div><button class="text-action" type="button" data-nav="sources">${esc(t('navSources'))} →</button></div><div class="source-chips">${state.sources.slice(0,5).map(src=>`<span class="chip"><i class="source-status status-${esc(src.status)}"></i>${esc(nameOf(src))}</span>`).join('')}</div></article>`}
-function statCard(ic,label,value,note,extra=''){return `<article class="stat-card ${extra}"><div class="stat-top"><span>${esc(label)}</span><span class="stat-icon">${icon(ic)}</span></div><div class="stat-value">${esc(value)}</div><div class="stat-note">${esc(note)}</div></article>`}
-function topicBars(){return `<div class="topic-bars">${TOPICS.filter(topic=>state.records.some(r=>r.topic===topic)).map(topic=>{const n=state.records.filter(r=>r.topic===topic).length;const pct=Math.max(7,Math.round(n/state.records.length*100));return `<div class="topic-row" role="button" tabindex="0" data-topic-go="${topic}"><div class="topic-bar-head"><span>${esc(topicName(topic))}</span><span>${num(n)} · ${num(pct)}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`}).join('')||`<div class="empty-state">${esc(t('noSignal'))}</div>`}</div>`}
-function activityChart(){const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400000);const key=d.toISOString().slice(0,10);days.push({key,label:new Intl.DateTimeFormat(langCode[state.language],{weekday:'short'}).format(d),count:state.records.filter(r=>r.createdAt.slice(0,10)===key).length})}const max=Math.max(1,...days.map(d=>d.count));const width=700,height=150,pad=20;const points=days.map((d,i)=>({x:pad+i*(width-2*pad)/(days.length-1),y:height-28-(d.count/max)*(height-55)}));const line=points.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');const area=`${line} L${points.at(-1).x} ${height-24} L${points[0].x} ${height-24} Z`;return `<svg class="activity-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(t('activityTrend'))}"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#50d6e7" stop-opacity=".28"/><stop offset="1" stop-color="#50d6e7" stop-opacity="0"/></linearGradient></defs><g class="chart-grid">${[35,70,105].map(y=>`<line x1="${pad}" x2="${width-pad}" y1="${y}" y2="${y}"/>`).join('')}</g><path class="chart-area" d="${area}"/><path class="chart-line" d="${line}"/>${points.map(p=>`<circle class="chart-point" cx="${p.x}" cy="${p.y}" r="4"/>`).join('')}${days.map((d,i)=>`<text class="chart-label" x="${points[i].x}" y="${height-4}" text-anchor="middle">${esc(d.label)} · ${num(d.count)}</text>`).join('')}</svg>`}
-function renderHighlights(){const rows=[...state.records].sort((a,b)=>b.priority-a.priority).slice(0,5);if(!rows.length)return empty(t('noSignal'),t('noRecordsSub'));return `<div class="signal-list">${rows.map(r=>`<div class="signal-card"><span class="signal-score ${r.priority<80?'medium':''}">${num(r.priority)}</span><div class="signal-copy"><strong>${esc(titleOf(r))}</strong><small>${esc(t('whyFlagged'))}: ${esc(reasonFor(r))} · ${esc(topicName(r.topic))}</small></div><button class="text-action" type="button" data-action="open-record" data-id="${esc(r.id)}">${esc(t('view'))}</button></div>`).join('')}</div>`}
-function renderActivity(){const logs=state.logs.slice(0,5);if(!logs.length)return empty(t('noSignal'),t('noRecordsSub'));return `<div class="activity-list">${logs.map((l,i)=>`<div class="activity-item"><span class="activity-marker ${i===0?'red':i===1?'amber':''}"></span><span class="activity-copy"><strong>${esc(t(l.key,l.params))}</strong><small>${esc(formatDate(l.createdAt,true))}</small></span></div>`).join('')}</div>`}
-function renderRecordsPage(){const srcOptions=state.sources.map(s=>`<option value="${esc(s.id)}" ${state.filters.source===s.id?'selected':''}>${esc(nameOf(s))}</option>`).join('');return `${pageHeading('MIRṢĀD / INFORMATION STREAM',t('recordsTitle'),t('recordsSub'),`<button class="quiet-button" type="button" data-action="export-csv">${icon('download')}${esc(t('exportCsv'))}</button>`)}<div class="panel"><div class="section-toolbar"><h2>${esc(t('recordsTitle'))} · ${num(state.records.length)}</h2><div class="filter-row"><label class="sr-only" for="recordTopic">${esc(t('topic'))}</label><select id="recordTopic">${filterOptions(TOPICS.map(v=>[v,topicName(v)]),state.filters.topic,t('allTopics'))}</select><label class="sr-only" for="recordSource">${esc(t('source'))}</label><select id="recordSource"><option value="all">${esc(t('allSources'))}</option>${srcOptions}</select><label class="sr-only" for="recordStatus">${esc(t('status'))}</label><select id="recordStatus">${filterOptions(['new','watching','analyzing','reviewed'].map(v=>[v,statusLabel(v)]),state.filters.status,t('allStates'))}</select></div></div><div class="filter-row"><input class="control" id="recordSearch" value="${esc(state.filters.q)}" placeholder="${esc(t('searchRecords'))}" aria-label="${esc(t('searchRecords'))}"/><label class="sr-only" for="recordRange">${esc(t('dateRange'))}</label><select id="recordRange"><option value="all">${esc(t('allDates'))}</option><option value="7" ${state.filters.range==='7'?'selected':''}>${esc(t('last7Filter'))}</option><option value="30" ${state.filters.range==='30'?'selected':''}>${esc(t('last30'))}</option></select><label class="sr-only" for="recordSort">${esc(t('sort'))}</label><select id="recordSort"><option value="newest" ${state.filters.sort==='newest'?'selected':''}>${esc(t('newest'))}</option><option value="oldest" ${state.filters.sort==='oldest'?'selected':''}>${esc(t('oldest'))}</option><option value="priority" ${state.filters.sort==='priority'?'selected':''}>${esc(t('prioritySort'))}</option></select><label class="chip"><input type="checkbox" id="savedOnly" ${state.filters.saved?'checked':''}/>${esc(t('savedOnly'))}</label><button class="quiet-button" type="button" data-action="reset-filters">${esc(t('resetFilters'))}</button></div><div class="toolbar-bottom"><label class="chip"><input type="checkbox" id="selectAll"/>${esc(t('selectAll'))}</label><span id="selectedCount">${num(state.selectedIds.length)} ${esc(t('selected'))}</span><div class="bulk-tools"><button class="secondary-button" type="button" data-action="bulk-watch">${esc(t('markWatching'))}</button><button class="quiet-button" type="button" data-action="bulk-reviewed">${esc(t('markReviewed'))}</button></div></div><div id="recordRegion"></div></div>`}
-function filterOptions(pairs,selected,first){return `<option value="all">${esc(first)}</option>${pairs.map(([v,l])=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(l)}</option>`).join('')}`}
-function renderRecordRegion(){const region=$('#recordRegion');if(!region)return;const rows=getFilteredRecords();region.innerHTML=rows.length?`<div class="record-list">${rows.map(renderRecord).join('')}</div>`:empty(t('noRecords'),t('noRecordsSub'));$('#selectedCount').textContent=`${num(state.selectedIds.length)} ${t('selected')}`;const select=$('#selectAll');if(select){const ids=rows.map(r=>r.id);select.checked=ids.length>0&&ids.every(id=>state.selectedIds.includes(id));select.indeterminate=ids.some(id=>state.selectedIds.includes(id))&&!select.checked}}
-function renderRecord(r){const s=sourceOf(r.sourceId),checked=state.selectedIds.includes(r.id),a=state.analyses[r.id];return `<article class="record-card"><input type="checkbox" data-select-record="${esc(r.id)}" ${checked?'checked':''} aria-label="${esc(t('selectAll'))}: ${esc(titleOf(r))}"/><div class="record-content"><div class="record-meta"><span>${esc(nameOf(s))}</span><span>·</span><span>${esc(formatDate(r.createdAt,true))}</span><span class="demo-label">${esc(t('synthetic'))}</span></div><h3>${esc(titleOf(r))}</h3><p>${esc(summaryOf(r))}</p><div class="record-footer"><span class="chip">${esc(topicName(r.topic))}</span><span class="chip">${esc(statusLabel(r.status))}</span><span class="chip priority-tag">${esc(t('priority'))} ${num(r.priority)}</span>${a?`<span class="chip">${esc(t('analysisDone'))}</span>`:''}${(r.keywords||[]).slice(0,2).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div></div><div class="record-actions"><button class="icon-btn ${r.saved?'saved-mark':''}" type="button" data-action="bookmark" data-id="${esc(r.id)}" aria-label="${esc(r.saved?t('unsaveItem'):t('saveItem'))}">${icon('bookmark')}</button><button class="icon-btn" type="button" data-action="open-record" data-id="${esc(r.id)}" aria-label="${esc(t('openDetails'))}">${icon('external')}</button></div></article>`}
-function empty(title,sub){return `<div class="empty-state"><strong>${esc(title)}</strong><p>${esc(sub)}</p></div>`}
-function renderSourcesPage(){const addBtn=`<button class="primary-button" type="button" data-action="add-source">${icon('plus')}${esc(t('addSource'))}</button>`;return `${pageHeading('MIRṢĀD / MONITORING ENGINE',t('sourceTitle'),t('sourceSub'),addBtn)}<div class="demo-notice"><span class="demo-dot"></span><span>${esc(t('addSourceNote'))}</span></div><div class="source-grid">${state.sources.map(renderSourceCard).join('')||empty(t('noSource'),t('noSourceSub'))}</div>`}
-function renderSourceCard(s){const n=state.records.filter(r=>r.sourceId===s.id).length;return `<article class="source-card"><div class="source-card-head"><span class="source-symbol">${icon(s.type==='institution'?'building':s.type==='journal'?'file':'radar')}</span><span class="source-name-wrap"><h3>${esc(nameOf(s))}</h3><span class="source-host">${esc((()=>{try{return new URL(s.url).hostname}catch{return s.url}})())}</span></span><span class="source-status status-${esc(s.status)}">${esc(statusLabel(s.status))}</span></div><p class="source-description">${esc(localized(s.description)||t('noDescription'))}</p><div class="source-chips">${(s.topics||[]).map(x=>`<span class="chip">${esc(topicName(x))}</span>`).join('')}</div><div class="source-meta"><span>${esc(t('scope'))}: ${esc(topicName(s.scope||s.topics?.[0]))}</span><span>${num(n)} ${esc(t('itemsCount'))}</span></div><div class="source-meta"><span>${esc(t('lastCheck'))}</span><span>${esc(s.lastCheck?formatDate(s.lastCheck,true):t('never'))}</span></div><div class="source-actions"><button class="secondary-button" type="button" data-action="monitor-source" data-id="${esc(s.id)}" ${s.status==='paused'?'disabled':''}>${icon('radar')}${esc(t('monitorSource'))}</button><button class="quiet-button" type="button" data-action="cycle-source" data-id="${esc(s.id)}">${esc(t('changeState'))}</button>${s.url?`<button class="quiet-button" type="button" data-action="source-info" data-id="${esc(s.id)}">${icon('file')}${esc(t('sourceUrl'))}</button>`:''}</div></article>`}
-function renderAnalysisPage(){let current=recordOf(state.selectedRecord)||state.records[0];const options=state.records.map(r=>`<option value="${esc(r.id)}" ${current?.id===r.id?'selected':''}>${esc(titleOf(r))}</option>`).join('');const actions=`<button class="primary-button" type="button" data-action="run-analysis" ${current?'':'disabled'}>${icon('spark')}${esc(t('runAnalysis'))}</button>`;return `${pageHeading('MIRṢĀD / ANALYSIS LAB',t('analysisTitle'),t('analysisSub'),actions)}<div class="filter-row" style="margin-bottom:13px"><label for="analysisSelect" class="eyebrow">${esc(t('selectRecord'))}</label><select id="analysisSelect">${options}</select></div>${current?`<div class="analysis-layout"><article class="analysis-main">${state.analyses[current.id]?renderAnalysis(current,state.analyses[current.id]):`${empty(t('analysisNone'),t('analysisNoneSub'))}<div class="form-actions"><button class="primary-button" type="button" data-action="run-analysis">${icon('spark')}${esc(t('runAnalysis'))}</button><button class="quiet-button" type="button" data-action="open-record" data-id="${esc(current.id)}">${esc(t('openDetails'))}</button></div>`}</article><aside class="analysis-aside"><div class="analysis-side-card"><h3>${esc(t('selectRecord'))}</h3><p>${esc(titleOf(current))}</p><div class="source-meta"><span>${esc(nameOf(sourceOf(current.sourceId)))}</span><span>${esc(formatDate(current.createdAt,true))}</span></div></div>${renderAnalysisAside(current)}</aside></div>`:empty(t('noAnalysis'),t('noRecordsSub'))}`}
-function renderAnalysis(r,a){const color=a.score>=80?'#4fcbd3':a.score>=60?'#dfb66b':'#8ca0b1';return `<div class="demo-label">${esc(t('analysisReady'))} · ${esc(t('simulationOnly'))}</div><div class="analysis-score" style="margin-top:13px"><div class="score-ring" style="border-top-color:${color};border-left-color:${color}">${num(a.score)}</div><div class="score-copy"><h3>${esc(t('importance'))}: ${esc(priorityWord(a.score))}</h3><p>${esc(a.reason[state.language]||a.reason.ar)}</p></div></div><div class="analysis-section"><h3>${esc(t('executiveSummary'))}</h3><p>${esc(a.summary[state.language]||a.summary.ar)}</p></div><div class="analysis-section"><h3>${esc(t('mainTopic'))}</h3><p>${esc(topicName(r.topic))} · ${esc(t(a.kindKey))}</p></div><div class="analysis-section"><h3>${esc(t('keywords'))}</h3><div class="tag-list">${a.keywords.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div></div><div class="analysis-section"><h3>${esc(t('nature'))}</h3><p>${esc(t(a.kindKey))}</p></div><div class="analysis-section"><h3>${esc(t('institutionImpact'))}</h3><p>${esc(a.relevance[state.language]||a.relevance.ar)}</p></div><div class="analysis-section"><h3>${esc(t('potentialImpact'))}</h3><p>${esc(a.impact[state.language]||a.impact.ar)}</p></div><div class="analysis-section"><h3>${esc(t('analysisReason'))}</h3><ul>${a.reasons.map(x=>`<li>${esc(x[state.language]||x.ar)}</li>`).join('')}</ul></div><div class="analysis-section"><h3>${esc(t('evidence'))}</h3><p>${esc(nameOf(sourceOf(r.sourceId)))} · ${esc(formatDate(r.createdAt))}</p><button type="button" class="text-action" data-action="open-record" data-id="${esc(r.id)}">${esc(t('openEvidence'))} →</button></div>`}
-function renderAnalysisAside(r){const s=sourceOf(r.sourceId);return `<div class="analysis-side-card"><h3>${esc(t('entities'))}</h3><div class="entity-row"><span>${esc(t('typeOrg'))}</span><b>${esc(nameOf(s))}</b></div><div class="entity-row"><span>${esc(t('topics'))}</span><b>${esc(topicName(r.topic))}</b></div><div class="entity-row"><span>${esc(t('type'))}</span><b>${esc(t('simulationOnly'))}</b></div></div><div class="analysis-side-card"><h3>${esc(t('alertTitle'))}</h3><p>${esc(t('decisionCaution'))}</p><button class="secondary-button" type="button" style="margin-top:10px" data-action="create-alert" data-id="${esc(r.id)}">${icon('bell')}${esc(t('createAlert'))}</button></div>`}
-function createAnalysis(r){const kind={policy:'kindPolicy',technology:'kindTechnology',continuity:'kindContinuity',access:'kindAccess'}[r.signalType]||'kindPolicy';const source=nameOf(sourceOf(r.sourceId));const score=r.priority;return{score,kindKey:kind,reason:{ar:reasonFor(r),fr:score>=80?I.fr.scoreWhyHigh:I.fr.scoreWhyMedium,en:score>=80?I.en.scoreWhyHigh:I.en.scoreWhyMedium},summary:{ar:`${localizedLang(r.summary,'ar')} يمثل هذا التحليل قالبًا تجريبيًا لتحديد الصلة المؤسسية، ويجب التحقق من المحتوى والمصدر قبل الاعتماد.`,fr:`${localizedLang(r.summary,'fr')} Cette analyse est un modèle de démonstration ; les éléments et la source doivent être vérifiés.`,en:`${localizedLang(r.summary,'en')} This is a demonstration analysis template; validate the item and source before relying on it.`},keywords:[...(r.keywords||[]),topicName(r.topic)].slice(0,5),relevance:{ar:`قد تدعم متابعة هذا الموضوع مراجعة السياسات والخدمات في ${source}، وفق أولويات المؤسسة.`,fr:`Le suivi peut éclairer la révision des politiques et services de ${source}, selon les priorités de l’institution.`,en:`Monitoring may inform policy and service reviews at ${source}, depending on institutional priorities.`},impact:{ar:'الأثر المحتمل مشروط بتكرار الإشارة وسياق المؤسسة؛ يلزم تحقق بشري من الأدلة.',fr:'L’impact dépend de la récurrence du signal et du contexte institutionnel ; une vérification humaine est nécessaire.',en:'Potential impact depends on signal recurrence and institutional context; human evidence review is needed.'},reasons:[{ar:reasonFor(r),fr:score>=80?I.fr.scoreWhyHigh:I.fr.scoreWhyMedium,en:score>=80?I.en.scoreWhyHigh:I.en.scoreWhyMedium},{ar:`ارتباط مباشر بموضوع ${topicName(r.topic)}.`,fr:`Lien direct avec le thème ${topicName(r.topic)}.`,en:`Direct relevance to ${topicName(r.topic)}.`},{ar:'المادة والدرجة محاكاتان؛ التحقق من المصدر مطلوب.',fr:'Élément et score simulés ; vérification de la source requise.',en:'Item and score are simulated; source verification is required.'}]}}
-function renderAlertsPage(){const high=state.alerts.filter(a=>a.priority==='high'&&a.status!=='resolved').length;return `${pageHeading('MIRṢĀD / EARLY WARNING',t('alertTitle'),t('alertSub'),`<span class="demo-label">${num(high)} · ${esc(t('high'))}</span>`)}<div class="demo-notice"><span class="demo-dot"></span><span>${esc(t('demoDisclaimer'))}</span></div>${state.alerts.length?`<div class="alert-grid">${[...state.alerts].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(renderAlertCard).join('')}</div>`:empty(t('noAlerts'),t('noAlertsSub'))}`}
-function renderAlertCard(a){const r=recordOf(a.recordId),source=sourceOf(r?.sourceId);return `<article class="alert-card ${a.priority==='medium'?'medium':''}"><div class="alert-head"><span class="alert-priority">${icon('bell')}</span><div class="alert-head-main"><h3>${esc(r?titleOf(r):t('noEvidence'))}</h3><p>${esc(a.reason[state.language]||a.reason.ar)}</p></div><span class="demo-label">${esc(t('synthetic'))}</span></div><div class="alert-detail-grid"><div class="alert-detail"><small>${esc(t('eventType'))}</small><span>${esc(t(({policy:'kindPolicy',technology:'kindTechnology',continuity:'kindContinuity',access:'kindAccess'})[a.type]||'kindPolicy'))}</span></div><div class="alert-detail"><small>${esc(t('impact'))}</small><span>${esc(a.impact[state.language]||a.impact.ar)}</span></div><div class="alert-detail"><small>${esc(t('followup'))}</small><span>${esc(a.action[state.language]||a.action.ar)}</span></div></div><div class="alert-foot"><span class="source-status status-${a.status==='resolved'?'active':a.status==='investigating'?'paused':'error'}">${esc(statusLabel(a.status))}</span><span class="chip">${esc(t('source'))}: ${esc(nameOf(source))}</span><span class="chip">${esc(formatDate(a.createdAt,true))}</span><select class="control" data-alert-status="${esc(a.id)}" aria-label="${esc(t('alertState'))}"><option value="new" ${a.status==='new'?'selected':''}>${esc(t('newAlert'))}</option><option value="investigating" ${a.status==='investigating'?'selected':''}>${esc(t('investigating'))}</option><option value="resolved" ${a.status==='resolved'?'selected':''}>${esc(t('resolved'))}</option></select>${r?`<button class="text-action" type="button" data-action="open-record" data-id="${esc(r.id)}">${esc(t('openEvidence'))} →</button>`:''}</div></article>`}
-function renderDecisionsPage(){const urgent=state.alerts.filter(a=>a.status!=='resolved'&&a.priority==='high'),topics=[...new Set(state.records.map(r=>r.topic))];const evidence=urgent.length?urgent.map(a=>{const r=recordOf(a.recordId);return r?`<div class="recommendation"><strong>${esc(titleOf(r))}</strong><p>${esc(a.action[state.language]||a.action.ar)}</p><button class="text-action" type="button" data-action="open-record" data-id="${esc(r.id)}">${esc(t('sourceEvidence'))}: ${esc(nameOf(sourceOf(r.sourceId)))} →</button></div>`:''}).join(''):`<p>${esc(t('noSignal'))}</p>`;return `${pageHeading('MIRṢĀD / DECISION SUPPORT',t('decisionTitle'),t('decisionSub'))}<div class="decision-summary"><h2>${esc(t('situation'))}</h2><p>${esc(t('topicCount'))}: ${num(state.records.length)} · ${esc(t('kpiPending'))}: ${num(stats().pending)} · ${esc(t('kpiAlerts'))}: ${num(urgent.length)}. ${esc(t('decisionCaution'))}</p></div><div class="decision-grid"><section class="decision-card"><h3>${esc(t('opportunities'))}</h3><ul><li>${esc(t('recTwo'))}</li><li>${esc(t('recThree'))}</li></ul></section><section class="decision-card"><h3>${esc(t('threats'))}</h3><ul>${urgent.length?urgent.slice(0,3).map(a=>`<li>${esc(a.impact[state.language]||a.impact.ar)}</li>`).join(''):`<li>${esc(t('noSignal'))}</li>`}</ul></section><section class="decision-card"><h3>${esc(t('scenarios'))}</h3><ul><li>${esc(t('recOne'))}</li><li>${esc(t('recFour'))}</li></ul></section><section class="decision-card"><h3>${esc(t('recommendations'))}</h3>${evidence}</section></div><div class="demo-notice" style="margin-top:13px"><span class="demo-dot"></span>${esc(t('humanDecision'))}</div>`}
-function renderReportsPage(){const report=state.reports.find(r=>r.id===state.currentReport)||state.reports[0]||null;return `${pageHeading('MIRṢĀD / INTELLIGENCE REPORTS',t('reportsTitle'),t('reportsSub'),report?`<button class="secondary-button report-print-actions" type="button" data-action="print-report">${icon('print')}${esc(t('exportPdf'))}</button>`:'')}<div class="report-layout"><form class="report-form" id="reportForm"><h2>${esc(t('createReport'))}</h2><div class="report-fields"><label class="field"><span>${esc(t('reportTitle'))}</span><input name="title" required maxlength="100" value="${esc(t('demoReport'))}"/></label><label class="field"><span>${esc(t('reportTopic'))}</span><select name="topic"><option value="all">${esc(t('allTopics'))}</option>${TOPICS.map(topic=>`<option value="${topic}">${esc(topicName(topic))}</option>`).join('')}</select></label><label class="field"><span>${esc(t('period'))}</span><select name="range"><option value="7">${esc(t('last7Filter'))}</option><option value="30">${esc(t('last30'))}</option><option value="all">${esc(t('allDates'))}</option></select></label><button class="primary-button" type="submit">${icon('report')}${esc(t('createReport'))}</button></div><div class="report-history"><h3>${esc(t('reportsHistory'))}</h3>${state.reports.length?state.reports.map(r=>`<button type="button" data-action="select-report" data-id="${esc(r.id)}">${esc(r.title)} · ${esc(formatDate(r.createdAt,true))}</button>`).join(''):empty(t('noReport'),t('noReportSub'))}</div></form><section><div class="panel-head"><div><span class="panel-kicker">MIRṢĀD / PDF</span><h2>${esc(t('reportPreview'))}</h2></div></div>${report?reportPreview(report):`<div class="report-preview">${empty(t('noReport'),t('noReportSub'))}</div>`}</section></div>`}
-function reportPreview(rep){const rows=rep.recordIds.map(id=>recordOf(id)).filter(Boolean),alerts=rep.alertIds.map(id=>state.alerts.find(a=>a.id===id)).filter(Boolean),highlights=rows.slice(0,5);return `<article class="report-preview" dir="${state.language==='ar'?'rtl':'ltr'}"><div class="report-brand"><span>MIRṢĀD · ${esc(t('prototype'))}</span><span>${esc(formatDate(rep.createdAt))}</span></div><h1>${esc(rep.title)}</h1><p class="report-subtitle">${esc(t('reportTopic'))}: ${esc(rep.topic==='all'?t('allTopics'):topicName(rep.topic))} · ${esc(t('period'))}: ${esc(rep.range==='7'?t('last7Filter'):rep.range==='30'?t('last30'):t('allDates'))}</p><div class="report-meta-grid"><div><small>${esc(t('items'))}</small><strong>${num(rows.length)}</strong></div><div><small>${esc(t('alertTitle'))}</small><strong>${num(alerts.length)}</strong></div><div><small>${esc(t('kpiPending'))}</small><strong>${num(rows.filter(r=>!state.analyses[r.id]).length)}</strong></div></div><h2>${esc(t('summary'))}</h2><p>${esc(t('decisionCaution'))} ${esc(t('topicCount'))}: ${num(rows.length)}. ${esc(t('recommendations'))}: ${esc(t('recFour'))}</p><h2>${esc(t('findings'))}</h2><ul>${highlights.map(r=>`<li><strong>${esc(titleOf(r))}</strong> — ${esc(summaryOf(r))} <span class="report-source">(${esc(nameOf(sourceOf(r.sourceId)))}, ${esc(formatDate(r.createdAt,true))}; ${esc(t('priority'))}: ${num(r.priority)})</span></li>`).join('')||`<li>${esc(t('noSignal'))}</li>`}</ul><h2>${esc(t('trends'))}</h2><p>${esc(t('topicDistribution'))}: ${[...new Set(rows.map(r=>topicName(r.topic)))].map(esc).join('، ')||esc(t('noSignal'))}.</p><h2>${esc(t('alertTitle'))} · ${esc(t('recommendation'))}</h2><ul>${alerts.map(a=>`<li>${esc(a.reason[state.language]||a.reason.ar)} ${esc(a.action[state.language]||a.action.ar)}</li>`).join('')||`<li>${esc(t('recOne'))}</li>`}</ul><h2>${esc(t('references'))}</h2><ul>${[...new Set(rows.map(r=>nameOf(sourceOf(r.sourceId))))].map(s=>`<li>${esc(s)} — ${esc(t('simulationOnly'))}</li>`).join('')||`<li>${esc(t('noEvidence'))}</li>`}</ul><div class="report-disclaimer">${esc(t('reportDisclaimer'))}</div></article>`}
-function makeReport(title,topic,range){const cutoff=range==='7'?Date.now()-7*86400000:range==='30'?Date.now()-30*86400000:0;const recs=state.records.filter(r=>(topic==='all'||r.topic===topic)&&(!cutoff||new Date(r.createdAt).getTime()>=cutoff));const ids=recs.map(r=>r.id);return{id:`report-${Date.now()}`,title,topic,range,recordIds:ids,alertIds:state.alerts.filter(a=>ids.includes(a.recordId)).map(a=>a.id),createdAt:nowISO()}}
-function openRecord(id){const r=recordOf(id);if(!r)return;const s=sourceOf(r.sourceId),analysis=state.analyses[r.id],alert=state.alerts.find(a=>a.recordId===r.id),related=state.records.filter(x=>x.id!==r.id&&x.topic===r.topic).slice(0,3);const history=r.history||[{key:'recordCaptured',params:{},createdAt:r.createdAt}];const body=`<div class="detail-hero"><span class="demo-label">${esc(t('synthetic'))} · ${esc(t('priority'))} ${num(r.priority)}</span><h3>${esc(titleOf(r))}</h3><p>${esc(summaryOf(r))}</p></div><div class="detail-metrics"><div><small>${esc(t('source'))}</small><strong>${esc(nameOf(s))}</strong></div><div><small>${esc(t('topic'))}</small><strong>${esc(topicName(r.topic))}</strong></div><div><small>${esc(t('date'))}</small><strong>${esc(formatDate(r.createdAt))}</strong></div><div><small>${esc(t('status'))}</small><strong>${esc(statusLabel(r.status))}</strong></div><div><small>${esc(t('keywords'))}</small><strong>${esc((r.keywords||[]).join(' · '))}</strong></div><div><small>${esc(t('analysisTitle'))}</small><strong>${esc(analysis?t('analysisDone'):t('waitAnalysis'))}</strong></div></div><div class="analysis-section"><h3>${esc(t('whyFlagged'))}</h3><p>${esc(reasonFor(r))}</p></div><div class="analysis-section"><h3>${esc(t('relatedItems'))}</h3>${related.length?related.map(x=>`<div class="recommendation"><strong>${esc(titleOf(x))}</strong><button class="text-action" type="button" data-action="open-record" data-id="${esc(x.id)}">${esc(t('openDetails'))} →</button></div>`).join(''):`<p>${esc(t('noEvidence'))}</p>`}</div><div class="analysis-section"><h3>${esc(t('processingHistory'))}</h3>${history.map(h=>`<div class="activity-item"><span class="activity-marker"></span><span class="activity-copy"><strong>${esc(t(h.key,h.params))}</strong><small>${esc(formatDate(h.createdAt,true))}</small></span></div>`).join('')}</div><div class="demo-notice"><span class="demo-dot"></span>${esc(t('demoDisclaimer'))}</div><div class="form-actions"><button class="primary-button" type="button" data-action="analyze-record" data-id="${esc(r.id)}">${icon('spark')}${esc(t('navAnalysis'))}</button><button class="secondary-button" type="button" data-action="bookmark" data-id="${esc(r.id)}">${icon('bookmark')}${esc(r.saved?t('unsaveItem'):t('saveItem'))}</button>${alert?`<button class="quiet-button" type="button" data-action="go-alerts">${icon('bell')}${esc(t('navAlerts'))}</button>`:`<button class="quiet-button" type="button" data-action="create-alert" data-id="${esc(r.id)}">${icon('bell')}${esc(t('createAlert'))}</button>`}<a class="quiet-button" href="${esc(s?.url||'#')}" target="_blank" rel="noopener noreferrer">${icon('external')}${esc(t('openSource'))}</a></div>`;openDialog(titleOf(r),body)}
-function openDialog(title,html,eyebrow='MIRṢĀD · DEMO'){ $('#dialogTitle').textContent=title;$('#dialogEyebrow').textContent=eyebrow;$('#dialogBody').innerHTML=html;$('#modalBackdrop').hidden=false;document.body.style.overflow='hidden';$('#dialogBody').querySelector('input,select,button')?.focus() }
-function closeDialog(){if($('#modalBackdrop').hidden)return;$('#modalBackdrop').hidden=true;document.body.style.overflow=''}
-function toast(message){const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2800)}
-function addSource(form){const data=new FormData(form),name=String(data.get('name')||'').trim(),url=String(data.get('url')||'').trim(),desc=String(data.get('description')||'').trim(),type=String(data.get('type')||'institution'),scope=String(data.get('scope')||''),topics=data.getAll('topics').map(String);let parsed;try{parsed=new URL(url)}catch{toast(t('invalidUrl'));return}if(!['http:','https:'].includes(parsed.protocol)){toast(t('invalidUrl'));return}if(state.sources.some(s=>s.url.replace(/\/$/,'').toLowerCase()===url.replace(/\/$/,'').toLowerCase())){toast(t('sourceDuplicate'));return}if(!topics.length){toast(t('noTopics'));return}state.sources.unshift({id:`src-${Date.now()}`,name,url:parsed.href.replace(/\/$/,''),description:desc,scope:scope||topics[0],topics,type,status:'active',lastCheck:null});pushLog('sourceAdded',{});save();closeDialog();renderShell();renderPage();toast(t('sourceAdded'))}
-function sourceFormHtml(){return `<form id="sourceForm" class="form-grid"><label class="field"><span>${esc(t('name'))}</span><input name="name" required maxlength="90" placeholder="${esc(t('sourceFieldHint'))}"/></label><label class="field"><span>${esc(t('url'))}</span><input name="url" type="url" required placeholder="https://example.org"/></label><label class="field"><span>${esc(t('type'))}</span><select name="type"><option value="institution">${esc(t('website'))}</option><option value="rss">${esc(t('rss'))}</option><option value="journal">${esc(t('journal'))}</option><option value="network">${esc(t('network'))}</option></select></label><label class="field"><span>${esc(t('scope'))}</span><select name="scope">${TOPICS.map(x=>`<option value="${x}">${esc(topicName(x))}</option>`).join('')}</select></label><label class="field full"><span>${esc(t('description'))}</span><textarea name="description" maxlength="250" placeholder="${esc(t('noDescription'))}"></textarea></label><fieldset class="field full" style="border:0;padding:0;margin:0"><legend>${esc(t('topics'))}</legend><div class="source-chips">${TOPICS.map((x,i)=>`<label class="chip"><input type="checkbox" name="topics" value="${x}" ${i===0?'checked':''}/>${esc(topicName(x))}</label>`).join('')}</div></fieldset><div class="form-actions full"><button class="primary-button" type="submit">${icon('plus')}${esc(t('addSource'))}</button><button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button></div><p class="field full" style="color:var(--muted);font-size:10px;line-height:1.7">${esc(t('addSourceNote'))}</p></form>`}
-function normalizeUrl(u){try{const p=new URL(u);p.hash='';p.search='';return p.toString().replace(/\/$/,'').toLowerCase()}catch{return String(u||'').toLowerCase()}}
-const MOCK={preservation:{slug:'preservation-policy',type:'continuity',priority:74,title:{ar:'تحديث تجريبي لمؤشرات استمرارية الحفظ الرقمي',en:'Demo update to digital preservation continuity indicators',fr:'Mise à jour démo des indicateurs de continuité numérique'},summary:{ar:'مادة مولدة محليًا لعرض الرصد: تناقش مؤشرات نسخ الملفات واختبار الاستعادة ومراجعة المسؤوليات المؤسسية.',en:'Locally generated monitoring example about file backups, recovery testing, and institutional responsibilities.',fr:'Exemple local de veille sur les sauvegardes, les tests de restauration et les responsabilités institutionnelles.'},keywords:['استعادة','نسخ احتياطي','استمرارية']},ai:{slug:'reference-ai',type:'technology',priority:68,title:{ar:'إشارة تجريبية حول تقييم أدوات الذكاء الاصطناعي في المرجع',en:'Demo signal on evaluating AI tools in reference services',fr:'Signal démo sur l’évaluation de l’IA dans les services de référence'},summary:{ar:'مادة اصطناعية تذكّر بتقييم الدقة والتحقق من الإحالات قبل إدخال أدوات ذكية في خدمة المستفيدين.',en:'Synthetic item on evaluating accuracy and verifying citations before introducing AI in user services.',fr:'Information synthétique sur la précision et la vérification des citations avant l’introduction de l’IA.'},keywords:['ذكاء اصطناعي','تحقق','خدمات مرجعية']},knowledge:{slug:'metadata-workflow',type:'technology',priority:64,title:{ar:'ممارسة تجريبية لتوحيد بيانات المستودعات الرقمية',en:'Demo practice for harmonizing digital repository metadata',fr:'Pratique démo pour harmoniser les métadonnées des dépôts'},summary:{ar:'نموذج محلي لتوضيح أثر اتساق البيانات الوصفية على اكتشاف المواد وتقليل ازدواجية الإدخال.',en:'Local example showing how consistent metadata may improve discovery and reduce duplicate entry.',fr:'Exemple local sur l’effet de métadonnées cohérentes sur la découverte et les doublons.'},keywords:['بيانات وصفية','اكتشاف','توافق']},description:{slug:'archival-description',type:'access',priority:60,title:{ar:'اقتراح تجريبي لتحسين وصف المجموعات الأرشيفية',en:'Demo proposal to improve archival collection description',fr:'Proposition démo pour améliorer la description des fonds'},summary:{ar:'مثال مصنوع لعرض إشارة مهنية حول توثيق السياق والعلاقات بين السجلات الأرشيفية.',en:'Synthetic example of a professional signal about documenting context and relationships across archival records.',fr:'Exemple synthétique d’un signal professionnel sur le contexte et les liens entre archives.'},keywords:['وصف أرشيفي','سياق','إتاحة']},open:{slug:'open-access',type:'access',priority:59,title:{ar:'ممارسة توضيحية لموازنة الإتاحة والحقوق',en:'Illustrative practice balancing access and rights',fr:'Pratique illustrative conciliant accès et droits'},summary:{ar:'مادة تدريبية محاكية عن ضوابط نشر المجموعات الرقمية وحماية الخصوصية والسياق.',en:'Simulated training item about digital collection access, privacy safeguards, and context.',fr:'Information de formation simulée sur l’accès numérique, la vie privée et le contexte.'},keywords:['إتاحة','حقوق','خصوصية']},digitization:{slug:'ocr-digitization',type:'technology',priority:63,title:{ar:'ملاحظة تجريبية حول جودة رقمنة الوثائق',en:'Demo note on document digitization quality',fr:'Note démo sur la qualité de numérisation'},summary:{ar:'إشارة مولدة لشرح أثر الدقة والتعرف الضوئي على البحث داخل المجموعات الرقمية.',en:'Generated signal explaining how image quality and OCR affect search in digital collections.',fr:'Signal généré sur l’effet de la qualité d’image et de l’OCR sur la recherche.'},keywords:['رقمنة','OCR','جودة']}};
-function monitorSource(id){const src=sourceOf(id);if(!src)return;if(src.status==='paused'){toast(t('monitorPaused'));return}if(src.status==='error'){toast(t('errorMessage'));return}let added=0,duplicates=0;for(const topic of (src.topics||[]).slice(0,3)){const mock=MOCK[topic];if(!mock)continue;const url=`${src.url.replace(/\/$/,'')}/demo/${mock.slug}`;if(state.records.some(r=>normalizeUrl(r.syntheticUrl||'')===normalizeUrl(url))){duplicates++;continue}const r={id:`sim-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,topic,sourceId:src.id,createdAt:nowISO(),priority:mock.priority,status:'new',slug:mock.slug,title:mock.title,summary:mock.summary,keywords:mock.keywords,signalType:mock.type,saved:false,synthetic:true,syntheticUrl:url,history:[{key:'recordCaptured',params:{},createdAt:nowISO()}]};state.records.unshift(r);added++}src.lastCheck=nowISO();pushLog('demoLog2',{});if(added)pushLog('demoLog3',{});save();renderShell();renderPage();toast(t('monitorDone',{added:num(added),duplicates:num(duplicates)}))}
-function cycleSource(id){const s=sourceOf(id);if(!s)return;s.status=({active:'paused',paused:'error',error:'active'})[s.status]||'active';save();renderPage();toast(t('statusUpdated'))}
-function createAlert(id){const r=recordOf(id);if(!r)return;if(state.alerts.some(a=>a.recordId===id&&a.status!=='resolved')){toast(t('alertCreated'));return}r.priority=Math.max(r.priority,84);addRecordHistory(r,'alertCreated');const source=nameOf(sourceOf(r.sourceId));const alert={id:`alert-${Date.now()}`,recordId:r.id,priority:'high',status:'new',type:r.signalType||'policy',createdAt:nowISO(),reason:{ar:`إشارة ذات أولوية ${r.priority} مرتبطة بموضوع ${topicName(r.topic)}؛ يلزم تحقق بشري من المصدر.`,fr:`Signal prioritaire (${r.priority}) lié au thème ${topicName(r.topic)} ; vérification humaine requise.`,en:`Priority signal (${r.priority}) linked to ${topicName(r.topic)}; human source validation is required.`},impact:{ar:`قد يرتبط الأثر بعمليات ${source}؛ لا يمكن الجزم به دون تحقق المؤسسة.`,fr:`L’impact pourrait concerner ${source} ; validation institutionnelle nécessaire.`,en:`Potential impact may concern ${source}; institutional validation is required.`},action:{ar:I.ar.recOne,fr:I.fr.recOne,en:I.en.recOne}};state.alerts.unshift(alert);pushLog('demoLog6',{});save();renderShell();if(state.page==='alerts')renderPage();toast(t('alertCreated'))}
-function runAnalysisFor(id){const r=recordOf(id);if(!r)return;state.selectedRecord=r.id;state.analyses[r.id]=createAnalysis(r);r.status='analyzing';addRecordHistory(r,'analysisGenerated');pushLog('demoLog4',{});save();closeDialog();state.page='analysis';renderShell();renderPage();toast(t('analysisGenerated'))}
-function toggleBookmark(id){const r=recordOf(id);if(!r)return;r.saved=!r.saved;save();renderPage();if(!$('#modalBackdrop').hidden)openRecord(id);else toast(t('savedToast'))}
-function setAlertStatus(id,value){const a=state.alerts.find(x=>x.id===id);if(!a)return;a.status=value;save();renderShell();renderPage();toast(t('statusUpdated'))}
-function csvExport(){const rows=getFilteredRecords();const cols=[['id','ID'],['title','Title'],['source','Source'],['date','Date'],['topic','Topic'],['status','Status'],['priority','Priority'],['summary','Summary'],['keywords','Keywords']];const csv=[cols.map(x=>x[1]),...rows.map(r=>[r.id,titleOf(r),nameOf(sourceOf(r.sourceId)),formatDate(r.createdAt),topicName(r.topic),statusLabel(r.status),r.priority,summaryOf(r),(r.keywords||[]).join(' | ')])].map(row=>row.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');downloadBlob('\ufeff'+csv,'mirsad-information-stream.csv','text/csv;charset=utf-8');toast(t('csvReady'))}
-function downloadBlob(text,filename,type){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),800)}
-function jsonExport(){const out={...state,demo:state.demo?{...state.demo,running:false}:null};downloadBlob(JSON.stringify(out,null,2),'mirsad-demo-workspace.json','application/json');toast(t('jsonReady'))}
-function resetData(){if(!confirm(t('resetConfirm')))return;state=makeSeed();save();renderShell();renderPage();toast(t('resetDone'))}
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function startDemo(){if(state.demo?.running){toast(t('demoAlready'));return}const selected=$('#demoTopic')?.value||'preservation';state.demo={running:true,completed:0,topic:selected,lastLog:t('demoStarted'),recordId:null,reportId:null,runId:Date.now()};save();renderPage();toast(t('demoStarted'));for(let i=0;i<STAGES.length;i++){if(!state.demo?.running)return;await wait(720);if(!state.demo?.running)return;applyDemoStep(i);state.demo.completed=i+1;state.demo.lastLog=t(`demoLog${i+1}`,{topic:topicName(selected)});save();renderShell();renderPage()}state.demo.running=false;state.demo.completed=STAGES.length;state.demo.lastLog=t('demoComplete');save();renderShell();renderPage();toast(t('demoComplete'))}
-function applyDemoStep(i){const d=state.demo,topic=d.topic||'preservation';if(i===0){pushLog('demoLog1',{topic:topicName(topic)});return}if(i===1){let s=state.sources.find(x=>x.id==='src-demo');if(!s){s={id:'src-demo',name:{ar:'مختبر مرصد · مصدر محاكى',fr:'Laboratoire MIRṢĀD · source simulée',en:'MIRṢĀD Lab · simulated source'},url:'https://demo.mirsad.invalid',type:'network',description:{ar:'مصدر اصطناعي محلي؛ لا يمثل جهة خارجية ولا يستقبل طلبات.',fr:'Source locale synthétique ; aucun organisme externe ni requête.',en:'Synthetic local source; no external organization or requests.'},topics:[topic],scope:topic,status:'active',lastCheck:nowISO()};state.sources.unshift(s)}d.sourceId=s.id;pushLog('demoLog2',{});return}if(i===2){const m=MOCK[topic]||MOCK.preservation;const id=`demo-${d.runId}`;let r=recordOf(id);if(!r){r={id,topic,sourceId:d.sourceId||'src-demo',createdAt:nowISO(),priority:m.priority,status:'new',slug:`demo-${d.runId}`,title:m.title,summary:m.summary,keywords:m.keywords,signalType:m.type,saved:false,synthetic:true,syntheticUrl:`https://demo.mirsad.invalid/run/${d.runId}`};state.records.unshift(r)}d.recordId=id;pushLog('demoLog3',{});return}const r=recordOf(d.recordId);if(i===3&&r){state.analyses[r.id]=createAnalysis(r);r.status='analyzing';addRecordHistory(r,'analysisGenerated');pushLog('demoLog4',{});return}if(i===4&&r){r.priority=Math.max(93,r.priority);r.status='watching';addRecordHistory(r,'statusUpdated');pushLog('demoLog5',{});return}if(i===5&&r){if(!state.alerts.some(a=>a.recordId===r.id)){const m=MOCK[topic]||MOCK.preservation;state.alerts.unshift({id:`alert-${d.runId}`,recordId:r.id,priority:'high',status:'new',type:m.type,createdAt:nowISO(),reason:{ar:`تم رفع المادة إلى إشارة استراتيجية تجريبية بدرجة ${r.priority}/100 بسبب صلتها بموضوع اليقظة.`,fr:`Élément élevé au rang de signal stratégique simulé (${r.priority}/100) en raison de sa pertinence.`,en:`Item elevated to a simulated strategic signal (${r.priority}/100) because of its relevance.`},impact:{ar:'تأثير افتراضي مشروط بتأكيد الوقائع من مصدر حقيقي ومراجعة المؤسسة.',fr:'Impact hypothétique à confirmer par une source réelle et une revue institutionnelle.',en:'Hypothetical impact; requires confirmation from a real source and institutional review.'},action:{ar:I.ar.recOne,fr:I.fr.recOne,en:I.en.recOne}})}pushLog('demoLog6',{});return}if(i===6){const report=makeReport(t('demoReport'),topic,'7');state.reports.unshift(report);state.currentReport=report.id;d.reportId=report.id;pushLog('demoLog7',{})}}
-function renderNotificationMenu(){const menu=$('#notificationMenu');if(!menu)return;const alerts=state.alerts.slice(0,4);menu.innerHTML=`<div class="notif-head"><strong>${esc(t('alertTitle'))}</strong><button type="button" data-nav="alerts">${esc(t('view'))} →</button></div>${alerts.length?alerts.map(a=>{const r=recordOf(a.recordId);return `<button class="notif-item" type="button" data-action="open-record" data-id="${esc(r?.id||'')}"><strong>${esc(r?titleOf(r):t('noEvidence'))}</strong><small>${esc(a.reason[state.language]||a.reason.ar)}</small></button>`}).join(''):`<div class="notification-empty">${esc(t('noAlerts'))}</div>`}<div class="notification-empty">${esc(t('demoDisclaimer'))}</div>`;menu.hidden=false}
-function handleAction(action,el){const id=el.dataset.id;switch(action){case'collapse':state.collapsed=!state.collapsed;save();renderShell();renderPage();break;case'mobile-menu':mobileOpen=true;renderShell();break;case'close-mobile':closeMobile();break;case'dismiss-notice':state.notice=false;save();renderPage();break;case'add-source':openDialog(t('sourceFormTitle'),sourceFormHtml());break;case'close-modal':closeDialog();break;case'open-record':openRecord(id);break;case'bookmark':toggleBookmark(id);break;case'run-monitor-all':{const s=state.sources.find(x=>x.status==='active');if(s)monitorSource(s.id);else toast(t('monitorPaused'));break}case'monitor-source':monitorSource(id);break;case'cycle-source':cycleSource(id);break;case'source-info':{const s=sourceOf(id);if(s)openDialog(nameOf(s),`<div class="analysis-section"><h3>${esc(t('sourceUrl'))}</h3><p><code dir="ltr">${esc(s.url)}</code></p><p>${esc(t('addSourceNote'))}</p></div><div class="form-actions"><button type="button" class="quiet-button" data-action="close-modal">${esc(t('close'))}</button></div>`);break}case'run-analysis':runAnalysisFor(state.selectedRecord);break;case'analyze-record':runAnalysisFor(id);break;case'create-alert':createAlert(id);closeDialog();break;case'go-alerts':closeDialog();setPage('alerts');break;case'reset-filters':state.filters={...state.filters,q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false};state.globalSearch='';renderPage();break;case'bulk-watch':case'bulk-reviewed':{const next=action==='bulk-watch'?'watching':'reviewed';for(const r of state.records)if(state.selectedIds.includes(r.id)){r.status=next;addRecordHistory(r,'statusUpdated')};state.selectedIds=[];save();renderPage();toast(t('statusUpdated'));break}case'export-csv':csvExport();break;case'export-json':$('#profileMenu').hidden=true;jsonExport();break;case'reset-data':$('#profileMenu').hidden=true;resetData();break;case'profile':$('#profileMenu').hidden=!$('#profileMenu').hidden;break;case'notifications':{const n=$('#notificationMenu');if(n.hidden)renderNotificationMenu();else n.hidden=true;break}case'dismiss-notifications':state.alerts.forEach(a=>{if(a.status==='new')a.status='investigating'});save();renderShell();renderPage();break;case'demo':startDemo();break;case'hide-demo':state.demo=null;save();renderPage();toast(t('dropped'));break;case'print-report':window.print();break;case'select-report':state.currentReport=id;save();renderPage();break;case'run-monitor-selected':{const s=$('#sourceForMonitor')?.value||state.sources.find(x=>x.status==='active')?.id;if(s)monitorSource(s);break}}}
-document.addEventListener('click',e=>{const nav=e.target.closest('[data-nav]');if(nav){e.preventDefault();setPage(nav.dataset.nav);return}const act=e.target.closest('[data-action]');if(act){handleAction(act.dataset.action,act);return}const topic=e.target.closest('[data-topic-go]');if(topic){state.filters.topic=topic.dataset.topicGo;setPage('records');return}});
-document.addEventListener('change',e=>{const el=e.target;if(el.id==='languageSelect'){state.language=el.value;save();renderShell();renderPage()}else if(el.id==='recordTopic'){state.filters.topic=el.value;save();renderRecordRegion()}else if(el.id==='recordSource'){state.filters.source=el.value;save();renderRecordRegion()}else if(el.id==='recordStatus'){state.filters.status=el.value;save();renderRecordRegion()}else if(el.id==='recordRange'){state.filters.range=el.value;save();renderRecordRegion()}else if(el.id==='recordSort'){state.filters.sort=el.value;save();renderRecordRegion()}else if(el.id==='savedOnly'){state.filters.saved=el.checked;save();renderRecordRegion()}else if(el.id==='analysisSelect'){state.selectedRecord=el.value;save();renderPage()}else if(el.matches('[data-alert-status]'))setAlertStatus(el.dataset.alertStatus,el.value);else if(el.id==='selectAll'){const visible=getFilteredRecords();state.selectedIds=el.checked?visible.map(r=>r.id):[];save();renderRecordRegion()}else if(el.matches('[data-select-record]')){const id=el.dataset.selectRecord;state.selectedIds=el.checked?[...new Set([...state.selectedIds,id])]:state.selectedIds.filter(x=>x!==id);save();$('#selectedCount').textContent=`${num(state.selectedIds.length)} ${t('selected')}`}});
-document.addEventListener('input',e=>{if(e.target.id==='globalSearch'){state.globalSearch=e.target.value;if(state.page==='records'){state.filters.q=e.target.value;renderRecordRegion()}save()}else if(e.target.id==='recordSearch'){state.filters.q=e.target.value;save();renderRecordRegion()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='globalSearch'){state.globalSearch=e.target.value;state.filters.q=e.target.value;setPage('records');return}if(e.key==='Escape'){closeDialog();const menu=$('#notificationMenu');if(menu)menu.hidden=true;const profile=$('#profileMenu');if(profile)profile.hidden=true;closeMobile()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#globalSearch')?.focus()}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-topic-go]')){e.preventDefault();state.filters.topic=e.target.dataset.topicGo;setPage('records')}});
-document.addEventListener('submit',e=>{if(e.target.id==='sourceForm'){e.preventDefault();addSource(e.target)}else if(e.target.id==='reportForm'){e.preventDefault();const d=new FormData(e.target),title=String(d.get('title')||'').trim();if(!title){toast(t('errorMessage'));return}const report=makeReport(title,String(d.get('topic')||'all'),String(d.get('range')||'7'));state.reports.unshift(report);state.currentReport=report.id;pushLog('demoLog7',{});save();renderPage();toast(t('reportSaved'))}});
-document.addEventListener('click',e=>{const menu=$('#notificationMenu');if(menu&&!menu.hidden&&!e.target.closest('.header-notif-wrap'))menu.hidden=true;const p=$('#profileMenu');if(p&&!p.hidden&&!e.target.closest('.profile-block,.profile-menu'))p.hidden=true;if(e.target===$('#modalBackdrop'))closeDialog()});
-$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeDialog()});
-renderShell();renderPage();
+
+// ============================================================
+// STATE — مخزن الحالة
+// ============================================================
+const STATE_KEY = 'mirsad_v4';
+let state = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) { state = makeSeed(); return; }
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== 4) { state = makeSeed(); return; }
+    state = parsed;
+  } catch(e) { state = makeSeed(); }
+}
+
+function save() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch(e) {
+    if (e.name === 'QuotaExceededError') {
+      showToast('تعذر الحفظ: مساحة التخزين ممتلئة. صدّر نسخة احتياطية وأعد البيانات التجريبية.', 'error');
+    }
+  }
+}
+
+function resetData() {
+  if (!confirm(t('resetConfirm'))) return;
+  state = makeSeed();
+  save();
+  render();
+  showToast(t('resetDone'));
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function t(key) { return (I[state.language] || I.ar)[key] || I.ar[key] || key; }
+function icon(k) { return ICON[k] || ''; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(sel, ctx) { return (ctx||document).querySelector(sel); }
+function $$(sel, ctx) { return Array.from((ctx||document).querySelectorAll(sel)); }
+function nowISO2() { return new Date().toISOString(); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function num(n) { return Number(n).toLocaleString('ar-DZ'); }
+function formatDate(iso, short) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    if (short) return d.toLocaleDateString('ar-DZ');
+    return d.toLocaleDateString('ar-DZ', {year:'numeric',month:'short',day:'numeric'});
+  } catch { return iso; }
+}
+function normalizeUrl(u) {
+  try { const p = new URL(u); p.hash=''; p.search=''; return p.toString().replace(/\/$/,'').toLowerCase(); }
+  catch { return String(u||'').toLowerCase().trim(); }
+}
+function tl(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[state.language] || obj.ar || obj.fr || obj.en || '';
+}
+function simBadge(isDemoItem) {
+  let b = `<span class="simulated-badge">${esc(t('simulatedData'))}</span>`;
+  if (isDemoItem) b += ` <span class="demo-badge">${esc(t('demoLabel'))}</span>`;
+  return b;
+}
+
+// Data accessors
+function sourceOf(id) { return state.sources.find(s=>s.id===id); }
+function needOf(id) { return state.needs.find(n=>n.id===id); }
+function domainOf(id) { return state.domains.find(d=>d.id===id); }
+function recordOf(id) { return state.items.find(r=>r.id===id); }
+function nameOf(src) { if (!src) return '—'; return tl(src.name); }
+function titleOf(r) { if (!r) return '—'; return tl(r.title); }
+function summaryOf(r) { if (!r) return ''; return tl(r.summary); }
+
+function unreadAlerts(alerts) { return (alerts||state.alerts).filter(a=>a.status==='new').length; }
+
+function reviewQueueItems(items) {
+  return (items||state.items)
+    .filter(r=>r.status==='new'||r.status==='watching')
+    .sort((a,b)=> b.priority-a.priority || new Date(b.createdAt)-new Date(a.createdAt));
+}
+
+function priorityItems(items, analyses, alerts) {
+  items = items || state.items;
+  analyses = analyses || state.analyses;
+  alerts = alerts || state.alerts;
+  const alertedIds = new Set(alerts.filter(a=>a.status!=='resolved').map(a=>a.itemId));
+  return items.filter(r=>{
+    const an = analyses[r.id];
+    return an && an.score >= 80 && !alertedIds.has(r.id);
+  }).sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+}
+
+function computeCoverage(needId, items) {
+  items = items || state.items;
+  const linked = items.filter(r=>r.needId===needId);
+  const total = items.length;
+  const count = linked.length;
+  const percent = total > 0 ? Math.round(count/total*100) : 0;
+  let status = 'none';
+  if (count > 0 && percent < 50) status = 'partial';
+  else if (percent >= 50) status = 'full';
+  return { count, total, percent, status };
+}
+
+function computeKPIs(st) {
+  st = st || state;
+  const items = st.items || [];
+  const sources = st.sources || [];
+  const alerts = st.alerts || [];
+  const reports = st.reports || [];
+  const needs = st.needs || [];
+  const analyses = st.analyses || {};
+  const activeSources = sources.filter(s=>s.status==='active').length;
+  const totalItems = items.length;
+  const avgItemsPerSource = activeSources > 0 ? Math.round(totalItems/activeSources*10)/10 : 0;
+  const analyzedItems = items.filter(r=>r.status==='analyzing'||r.status==='reviewed').length;
+  const analysisRate = totalItems > 0 ? Math.round(analyzedItems/totalItems*100) : 0;
+  const resolvedAlerts = alerts.filter(a=>a.status==='resolved').length;
+  const alertResolutionRate = alerts.length > 0 ? Math.round(resolvedAlerts/alerts.length*100) : 0;
+  const now = new Date();
+  const thisMonth = reports.filter(r=>{ const d=new Date(r.createdAt); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); }).length;
+  const coveredNeeds = needs.filter(n=>computeCoverage(n.id,items).status!=='none').length;
+  const coverageRate = needs.length > 0 ? Math.round(coveredNeeds/needs.length*100) : 0;
+  return { totalItems, activeSources, avgItemsPerSource, analysisRate, alertResolutionRate, reportsThisMonth:thisMonth, coverageRate };
+}
+
+function trendDirection(items, threshold) {
+  items = items || state.items;
+  if (items.length < 5) return t('trendInsufficient');
+  const sorted = [...items].sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+  const half = Math.floor(sorted.length/2);
+  const first = sorted.slice(0,half).length;
+  const second = sorted.slice(half).length;
+  if (second > first) return 'up';
+  if (second < first) return 'down';
+  return 'flat';
+}
+
+function getFilteredRecords(items, filters) {
+  items = items || state.items;
+  filters = filters || state.filters;
+  let res = [...items];
+  const q = (filters.q||'').toLowerCase().trim();
+  if (q) res = res.filter(r=>{
+    const src = sourceOf(r.sourceId);
+    return tl(r.title).toLowerCase().includes(q) ||
+           (tl(r.summary)||'').toLowerCase().includes(q) ||
+           (nameOf(src)||'').toLowerCase().includes(q) ||
+           (r.keywords||[]).some(k=>k.toLowerCase().includes(q));
+  });
+  if (filters.topic && filters.topic!=='all') res = res.filter(r=>r.topic===filters.topic);
+  if (filters.source && filters.source!=='all') res = res.filter(r=>r.sourceId===filters.source);
+  if (filters.needId && filters.needId!=='all') res = res.filter(r=>r.needId===filters.needId);
+  if (filters.domainId && filters.domainId!=='all') res = res.filter(r=>r.domainId===filters.domainId);
+  if (filters.status && filters.status!=='all') res = res.filter(r=>r.status===filters.status);
+  if (filters.saved) res = res.filter(r=>r.saved);
+  if (filters.range==='last7') { const c=Date.now()-7*86400000; res=res.filter(r=>new Date(r.createdAt).getTime()>=c); }
+  if (filters.range==='last30') { const c=Date.now()-30*86400000; res=res.filter(r=>new Date(r.createdAt).getTime()>=c); }
+  return sortItems(res, filters.sort);
+}
+
+function sortItems(items, order) {
+  const arr = [...items];
+  if (order==='oldest') arr.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+  else if (order==='priority') arr.sort((a,b)=>b.priority-a.priority);
+  else arr.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  return arr;
+}
+
+function buildDSM(needs, sources, items) {
+  needs = needs || state.needs;
+  sources = sources || state.sources;
+  items = items || state.items;
+  return needs.map(n => sources.map(s => items.filter(r=>r.needId===n.id&&r.sourceId===s.id).length));
+}
+
+// Toast
+let _toastTimer;
+function showToast(msg, type) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast show' + (type?' '+type:'');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(()=>{ el.className='toast'; },3200);
+}
+
+// Modal
+function openDialog(title, html, eyebrow) {
+  $('#dialogTitle').textContent = title;
+  $('#dialogEyebrow').textContent = eyebrow || 'مِرْصَاد · نموذج تجريبي';
+  $('#dialogBody').innerHTML = html;
+  $('#modalBackdrop').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#dialogBody').querySelector('input,select,button,textarea')?.focus();
+}
+function closeDialog() {
+  $('#modalBackdrop').hidden = true;
+  document.body.style.overflow = '';
+}
+
+// Priority badge
+function priorityBadge(p) {
+  if (p==='عالية'||p==='high'||p==='Élevée') return `<span class="chip priority-high">${esc(p)}</span>`;
+  if (p==='متوسطة'||p==='medium'||p==='Moyenne') return `<span class="chip priority-medium">${esc(p)}</span>`;
+  return `<span class="chip priority-low">${esc(p)}</span>`;
+}
+function statusBadge(s) {
+  const map = {new:'status-new',watching:'status-watching',analyzing:'status-analyzing',reviewed:'status-reviewed'};
+  const cls = map[s] || 'status-new';
+  return `<span class="chip ${cls}">${esc(statusLabel(s))}</span>`;
+}
+function statusLabel(s) {
+  const m = {new:t('statusNew'),watching:t('statusWatching'),analyzing:t('statusAnalyzing'),reviewed:t('statusReviewed')};
+  return m[s]||s;
+}
+
+// ============================================================
+// SETPAGE — التوجيه
+// ============================================================
+function setPage(pageKey) {
+  state.page = pageKey;
+  state.selectedIds = [];
+  save();
+  render();
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// RENDER — العرض الرئيسي
+// ============================================================
+function render() {
+  renderShell();
+  renderPage();
+}
+
+function renderShell() {
+  const lang = state.language || 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const reviewCount = reviewQueueItems().length;
+  const alertCount = unreadAlerts();
+
+  // Build nav sections HTML
+  const navHTML = NAV_STRUCTURE.map(section => {
+    const isOpen = !state.collapsedSections.includes(section.id);
+    const hasMonitoringBadge = section.id === 'monitoring-section' && reviewCount > 0;
+    const hasAlertBadge = section.id === 'alerts-section' && alertCount > 0;
+    const sectionBadge = hasMonitoringBadge ? `<span class="nav-count">${reviewCount}</span>` :
+                         hasAlertBadge ? `<span class="nav-count">${alertCount}</span>` : '';
+    const items = section.items.map(item => {
+      const isActive = state.page === item.id;
+      return `<button class="nav-link${isActive?' active':''}" type="button" data-nav="${esc(item.id)}" aria-label="${esc(t(item.label))}">
+        <span class="nav-icon">${icon(item.icon)}</span>
+        <span class="nav-label">${esc(t(item.label))}</span>
+      </button>`;
+    }).join('');
+    return `<div class="nav-section${isOpen?' open':''}" data-section="${esc(section.id)}">
+      <div class="nav-section-header" role="button" tabindex="0" data-toggle="${esc(section.id)}" aria-expanded="${isOpen}">
+        <span class="nav-section-label">${esc(t(section.label))}</span>
+        ${sectionBadge}
+        <span class="nav-section-arrow">▾</span>
+      </div>
+      <div class="nav-section-items">${items}</div>
+    </div>`;
+  }).join('');
+
+  const currentPageLabel = (() => {
+    for (const section of NAV_STRUCTURE) {
+      const item = section.items.find(i=>i.id===state.page);
+      if (item) return t(item.label);
+    }
+    return t('navOverview');
+  })();
+
+  $('#app').className = `app-shell${state.collapsed?' is-collapsed':''}`;
+  $('#app').innerHTML = `
+  <div class="mobile-backdrop${state.mobileOpen?' active':''}" data-action="close-mobile"></div>
+  <aside class="sidebar${state.mobileOpen?' mobile-open':''}" id="sidebar">
+    <a href="#" class="brand" data-nav="overview" aria-label="مِرْصَاد — لوحة القيادة">
+      <span class="brand-mark">${icon('radar')}</span>
+      <span class="brand-copy">
+        <strong>${esc(t('appName'))}</strong>
+        <small>${esc(t('appSub'))}</small>
+      </span>
+    </a>
+    <nav class="nav-body" aria-label="القائمة الرئيسية">${navHTML}</nav>
+    <div class="side-spacer"></div>
+    <div class="profile-block" style="position:relative">
+      <span class="avatar">ي</span>
+      <div class="profile-copy">
+        <strong>${esc(t('profile'))}</strong>
+        <small>${esc(t('profileSub'))}</small>
+      </div>
+      <div class="profile-menu" id="profileMenu" hidden>
+        <button type="button" data-action="export-data">${icon('download')} ${esc(t('exportData'))}</button>
+        <button type="button" data-action="reset-data">${icon('refresh')} ${esc(t('resetData'))}</button>
+      </div>
+    </div>
+  </aside>
+  <div class="main-column" id="mainColumn">
+    <header class="topbar">
+      <button class="mobile-menu icon-btn" type="button" data-action="toggle-mobile" aria-label="القائمة">
+        ${icon('menu')}
+      </button>
+      <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="طيّ القائمة" title="طيّ القائمة">
+        ${icon('menu')}
+      </button>
+      <div class="breadcrumbs">
+        <small>${esc(t('appName'))}</small>
+        <strong>${esc(currentPageLabel)}</strong>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="global-search">
+        ${icon('search')}
+        <input type="search" placeholder="${esc(t('search'))}" value="${esc(state.globalSearch)}" id="globalSearchInput" aria-label="${esc(t('search'))}"/>
+      </div>
+      <select class="lang-select" id="langSelect" aria-label="${esc(t('changeLanguage'))}">
+        <option value="ar"${lang==='ar'?' selected':''}>العربية</option>
+        <option value="fr"${lang==='fr'?' selected':''}>Français</option>
+        <option value="en"${lang==='en'?' selected':''}>English</option>
+      </select>
+      <div class="header-notif-wrap">
+        <button class="icon-btn" type="button" data-action="toggle-notif" aria-label="${esc(t('notifications'))}">
+          ${icon('bell')}
+          ${alertCount > 0 ? '<span class="notif-dot"></span>' : ''}
+        </button>
+        <div class="notification-menu" id="notifMenu" hidden>
+          <div class="notif-head">
+            <strong>${esc(t('notifications'))}</strong>
+            <button type="button" style="border:none;background:none;color:var(--accent-teal);font-size:10px;cursor:pointer" data-action="mark-all-read">${esc(t('markAllRead'))}</button>
+          </div>
+          ${state.alerts.filter(a=>a.status==='new').slice(0,5).map(a=>`
+            <button class="notif-item" type="button" data-nav="alerts">
+              <strong>${esc(tl(a.title))}</strong>
+              <small>${esc(formatDate(a.createdAt))}</small>
+            </button>`).join('') || `<div style="padding:12px;text-align:center;color:var(--text-muted);font-size:11px">${esc(t('noNotifications'))}</div>`}
+        </div>
+      </div>
+      <button class="primary-button" type="button" data-action="start-demo" style="gap:6px">
+        ${icon('play')}<span>${esc(t('startDemo'))}</span>
+      </button>
+    </header>
+    <main class="page-wrap" id="pageRoot"></main>
+  </div>`;
+}
+
+function renderPage() {
+  const root = $('#pageRoot');
+  if (!root) return;
+  const renderers = {
+    overview: renderOverview,
+    cycle: renderCycle,
+    'needs-list': renderNeedsList,
+    domains: renderDomains,
+    profiles: renderProfiles,
+    sources: renderSourcesPage,
+    'sources-classification': renderSourcesClassification,
+    'sources-status': renderSourcesStatus,
+    records: renderRecordsPage,
+    'review-queue': renderReviewQueue,
+    analysis: renderAnalysisPage,
+    alerts: renderAlertsPage,
+    'priority-items': renderPriorityItems,
+    'related-info': renderRelatedInfo,
+    reports: renderReportsPage,
+    distributions: renderDistributions,
+    archive: renderArchive,
+    effectiveness: renderEffectiveness
+  };
+  const renderer = renderers[state.page] || renderOverview;
+  root.innerHTML = demoProgressHTML() + renderer();
+  attachPageEvents();
+}
+
+// ============================================================
+// DEMO PROGRESS
+// ============================================================
+function demoProgressHTML() {
+  if (!state.demo) return `<div class="demo-notice"><span class="demo-dot"></span><span><strong>${esc(t('appName'))} · ${esc(t('prototype'))}</strong> — ${esc(t('demoDisclaimer'))}</span></div>`;
+  const stages = ['stageScope','stageMonitor','stageCollect','stageAnalyze','stageSignal','stageAlert','stageReport'];
+  const done = state.demo.completed || 0;
+  const pct = Math.round(done/7*100);
+  const stepsHTML = stages.map((s,i)=>`
+    <div class="demo-step${i<done?' done':i===done?' current':''}">
+      <span class="step-index">${i+1}</span>
+      <span>${esc(t(s))}</span>
+    </div>`).join('');
+  return `<div class="demo-progress">
+    <div class="demo-progress-head">
+      <h3>${esc(t('demoProgress'))} ${done>=7?'✓':''}</h3>
+      <button type="button" class="quiet-button" style="font-size:11px" data-action="stop-demo">${esc(t('demoStop'))}</button>
+    </div>
+    <div class="progress-track"><span style="width:${pct}%"></span></div>
+    <div class="demo-steps">${stepsHTML}</div>
+    ${state.demo.lastLog?`<p style="margin:8px 0 0;font-size:11px;color:var(--text-muted)">${esc(state.demo.lastLog)}</p>`:''}
+  </div>`;
+}
+
+// ============================================================
+// OVERVIEW — لوحة القيادة
+// ============================================================
+function renderOverview() {
+  const kpis = computeKPIs();
+  const recentItems = [...state.items].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+  const activeAlerts = state.alerts.filter(a=>a.status!=='resolved').slice(0,4);
+  const topicsData = {};
+  state.items.forEach(r=>{ topicsData[r.topic]=(topicsData[r.topic]||0)+1; });
+  const topicBars = Object.entries(topicsData).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([topic,count])=>{
+    const pct = Math.max(5,Math.round(count/state.items.length*100));
+    const name = {preservation:t('topicPreservation'),ai:t('topicAI'),metadata:t('topicMetadata'),continuity:t('kindContinuity')}[topic]||topic;
+    return `<div class="topic-row" data-topic-go="${esc(topic)}">
+      <div class="topic-bar-head"><span>${esc(name)}</span><span>${num(count)} · ${num(pct)}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const coverageRate = kpis.coverageRate;
+  const cycleItems = [
+    {id:'needs-list',label:t('navNeedsList'),n:state.needs.length},
+    {id:'sources',label:t('navSourcesList'),n:state.sources.filter(s=>s.status==='active').length},
+    {id:'records',label:t('navRecords'),n:state.items.length},
+    {id:'analysis',label:t('navAnalysis'),n:Object.keys(state.analyses).length},
+    {id:'alerts',label:t('navAlertsList'),n:state.alerts.length},
+    {id:'reports',label:t('navReports'),n:state.reports.length}
+  ];
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('appName'))}</span>
+      <h1>${esc(t('overviewTitle'))}</h1>
+      <p>${esc(t('overviewSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="quiet-button" type="button" data-action="reset-data">${icon('refresh')} ${esc(t('resetData'))}</button>
+      <button class="primary-button" type="button" data-action="start-demo">${icon('play')} ${esc(t('startDemo'))}</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="kpi-card"><div class="kpi-label">${esc(t('kpiItems'))}</div><div class="kpi-value">${num(kpis.totalItems)}</div><div class="kpi-note">${esc(t('kpiSources'))}: ${num(kpis.activeSources)}</div></div>
+    <div class="kpi-card amber-kpi"><div class="kpi-label">${esc(t('kpiPending'))}</div><div class="kpi-value">${num(reviewQueueItems().length)}</div><div class="kpi-note">${esc(t('kpiAnalysisRate'))}: ${num(kpis.analysisRate)}%</div></div>
+    <div class="kpi-card alert-kpi"><div class="kpi-label">${esc(t('kpiAlerts'))}</div><div class="kpi-value">${num(unreadAlerts())}</div><div class="kpi-note">${esc(t('kpiNeeds'))}: ${num(state.needs.length)}</div></div>
+    <div class="kpi-card blue-kpi"><div class="kpi-label">${esc(t('kpiCoverage'))}</div><div class="kpi-value">${num(coverageRate)}%</div><div class="kpi-note">${esc(t('kpiReports'))}: ${num(state.reports.length)}</div></div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div><span class="panel-kicker">${esc(t('topicDistribution'))}</span><h2>${esc(t('lastItems'))}</h2></div>
+        <button class="quiet-button" type="button" data-nav="records" style="font-size:11px">${esc(t('view'))} ←</button>
+      </div>
+      ${topicBars || `<div class="empty-state"><p>${esc(t('noSignal'))}</p></div>`}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><span class="panel-kicker">${esc(t('appName'))}</span><h2>${esc(t('activeAlerts'))}</h2></div></div>
+      ${activeAlerts.length ? activeAlerts.map(a=>`
+        <div class="activity-item">
+          <span class="activity-marker${a.priority==='medium'?' amber':a.priority==='high'?' red':''}"></span>
+          <div class="activity-copy">
+            <strong>${esc(tl(a.title))}</strong>
+            <small>${esc(formatDate(a.createdAt))}</small>
+          </div>
+        </div>`).join('') : `<div class="empty-state"><p>لا توجد تنبيهات نشطة</p></div>`}
+    </div>
+  </div>
+
+  <div class="dashboard-lower">
+    <div class="panel">
+      <div class="panel-head"><div><span class="panel-kicker">${esc(t('kpiItems'))}</span><h2>${esc(t('lastItems'))}</h2></div><button class="quiet-button" type="button" data-nav="records" style="font-size:11px">${esc(t('view'))} ←</button></div>
+      <div class="signal-list">
+        ${recentItems.map(r=>{
+          const src = sourceOf(r.sourceId);
+          const scoreClass = r.priority>=80?'':' medium';
+          return `<div class="signal-card">
+            <div class="signal-score${scoreClass}">${num(r.priority)}</div>
+            <div class="signal-copy">
+              <strong>${esc(titleOf(r))}</strong>
+              <small>${esc(nameOf(src))} · ${esc(formatDate(r.createdAt))}</small>
+            </div>
+            <button class="text-action" type="button" data-open-item="${esc(r.id)}">${esc(t('details'))}</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><span class="panel-kicker">${esc(t('appName'))}</span><h2>${esc(t('quickActions'))}</h2></div></div>
+      <div style="display:grid;gap:8px">
+        ${cycleItems.map(c=>`
+          <button class="quiet-button" type="button" data-nav="${esc(c.id)}" style="justify-content:space-between">
+            <span>${esc(c.label)}</span>
+            <span style="font-weight:700;color:var(--accent-teal)">${num(c.n)}</span>
+          </button>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// CYCLE — دورة اليقظة
+// ============================================================
+function renderCycle() {
+  const steps = [
+    {id:'needs-list',n:1,label:t('navNeedsList'),desc:'تحديد الاحتياجات المعلوماتية المؤسسية',icon:'target'},
+    {id:'sources',n:2,label:t('navSourcesList'),desc:'تحديد مصادر المتابعة والرصد',icon:'building'},
+    {id:'records',n:3,label:t('navRecords'),desc:'رصد المواد وجمع المعلومات',icon:'inbox'},
+    {id:'analysis',n:4,label:t('navAnalysis'),desc:'تحليل المواد وتلخيصها',icon:'analysis'},
+    {id:'alerts',n:5,label:t('navAlertsList'),desc:'إطلاق التنبيهات الاستراتيجية',icon:'bell'},
+    {id:'reports',n:6,label:t('navReports'),desc:'إعداد التقارير والتوصيات',icon:'report'},
+    {id:'effectiveness',n:7,label:t('navEffectiveness'),desc:'تقييم الفعالية والجودة',icon:'spark'}
+  ];
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('appName'))}</span>
+      <h1>${esc(t('cycleTitle'))}</h1>
+      <p>${esc(t('cycleSub'))}</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:center;padding:16px 0">
+      ${steps.map((s,i)=>`
+        <button class="cycle-step" type="button" data-nav="${esc(s.id)}" style="min-width:120px">
+          <div class="step-num">${s.n}</div>
+          <span>${esc(s.label)}</span>
+          <small style="color:var(--text-muted);font-size:10px">${esc(s.desc)}</small>
+        </button>
+        ${i<steps.length-1?'<span class="cycle-arrow" style="transform:scaleX(-1)">→</span>':''}
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// NEEDS LIST — قائمة الاحتياجات المعلوماتية
+// ============================================================
+function renderNeedsList() {
+  const needs = state.needs;
+  const domains = state.domains;
+  const needRows = needs.map(n=>{
+    const cov = computeCoverage(n.id);
+    const domain = domains.find(d=>n.domainIds&&n.domainIds.includes(d.id));
+    const covLabel = cov.status==='full'?t('coverageFull'):cov.status==='partial'?t('coveragePartial'):t('coverageNone');
+    return `<tr>
+      <td>
+        <div style="font-weight:600;color:var(--text-primary)">${esc(tl(n.title))}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${esc(tl(n.responsible))}</div>
+      </td>
+      <td>${priorityBadge(n.priority)}</td>
+      <td>${domain?`<span class="tag" style="border-color:${domain.color}30;color:${domain.color}">${esc(tl(domain.name))}</span>`:'—'}</td>
+      <td>
+        <div class="coverage-bar-track"><div class="coverage-bar-fill ${cov.status}" style="width:${cov.percent}%"></div></div>
+        <div class="coverage-pct">${num(cov.percent)}% · ${esc(covLabel)}</div>
+      </td>
+      <td style="font-size:11px;color:var(--text-muted)">${esc(formatDate(n.createdAt,true))}</td>
+      <td>${n.synthetic?simBadge():''}</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="quiet-button" type="button" data-open-need="${esc(n.id)}" style="font-size:11px">${esc(t('details'))}</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navNeeds'))}</span>
+      <h1>${esc(t('needsTitle'))}</h1>
+      <p>${esc(t('needsSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-need">${icon('plus')} ${esc(t('addNeed'))}</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>${esc(t('needTitle'))}</th>
+            <th>${esc(t('needPriority'))}</th>
+            <th>${esc(t('needDomain'))}</th>
+            <th>${esc(t('needCoverage'))}</th>
+            <th>${esc(t('date'))}</th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>${needRows||`<tr><td colspan="7"><div class="empty-state"><p>لا توجد احتياجات مسجلة بعد</p></div></td></tr>`}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// DOMAINS — مجالات اليقظة
+// ============================================================
+function renderDomains() {
+  const domCards = state.domains.map(d=>{
+    const count = state.items.filter(r=>r.domainId===d.id).length;
+    const needsCount = state.needs.filter(n=>n.domainIds&&n.domainIds.includes(d.id)).length;
+    return `<div class="data-card" style="border-top:3px solid ${d.color}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span style="width:14px;height:14px;border-radius:50%;background:${d.color};flex:none"></span>
+        <strong style="font-size:14px;color:var(--accent-blue)">${esc(tl(d.name))}</strong>
+        ${d.synthetic?simBadge():''}
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">${esc(tl(d.description)||t('noDescription'))}</p>
+      <div style="display:flex;gap:12px;font-size:11px;color:var(--text-muted)">
+        <span>${esc(t('kpiItems'))}: <strong style="color:var(--text-primary)">${num(count)}</strong></span>
+        <span>${esc(t('needsTitle'))}: <strong style="color:var(--text-primary)">${num(needsCount)}</strong></span>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navNeeds'))}</span>
+      <h1>${esc(t('domainsTitle'))}</h1>
+      <p>${esc(t('domainsSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-domain">${icon('plus')} ${esc(t('addDomain'))}</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+    ${domCards}
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head"><div><span class="panel-kicker">خريطة</span><h2>${esc(t('dsmTitle'))}</h2><p>${esc(t('dsmSub'))}</p></div></div>
+    ${renderDSMTable()}
+  </div>`;
+}
+
+function renderDSMTable() {
+  const needs = state.needs;
+  const sources = state.sources;
+  const matrix = buildDSM();
+  const headers = sources.map(s=>`<th class="dsm-th">${esc(nameOf(s))}</th>`).join('');
+  const rows = needs.map((n,ni)=>{
+    const cells = sources.map((s,si)=>{
+      const count = matrix[ni][si];
+      const cls = count===0?'zero-coverage':'has-items';
+      return `<td class="dsm-cell ${cls}" data-need="${esc(n.id)}" data-src="${esc(s.id)}" ${count>0?`data-action="dsm-click"`:''}>
+        ${count===0?'—':num(count)}
+      </td>`;
+    }).join('');
+    const rowTotal = matrix[ni].reduce((a,b)=>a+b,0);
+    return `<tr>
+      <td class="dsm-row-label">${esc(tl(n.title).substring(0,35))}…</td>
+      ${cells}
+      <td class="dsm-cell dsm-total">${num(rowTotal)}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="dsm-wrapper"><table class="dsm-table">
+    <thead><tr><th class="dsm-th need-header">${esc(t('needsTitle'))}</th>${headers}<th class="dsm-th">${esc(t('kpiItems'))}</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ============================================================
+// PROFILES — ملفات الاهتمام
+// ============================================================
+function renderProfiles() {
+  const profiles = state.profiles;
+  const cards = profiles.map(p=>{
+    const need = needOf(p.needId);
+    const qList = (p.surveillanceQuestions||[]).map(q=>`<li style="font-size:12px;color:var(--text-muted);margin-bottom:4px">${esc(tl(q))}</li>`).join('');
+    return `<div class="data-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div>
+          <div style="font-weight:600;color:var(--text-primary);font-size:13px">${need?esc(tl(need.title)):'—'}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${esc(t('profileNeed'))}</div>
+        </div>
+        ${p.synthetic?simBadge():''}
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">${esc(t('profileQuestions'))}</div>
+        <ul style="margin:0;padding-inline-start:16px">${qList}</ul>
+      </div>
+      ${p.keyTerms&&p.keyTerms.length?`<div style="display:flex;gap:4px;flex-wrap:wrap">${p.keyTerms.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navNeeds'))}</span>
+      <h1>${esc(t('profilesTitle'))}</h1>
+      <p>${esc(t('profilesSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-profile">${icon('plus')} ${esc(t('addProfile'))}</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${cards||`<div class="empty-state"><p>لا توجد ملفات اهتمام بعد</p></div>`}</div>`;
+}
+
+// ============================================================
+// SOURCES — مصادر المعلومات
+// ============================================================
+function renderSourcesPage() {
+  const sources = state.sources;
+  const q = (state.filters.sourceType!=='all'||state.filters.sourceStatus!=='all');
+  let filtered = [...sources];
+  if (state.filters.sourceType!=='all') filtered=filtered.filter(s=>s.type===state.filters.sourceType);
+  if (state.filters.sourceStatus!=='all') filtered=filtered.filter(s=>s.status===state.filters.sourceStatus);
+
+  const cards = filtered.map(s=>{
+    const count = state.items.filter(r=>r.sourceId===s.id).length;
+    const typeLabel = {journal:t('typeJournal')||'دورية',repository:'مستودع',institution:'مؤسسة',network:t('network')||'شبكة مهنية',rss:'RSS'}[s.type]||s.type;
+    return `<div class="source-card">
+      <div class="source-card-head">
+        <div class="source-symbol">${s.type==='journal'?'ج':s.type==='repository'?'م':s.type==='rss'?'R':'و'}</div>
+        <div class="source-name-wrap">
+          <h3>${esc(nameOf(s))}</h3>
+          <div class="source-host">${esc(s.url)}</div>
+          <div style="margin-top:4px"><span class="source-status status-${esc(s.status)}">${esc(t(s.status))}</span></div>
+        </div>
+        ${s.synthetic?simBadge():''}
+      </div>
+      <p class="source-description">${esc(tl(s.description)||t('noDescription'))}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <span class="chip">${esc(typeLabel)}</span>
+        ${(s.domainIds||[]).map(did=>{ const d=domainOf(did); return d?`<span class="tag" style="color:${d.color}">${esc(tl(d.name))}</span>`:''; }).join('')}
+      </div>
+      <div class="source-meta">
+        <span>${esc(t('lastCheck'))}: ${s.lastCheck?esc(formatDate(s.lastCheck,true)):esc(t('never'))}</span>
+        <span>${num(count)} ${esc(t('itemsCount'))}</span>
+      </div>
+      <div class="source-actions">
+        ${s.status==='active'?`<button class="secondary-button" type="button" data-monitor="${esc(s.id)}">${icon('radar')} ${esc(t('monitorSource'))}</button>`:''}
+        <button class="quiet-button" type="button" data-change-status="${esc(s.id)}">${esc(t('changeState'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navSources'))}</span>
+      <h1>${esc(t('sourcesTitle'))}</h1>
+      <p>${esc(t('sourcesSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-source">${icon('plus')} ${esc(t('addSource'))}</button>
+    </div>
+  </div>
+  <div class="filter-row">
+    <select data-filter="sourceType">
+      <option value="all">${esc(t('allSources'))}</option>
+      <option value="journal"${state.filters.sourceType==='journal'?' selected':''}>دورية</option>
+      <option value="repository"${state.filters.sourceType==='repository'?' selected':''}>مستودع</option>
+      <option value="institution"${state.filters.sourceType==='institution'?' selected':''}>مؤسسة</option>
+      <option value="network"${state.filters.sourceType==='network'?' selected':''}>شبكة</option>
+      <option value="rss"${state.filters.sourceType==='rss'?' selected':''}>RSS</option>
+    </select>
+    <select data-filter="sourceStatus">
+      <option value="all">${esc(t('allStates'))}</option>
+      <option value="active"${state.filters.sourceStatus==='active'?' selected':''}>نشط</option>
+      <option value="paused"${state.filters.sourceStatus==='paused'?' selected':''}>متوقف</option>
+      <option value="error"${state.filters.sourceStatus==='error'?' selected':''}>به خطأ</option>
+    </select>
+  </div>
+  <div class="source-grid">
+    ${filtered.length?cards:`<div class="empty-state" style="grid-column:1/-1"><strong>${esc(t('noSource'))}</strong><p>${esc(t('noSourceSub'))}</p></div>`}
+  </div>`;
+}
+
+function renderSourcesClassification() {
+  const types = {journal:'دوريات',repository:'مستودعات',institution:'مواقع مؤسسية',network:'شبكات مهنية',rss:'خلاصات RSS'};
+  const groups = {};
+  state.sources.forEach(s=>{ if (!groups[s.type]) groups[s.type]=[]; groups[s.type].push(s); });
+  const sections = Object.entries(groups).map(([type,srcs])=>`
+    <div class="panel" style="margin-bottom:12px">
+      <div class="panel-head"><h3>${esc(types[type]||type)} (${num(srcs.length)})</h3></div>
+      <div style="display:grid;gap:6px">
+        ${srcs.map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px;background:var(--bg-surface-alt);border-radius:6px">
+          <div><strong style="font-size:12px">${esc(nameOf(s))}</strong><div style="font-size:10px;color:var(--text-muted)">${esc(s.url)}</div></div>
+          <span class="source-status status-${esc(s.status)}">${esc(t(s.status))}</span>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+  return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navSources'))}</span><h1>${esc(t('sourceClassTitle'))}</h1><p>${esc(t('sourceClassSub'))}</p></div></div>
+  ${sections}`;
+}
+
+function renderSourcesStatus() {
+  const rows = state.sources.map(s=>`<tr>
+    <td><strong>${esc(nameOf(s))}</strong><div style="font-size:10px;color:var(--text-muted)">${esc(s.url)}</div></td>
+    <td><span class="source-status status-${esc(s.status)}">${esc(t(s.status))}</span></td>
+    <td style="font-size:11px;color:var(--text-muted)">${s.lastCheck?esc(formatDate(s.lastCheck,true)):esc(t('never'))}</td>
+    <td>${num(state.items.filter(r=>r.sourceId===s.id).length)} ${esc(t('itemsCount'))}</td>
+    <td>
+      <div style="display:flex;gap:4px">
+        ${['active','paused','error'].map(st=>`<button class="quiet-button${s.status===st?' active':''}" type="button" data-set-status="${esc(s.id)}" data-status="${st}" style="font-size:10px;min-height:28px">${esc(t(st))}</button>`).join('')}
+      </div>
+    </td>
+  </tr>`).join('');
+  return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navSources'))}</span><h1>${esc(t('sourceStatusTitle'))}</h1><p>${esc(t('sourceStatusSub'))}</p></div></div>
+  <div class="panel"><table class="data-table">
+    <thead><tr><th>${esc(t('sourceName'))}</th><th>${esc(t('status'))}</th><th>${esc(t('lastCheck'))}</th><th>${esc(t('itemsCount'))}</th><th></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ============================================================
+// RECORDS PAGE — سجل المواد المرصودة
+// ============================================================
+function renderRecordsPage() {
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navMonitoring'))}</span>
+      <h1>${esc(t('recordsTitle'))}</h1>
+      <p>${esc(t('recordsSub'))}</p>
+    </div>
+  </div>
+  <div class="filter-row">
+    <input type="search" placeholder="${esc(t('searchRecords'))}" value="${esc(state.filters.q)}" data-filter="q" style="min-width:200px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px">
+    <select data-filter="topic">
+      <option value="all">${esc(t('allTopics'))}</option>
+      <option value="preservation"${state.filters.topic==='preservation'?' selected':''}>الحفظ الرقمي</option>
+      <option value="ai"${state.filters.topic==='ai'?' selected':''}>الذكاء الاصطناعي</option>
+      <option value="metadata"${state.filters.topic==='metadata'?' selected':''}>الميتاداتا</option>
+      <option value="continuity"${state.filters.topic==='continuity'?' selected':''}>الاستمرارية</option>
+    </select>
+    <select data-filter="status">
+      <option value="all">${esc(t('allStates'))}</option>
+      <option value="new"${state.filters.status==='new'?' selected':''}>جديدة</option>
+      <option value="watching"${state.filters.status==='watching'?' selected':''}>قيد الدراسة</option>
+      <option value="analyzing"${state.filters.status==='analyzing'?' selected':''}>تم تحليلها</option>
+      <option value="reviewed"${state.filters.status==='reviewed'?' selected':''}>تمت المعالجة</option>
+    </select>
+    <select data-filter="sort">
+      <option value="newest"${state.filters.sort==='newest'?' selected':''}>الأحدث</option>
+      <option value="oldest"${state.filters.sort==='oldest'?' selected':''}>الأقدم</option>
+      <option value="priority"${state.filters.sort==='priority'?' selected':''}>الأولوية</option>
+    </select>
+    <button class="quiet-button" type="button" data-action="reset-filters" style="font-size:11px">${esc(t('resetFilters'))}</button>
+    <button class="quiet-button" type="button" data-action="export-csv" style="font-size:11px">${icon('download')} CSV</button>
+  </div>
+  <div id="recordRegion"></div>`;
+}
+
+function renderRecordRegion() {
+  const reg = $('#recordRegion');
+  if (!reg) return;
+  const filtered = getFilteredRecords();
+  if (!filtered.length) {
+    reg.innerHTML = `<div class="empty-state"><strong>${esc(t('noRecords'))}</strong><p>${esc(t('noRecordsSub'))}</p></div>`;
+    return;
+  }
+  const cards = filtered.map(r=>{
+    const src = sourceOf(r.sourceId);
+    const isSelected = state.selectedIds.includes(r.id);
+    return `<div class="record-card${isSelected?' selected':''}">
+      <input type="checkbox" ${isSelected?'checked':''} data-select="${esc(r.id)}" aria-label="تحديد">
+      <div class="record-content">
+        <div class="record-meta">
+          <span>${esc(nameOf(src))}</span>
+          <span>·</span>
+          <span>${esc(formatDate(r.createdAt,true))}</span>
+          ${r.synthetic?`<span>·</span>${simBadge(r.demoItem)}`:''}
+        </div>
+        <h3>${esc(titleOf(r))}</h3>
+        <p>${esc(summaryOf(r))}</p>
+        <div class="record-footer">
+          ${statusBadge(r.status)}
+          <span class="chip">${esc({preservation:'الحفظ الرقمي',ai:'الذكاء الاصطناعي',metadata:'الميتاداتا',continuity:'الاستمرارية'}[r.topic]||r.topic)}</span>
+          <span class="chip"><strong>${num(r.priority)}</strong></span>
+        </div>
+      </div>
+      <div class="record-actions">
+        <button class="icon-btn" type="button" data-toggle-save="${esc(r.id)}" aria-label="${r.saved?t('unsaveItem'):t('saveItem')}" title="${r.saved?t('unsaveItem'):t('saveItem')}">
+          <svg viewBox="0 0 24 24" fill="${r.saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" class="${r.saved?'saved-mark':''}"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-open-item="${esc(r.id)}" aria-label="${esc(t('details'))}" title="${esc(t('details'))}">${icon('eye')}</button>
+      </div>
+    </div>`;
+  }).join('');
+  reg.innerHTML = `
+  <div class="toolbar-bottom">
+    <span>${num(filtered.length)} ${esc(t('kpiItems'))}</span>
+    ${state.selectedIds.length?`<div class="bulk-tools">
+      <span>${num(state.selectedIds.length)} ${esc(t('selected'))}</span>
+      <button class="quiet-button" type="button" data-bulk-status="watching" style="font-size:11px">${esc(t('markWatching'))}</button>
+      <button class="quiet-button" type="button" data-bulk-status="reviewed" style="font-size:11px">${esc(t('markReviewed'))}</button>
+    </div>`:''}
+  </div>
+  <div class="record-list">${cards}</div>`;
+}
+
+// ============================================================
+// REVIEW QUEUE — طابور المراجعة
+// ============================================================
+function renderReviewQueue() {
+  const queue = reviewQueueItems();
+  if (!queue.length) return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navMonitoring'))}</span><h1>${esc(t('reviewTitle'))}</h1><p>${esc(t('reviewSub'))}</p></div></div>
+  <div class="empty-state"><strong>✓ ${esc(t('reviewEmpty'))}</strong></div>`;
+
+  const cards = queue.map(r=>{
+    const src = sourceOf(r.sourceId);
+    return `<div class="data-card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+        <div style="flex:1;min-width:0">
+          <div class="record-meta" style="margin-bottom:4px">
+            <span>${esc(nameOf(src))}</span> · <span>${esc(formatDate(r.createdAt,true))}</span>
+            ${r.synthetic?simBadge():''}
+          </div>
+          <h3 style="margin:0 0 6px;font-size:14px;color:var(--accent-blue)">${esc(titleOf(r))}</h3>
+          <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted)">${esc(summaryOf(r))}</p>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            ${statusBadge(r.status)}
+            <span class="chip"><strong>${num(r.priority)}</strong></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:none">
+          <button class="primary-button" type="button" data-accept-item="${esc(r.id)}" style="font-size:11px">${icon('check')} ${esc(t('acceptAnalyze'))}</button>
+          <button class="quiet-button" type="button" data-archive-item="${esc(r.id)}" style="font-size:11px">${esc(t('archiveItem'))}</button>
+          <button class="quiet-button" type="button" data-ignore-item="${esc(r.id)}" style="font-size:11px">${esc(t('ignoreItem'))}</button>
+        </div>
+      </div>
+      <textarea placeholder="${esc(t('addNote'))}" style="width:100%;margin-top:10px;min-height:52px;padding:7px;border:1px solid var(--border);border-radius:6px;font-size:12px;resize:vertical" data-note-item="${esc(r.id)}">${esc(r.reviewNote||'')}</textarea>
+      <button class="quiet-button" type="button" data-save-note="${esc(r.id)}" style="font-size:11px;margin-top:4px">حفظ الملاحظة</button>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navMonitoring'))}</span>
+      <h1>${esc(t('reviewTitle'))}</h1>
+      <p>${esc(t('reviewSub'))}</p>
+    </div>
+    <div class="heading-actions"><span class="chip priority-medium">${num(queue.length)} ${esc(t('kpiPending'))}</span></div>
+  </div>
+  ${cards}`;
+}
+
+// ============================================================
+// ANALYSIS PAGE — مختبر التحليل
+// ============================================================
+function createAnalysis(item) {
+  const hash = item.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const scores = [88,92,75,85,68,72,80,65,70,78];
+  const score = scores[hash % scores.length];
+  const kinds = ['kindPolicy','kindTechnology','kindContinuity','kindAccess'];
+  const kindKey = kinds[hash % kinds.length];
+  const keywordSets = {
+    preservation:['OAIS','ISO 14721','حفظ رقمي','استمرارية','مستودع','معيار'],
+    ai:['GPT-4','LLM','ذكاء اصطناعي','فهرسة آلية','NLP','تعلم آلي'],
+    metadata:['Dublin Core','MARC21','ميتاداتا','RDA','وصف','تشغيل بيني'],
+    continuity:['هجرة','تقادم','PDF/A','استمرارية','حفظ طويل المدى','تنسيقات']
+  };
+  const keywords = keywordSets[item.topic]||keywordSets.preservation;
+  return {
+    score,
+    kindKey,
+    createdAt:nowISO2(),
+    summary:{
+      ar:`ملخص تجريبي لـ «${tl(item.title)}»: تُمثّل هذه المادة ${score>=80?'إشارة استراتيجية بالغة الأهمية':'معلومة ذات صلة'} في مجال ${item.topic||'الحفظ الرقمي'}، وتستوجب ${score>=80?'متابعة أولوية':'مراجعة دورية'} من المختصين.`,
+      fr:`Résumé simulé : cette information représente ${score>=80?'un signal stratégique majeur':'une information pertinente'}.`,
+      en:`Simulated summary: this item represents ${score>=80?'a high-priority strategic signal':'a relevant information'} in the domain.`
+    },
+    keywords: keywords.slice(0,6),
+    primaryTopic:item.topic||'preservation',
+    secondaryTopic:'standards',
+    entities:{
+      organisations:['IFLA','ISO','UNESCO'],
+      persons:[],
+      technologies:keywords.slice(0,3)
+    },
+    relevance:{
+      ar:'ذات صلة مباشرة بمهام اليقظة المعلوماتية في المكتبات ومؤسسات الأرشيف.',
+      fr:'Directement pertinent pour la veille informationnelle en bibliothèques et archives.',
+      en:'Directly relevant to information vigilance tasks in libraries and archival institutions.'
+    },
+    impact:{
+      ar:score>=80?'تأثير محتمل على السياسات المؤسسية وقرارات الاستثمار التقني.':'تأثير عملي يحتاج إلى تقييم من المختصين.',
+      fr:score>=80?'Impact potentiel sur les politiques institutionnelles.':'Impact pratique nécessitant évaluation.',
+      en:score>=80?'Potential impact on institutional policies and technical investment decisions.':'Practical impact requiring specialist evaluation.'
+    },
+    reason:{
+      ar:score>=80?t('scoreWhyHigh'):score>=60?t('scoreWhyMedium'):t('scoreWhyLow'),
+      fr:score>=80?'Impact potentiel élevé sur les politiques ou la continuité.':'Intérêt opérationnel à confirmer.',
+      en:score>=80?'High potential impact on policies or access continuity.':'Operational interest to be confirmed.'
+    },
+    reasons:[
+      {ar:'المادة مصدرها مؤسسة أو دورية ذات مصداقية في مجال المكتبات والأرشيف.',fr:'Source provenant d\'une institution ou revue de référence.',en:'Source from a credible library or archival institution or journal.'},
+      {ar:score>=80?'المحتوى يتناول تطوراً جوهرياً يؤثر على ممارسات الحفظ أو الفهرسة.':'المحتوى يوفر معلومات عملية مفيدة رغم محدودية أثرها المباشر.',fr:score>=80?'Le contenu porte sur un développement majeur.':'Le contenu fournit des informations pratiques.',en:score>=80?'Content addresses a major development affecting preservation or cataloging practices.':'Content provides useful practical information with limited direct impact.'}
+    ],
+    synthetic:true
+  };
+}
+
+function renderAnalysisPage() {
+  const items = state.items;
+  const selId = state.selectedRecord;
+  const selItem = selId ? recordOf(selId) : null;
+  const existing = selId ? state.analyses[selId] : null;
+
+  const opts = items.map(r=>`<option value="${esc(r.id)}"${r.id===selId?' selected':''}>${esc(titleOf(r).substring(0,60))}</option>`).join('');
+
+  let resultHTML = `<div class="empty-state"><strong>${esc(t('analysisNone'))}</strong><p>${esc(t('analysisNoneSub'))}</p></div>`;
+  if (existing && selItem) {
+    const an = existing;
+    const scoreClass = an.score>=80?'':'';
+    const badgeColor = an.score>=80?'var(--priority-high)':an.score>=60?'var(--priority-medium)':'var(--priority-low)';
+    resultHTML = `
+    <div class="analysis-score">
+      <div class="score-ring" style="border-color:${badgeColor};color:${badgeColor}">${num(an.score)}</div>
+      <div class="score-copy">
+        <h3>${esc(t('analysisReady'))} ${simBadge()}</h3>
+        <p>${esc(t('importance'))}: ${an.score>=80?t('high'):an.score>=60?t('medium'):t('low')}</p>
+        <p style="font-size:10px;color:var(--text-muted)">${esc(formatDate(an.createdAt))}</p>
+      </div>
+    </div>
+    ${an.score>=80?`<div style="margin-bottom:12px"><button class="primary-button" type="button" data-create-alert="${esc(selId)}">${icon('bell')} ${esc(t('createAlert'))}</button></div>`:''}
+    <div class="analysis-section">
+      <h3>${esc(t('executiveSummary'))}</h3>
+      <p>${esc(tl(an.summary))}</p>
+    </div>
+    <div class="analysis-section">
+      <h3>${esc(t('keywords'))}</h3>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${(an.keywords||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+    </div>
+    <div class="analysis-section">
+      <h3>${esc(t('mainTopic'))}</h3>
+      <p>${esc(an.primaryTopic)} / ${esc(an.secondaryTopic)}</p>
+    </div>
+    <div class="analysis-section">
+      <h3>${esc(t('entities'))}</h3>
+      ${an.entities?`<div>
+        ${an.entities.organisations?.length?`<div class="entity-row"><span>مؤسسات</span><span>${an.entities.organisations.join('، ')}</span></div>`:''}
+        ${an.entities.technologies?.length?`<div class="entity-row"><span>تقنيات</span><span>${an.entities.technologies.join('، ')}</span></div>`:''}
+      </div>`:''}
+    </div>
+    <div class="analysis-section">
+      <h3>${esc(t('institutionImpact'))}</h3>
+      <p>${esc(tl(an.relevance))}</p>
+    </div>
+    <div class="analysis-section">
+      <h3>${esc(t('analysisReason'))}</h3>
+      <p>${esc(tl(an.reason))}</p>
+      ${(an.reasons||[]).map(r=>`<p style="margin-top:4px;font-size:11px;color:var(--text-muted)">• ${esc(tl(r))}</p>`).join('')}
+    </div>`;
+  }
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navMonitoring'))}</span>
+      <h1>${esc(t('analysisTitle'))}</h1>
+      <p>${esc(t('analysisSub'))}</p>
+    </div>
+  </div>
+  <div class="analysis-layout">
+    <div class="analysis-main">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <select style="flex:1;min-height:36px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px" id="analysisSelect">
+          <option value="">${esc(t('selectRecord'))}</option>
+          ${opts}
+        </select>
+        <button class="primary-button" type="button" data-action="run-analysis">${icon('analysis')} ${esc(t('runAnalysis'))}</button>
+      </div>
+      ${resultHTML}
+    </div>
+    <div class="analysis-aside">
+      ${selItem?`
+      <div class="analysis-side-card">
+        <h3>${esc(t('evidence'))}</h3>
+        <p>${esc(titleOf(selItem))}</p>
+        <div style="margin-top:6px;font-size:11px;color:var(--text-muted)">
+          ${esc(nameOf(sourceOf(selItem.sourceId)))} · ${esc(formatDate(selItem.createdAt,true))}
+        </div>
+      </div>`:`<div class="analysis-side-card"><p style="color:var(--text-muted);font-size:12px">${esc(t('noEvidence'))}</p></div>`}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// ALERTS PAGE — التنبيهات
+// ============================================================
+function renderAlertsPage() {
+  let alerts = [...state.alerts].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if (state.filters.alertStatus!=='all') alerts=alerts.filter(a=>a.status===state.filters.alertStatus);
+
+  const cards = alerts.map(a=>{
+    const item = recordOf(a.itemId);
+    const statusColors = {new:'status-new',investigating:'status-watching',resolved:'status-reviewed'};
+    return `<div class="alert-card${a.priority==='medium'?' medium':a.priority==='low'?' low':''}">
+      <div class="alert-head">
+        <div class="alert-priority">${a.priority==='high'?'!':'~'}</div>
+        <div class="alert-head-main">
+          <h3>${esc(tl(a.title))}</h3>
+          <p>${esc(tl(a.reason))}</p>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:4px">
+            <span class="chip ${statusColors[a.status]||'status-new'}">${a.status==='new'?t('newAlert'):a.status==='investigating'?t('investigating'):t('resolved')}</span>
+            ${a.synthetic?simBadge():''}
+          </div>
+        </div>
+      </div>
+      <div class="alert-detail-grid">
+        <div class="alert-detail"><small>${esc(t('eventType'))}</small><span>${esc(a.type||'—')}</span></div>
+        <div class="alert-detail"><small>${esc(t('impact'))}</small><span>${esc(tl(a.impact))}</span></div>
+        <div class="alert-detail"><small>${esc(t('followup'))}</small><span>${esc(tl(a.action))}</span></div>
+      </div>
+      <div class="alert-foot">
+        <span style="font-size:10px;color:var(--text-muted)">${esc(formatDate(a.createdAt))}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${item?`<button class="quiet-button" type="button" data-open-item="${esc(a.itemId)}" style="font-size:11px">${esc(t('openEvidence'))}</button>`:''}
+          ${['new','investigating','resolved'].filter(s=>s!==a.status).map(s=>`<button class="quiet-button" type="button" data-alert-status="${esc(a.id)}" data-status="${s}" style="font-size:11px">${s==='investigating'?t('investigating'):s==='resolved'?t('resolved'):t('newAlert')}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navAlerts'))}</span>
+      <h1>${esc(t('alertsTitle'))}</h1>
+      <p>${esc(t('alertsSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-alert">${icon('plus')} ${esc(t('createAlert'))}</button>
+    </div>
+  </div>
+  <div class="filter-row">
+    <select data-filter="alertStatus">
+      <option value="all">${esc(t('allStates'))}</option>
+      <option value="new"${state.filters.alertStatus==='new'?' selected':''}>جديد</option>
+      <option value="investigating"${state.filters.alertStatus==='investigating'?' selected':''}>قيد الدراسة</option>
+      <option value="resolved"${state.filters.alertStatus==='resolved'?' selected':''}>تمت المعالجة</option>
+    </select>
+  </div>
+  <div class="alert-grid">
+    ${alerts.length?cards:`<div class="empty-state"><strong>${esc(t('noAlerts'))}</strong><p>${esc(t('noAlertsSub'))}</p></div>`}
+  </div>`;
+}
+
+// ============================================================
+// PRIORITY ITEMS — المواد ذات الأولوية
+// ============================================================
+function renderPriorityItems() {
+  const items = priorityItems();
+  return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navAlerts'))}</span><h1>${esc(t('priorityItemsTitle'))}</h1><p>${esc(t('priorityItemsSub'))}</p></div></div>
+  <div class="record-list">
+    ${items.length?items.map(r=>{
+      const src=sourceOf(r.sourceId);
+      const an=state.analyses[r.id];
+      return `<div class="record-card">
+        <div></div>
+        <div class="record-content">
+          <div class="record-meta">${esc(nameOf(src))} · ${esc(formatDate(r.createdAt,true))} ${simBadge()}</div>
+          <h3>${esc(titleOf(r))}</h3>
+          <p>${esc(summaryOf(r))}</p>
+          <div class="record-footer">${statusBadge(r.status)}<span class="chip priority-high">الأهمية: ${num(an?.score||r.priority)}</span></div>
+        </div>
+        <div class="record-actions">
+          <button class="primary-button" type="button" data-create-alert="${esc(r.id)}" style="font-size:11px">${icon('bell')} تنبيه</button>
+          <button class="icon-btn" type="button" data-open-item="${esc(r.id)}">${icon('eye')}</button>
+        </div>
+      </div>`;
+    }).join(''):`<div class="empty-state"><strong>لا توجد مواد عالية الأولوية بدون تنبيه حالياً</strong></div>`}
+  </div>`;
+}
+
+// ============================================================
+// RELATED INFO — المعلومات المرتبطة
+// ============================================================
+function renderRelatedInfo() {
+  const groups = {};
+  state.items.forEach(r=>{ if(!groups[r.topic]) groups[r.topic]=[]; groups[r.topic].push(r); });
+  const topicNames = {preservation:t('topicPreservation'),ai:t('topicAI'),metadata:t('topicMetadata'),continuity:t('kindContinuity')};
+  const sections = Object.entries(groups).map(([topic,items])=>`
+    <div class="panel" style="margin-bottom:12px">
+      <div class="panel-head"><h3>${esc(topicNames[topic]||topic)} (${num(items.length)})</h3></div>
+      <div class="record-list">
+        ${items.map(r=>`<div class="record-card">
+          <div></div>
+          <div class="record-content">
+            <div class="record-meta">${esc(nameOf(sourceOf(r.sourceId)))} · ${esc(formatDate(r.createdAt,true))}</div>
+            <h3>${esc(titleOf(r))}</h3>
+          </div>
+          <button class="icon-btn" type="button" data-open-item="${esc(r.id)}">${icon('eye')}</button>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+  return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navAlerts'))}</span><h1>${esc(t('relatedTitle'))}</h1><p>${esc(t('relatedSub'))}</p></div></div>
+  ${sections}`;
+}
+
+// ============================================================
+// REPORTS PAGE — التقارير
+// ============================================================
+function renderReportsPage() {
+  const rep = state.currentReport ? state.reports.find(r=>r.id===state.currentReport) : null;
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navPublication'))}</span>
+      <h1>${esc(t('reportsTitle'))}</h1>
+      <p>${esc(t('reportsSub'))}</p>
+    </div>
+  </div>
+  <div class="report-layout">
+    <div class="report-form">
+      <h2>${esc(t('createReport'))}</h2>
+      <div class="report-fields">
+        <div class="field"><label>${esc(t('reportTitle'))}</label><input type="text" id="repTitle" placeholder="عنوان التقرير…"></div>
+        <div class="field"><label>${esc(t('reportTopic'))}</label>
+          <select id="repTopic">
+            <option value="all">${esc(t('allTopics'))}</option>
+            <option value="preservation">الحفظ الرقمي</option>
+            <option value="ai">الذكاء الاصطناعي</option>
+            <option value="metadata">الميتاداتا</option>
+          </select>
+        </div>
+        <div class="field"><label>${esc(t('period'))}</label>
+          <select id="repRange">
+            <option value="all">${esc(t('allDates'))}</option>
+            <option value="7">آخر 7 أيام</option>
+            <option value="30">آخر 30 يوماً</option>
+          </select>
+        </div>
+        <button class="primary-button" type="button" data-action="create-report" style="margin-top:4px">${esc(t('createReport'))}</button>
+      </div>
+      <div class="report-history">
+        <h3>${esc(t('reportsHistory'))}</h3>
+        ${state.reports.map(r=>`<button type="button" data-open-report="${esc(r.id)}">
+          ${esc(tl(r.title))} <small style="display:block;color:var(--text-muted)">${esc(formatDate(r.createdAt,true))}</small>
+        </button>`).join('')||`<p style="font-size:11px;color:var(--text-muted)">لا توجد تقارير محفوظة</p>`}
+      </div>
+    </div>
+    <div>
+      ${rep ? reportPreview(rep) : `<div class="empty-state" style="min-height:400px"><strong>${esc(t('noReport'))}</strong><p>${esc(t('noReportSub'))}</p></div>`}
+    </div>
+  </div>`;
+}
+
+function reportPreview(rep) {
+  const rows = (rep.itemIds||[]).map(id=>recordOf(id)).filter(Boolean);
+  const highlights = rows.slice(0,5);
+  const dir = state.language==='ar'?'rtl':'ltr';
+  return `<div class="report-preview" dir="${dir}">
+    <div class="report-brand">
+      <span>${esc(t('appName'))} · ${esc(t('prototype'))}</span>
+      <span>${esc(formatDate(rep.createdAt,true))}</span>
+    </div>
+    <h1>${esc(tl(rep.title))}</h1>
+    <p class="report-subtitle">${esc(t('reportTopic'))}: ${esc(rep.topic==='all'?t('allTopics'):rep.topic)} · ${esc(formatDate(rep.period?.from,true))} — ${esc(formatDate(rep.period?.to,true))}</p>
+    <div class="report-meta-grid">
+      <div><small>${esc(t('kpiItems'))}</small><strong>${num(rows.length)}</strong></div>
+      <div><small>${esc(t('kpiAlerts'))}</small><strong>${num((rep.alertIds||[]).length)}</strong></div>
+      <div><small>${esc(t('kpiNeeds'))}</small><strong>—</strong></div>
+    </div>
+    <h2>${esc(t('summary'))}</h2>
+    <p>${esc(tl(rep.content?.summary))}</p>
+    <h2>${esc(t('findings'))}</h2>
+    <ul>${(rep.content?.findings||[]).map(f=>`<li>${esc(tl(f))}</li>`).join('')}</ul>
+    <h2>${esc(t('trends'))}</h2>
+    <p>${esc(tl(rep.content?.trends))}</p>
+    <h2>${esc(t('recommendation'))}</h2>
+    <ul>${(rep.content?.recommendations||[]).map(r=>`<li>${esc(tl(r))}</li>`).join('')}</ul>
+    <h2>${esc(t('references'))}</h2>
+    <ul>${rows.map(r=>`<li>${esc(titleOf(r))} — ${esc(nameOf(sourceOf(r.sourceId)))}</li>`).join('')||`<li>—</li>`}</ul>
+    <div class="report-disclaimer">${esc(t('reportDisclaimer'))}</div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="primary-button" type="button" onclick="window.print()">${icon('print')} ${esc(t('exportPdf'))}</button>
+    </div>
+  </div>`;
+}
+
+function makeReport(title, topic, range) {
+  const cutoff = range==='7'?Date.now()-7*86400000:range==='30'?Date.now()-30*86400000:0;
+  const recs = state.items.filter(r=>(topic==='all'||r.topic===topic)&&(!cutoff||new Date(r.createdAt).getTime()>=cutoff));
+  const ids = recs.map(r=>r.id);
+  return {
+    id:`report-${uid()}`,
+    title: {ar:title,fr:title,en:title},
+    topic, range,
+    period:{from:cutoff?new Date(cutoff).toISOString():state.items.length?[...state.items].sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt))[0].createdAt:new Date().toISOString(),to:new Date().toISOString()},
+    itemIds:ids,
+    alertIds:state.alerts.filter(a=>ids.includes(a.itemId)).map(a=>a.id),
+    content:{
+      summary:{ar:`تقرير ${topic==='all'?'شامل':'موضوعي'} يستعرض ${recs.length} مادة مرصودة. ${t('reportDisclaimer')}`,fr:'Rapport simulé.',en:'Simulated report.'},
+      findings:[
+        {ar:`رُصدت ${recs.length} مادة معلوماتية في الفترة المحددة.`,fr:`${recs.length} éléments identifiés.`,en:`${recs.length} items identified.`},
+        {ar:`أُنجزت ${recs.filter(r=>r.status==='analyzing'||r.status==='reviewed').length} تحليلاً منها.`,fr:'Analyses réalisées.',en:'Analyses completed.'},
+        {ar:`تُغطّي المواد ${new Set(recs.map(r=>r.topic)).size} موضوعاً رئيسياً.`,fr:'Thèmes couverts.',en:'Main topics covered.'}
+      ],
+      trends:{ar:'الاتجاه العام نحو تبني معايير دولية وأدوات رقمية متطورة.',fr:'Tendance vers les normes internationales.',en:'Trend toward international standards and advanced digital tools.'},
+      recommendations:[
+        {ar:t('recOne'),fr:t('recOne'),en:t('recOne')},
+        {ar:t('recTwo'),fr:t('recTwo'),en:t('recTwo')}
+      ]
+    },
+    createdAt:nowISO2(), synthetic:false
+  };
+}
+
+// ============================================================
+// DISTRIBUTIONS — توزيع المعلومات
+// ============================================================
+function renderDistributions() {
+  const dists = state.distributions || [];
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navPublication'))}</span>
+      <h1>${esc(t('distributionsTitle'))}</h1>
+      <p>${esc(t('distributionsSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="primary-button" type="button" data-action="new-distribution">${icon('plus')} ${esc(t('addDistribution'))}</button>
+    </div>
+  </div>
+  <div class="panel">
+    <table class="data-table">
+      <thead><tr><th>${esc(t('distTitle'))}</th><th>${esc(t('distGroup'))}</th><th>${esc(t('date'))}</th><th>${esc(t('priority'))}</th><th>${esc(t('kpiItems'))}</th><th></th></tr></thead>
+      <tbody>
+        ${dists.length?dists.map(d=>`<tr>
+          <td><strong>${esc(tl(d.title))}</strong><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${esc(tl(d.contentSummary||''))}</div></td>
+          <td><span class="chip">${esc(tl(d.recipientGroup))}</span></td>
+          <td style="font-size:11px">${esc(formatDate(d.distributionDate,true))}</td>
+          <td>${priorityBadge(d.priority)}</td>
+          <td>${num((d.itemIds||[]).length)}</td>
+          <td>${d.synthetic?simBadge():''}</td>
+        </tr>`).join(''):`<tr><td colspan="6"><div class="empty-state"><p>لا توجد ملاحظات توزيع بعد</p></div></td></tr>`}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// ============================================================
+// ARCHIVE — الأرشيف
+// ============================================================
+function renderArchive() {
+  const archived = state.items.filter(r=>r.status==='reviewed');
+  return `
+  <div class="page-heading"><div><span class="eyebrow">${esc(t('navPublication'))}</span><h1>${esc(t('archiveTitle'))}</h1><p>${esc(t('archiveSub'))}</p></div></div>
+  <div class="record-list">
+    ${archived.length?archived.map(r=>`<div class="record-card">
+      <div></div>
+      <div class="record-content">
+        <div class="record-meta">${esc(nameOf(sourceOf(r.sourceId)))} · ${esc(formatDate(r.createdAt,true))} ${simBadge()}</div>
+        <h3>${esc(titleOf(r))}</h3>
+        <p>${esc(summaryOf(r))}</p>
+        <div class="record-footer">${statusBadge(r.status)}</div>
+      </div>
+      <button class="icon-btn" type="button" data-open-item="${esc(r.id)}">${icon('eye')}</button>
+    </div>`).join(''):`<div class="empty-state"><strong>لا توجد مواد مؤرشفة بعد</strong><p>المواد التي تمت معالجتها ستظهر هنا.</p></div>`}
+  </div>`;
+}
+
+// ============================================================
+// EFFECTIVENESS — تقييم الفعالية
+// ============================================================
+function renderEffectiveness() {
+  const kpis = computeKPIs();
+  const trend = trendDirection();
+  const trendIcon = trend===t('trendInsufficient')?'—':trend==='up'?'↑':trend==='down'?'↓':'→';
+  const trendClass = trend==='up'?'up':trend==='down'?'down':'flat';
+
+  // Build bar chart SVG for topics
+  const topicsData = {};
+  state.items.forEach(r=>{ topicsData[r.topic]=(topicsData[r.topic]||0)+1; });
+  const maxVal = Math.max(...Object.values(topicsData),1);
+  const barW = 60; const barGap = 20; const chartH = 100;
+  const topicEntries = Object.entries(topicsData);
+  const svgW = topicEntries.length*(barW+barGap)+barGap;
+  const bars = topicEntries.map(([topic,count],i)=>{
+    const h = Math.round(count/maxVal*chartH);
+    const x = barGap+i*(barW+barGap);
+    const y = chartH-h+20;
+    const name = {preservation:'حفظ',ai:'ذكاء',metadata:'ميتا',continuity:'استمر'}[topic]||topic;
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="var(--accent-teal)" opacity="0.8"/>
+      <text x="${x+barW/2}" y="${chartH+36}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${esc(name)}</text>
+      <text x="${x+barW/2}" y="${y-4}" text-anchor="middle" font-size="10" fill="var(--accent-teal)" font-weight="600">${count}</text>`;
+  }).join('');
+
+  const kpiCards = [
+    {label:t('kpiItems'),value:kpis.totalItems,note:`${t('kpiSources')}: ${kpis.activeSources}`,cls:''},
+    {label:t('kpiAnalysisRate'),value:`${kpis.analysisRate}%`,note:'نسبة المواد المحللة',cls:''},
+    {label:t('kpiAlerts'),value:unreadAlerts(),note:'تنبيهات جديدة',cls:'alert-kpi'},
+    {label:'معدل حل التنبيهات',value:`${kpis.alertResolutionRate}%`,note:'من إجمالي التنبيهات',cls:''},
+    {label:t('kpiCoverage'),value:`${kpis.coverageRate}%`,note:'من الاحتياجات مغطاة',cls:''},
+    {label:t('kpiReports'),value:kpis.reportsThisMonth,note:'هذا الشهر',cls:'blue-kpi'}
+  ].map(k=>`<div class="kpi-card ${k.cls}">
+    <div class="kpi-label">${esc(k.label)}</div>
+    <div class="kpi-value">${esc(String(k.value))}</div>
+    <div class="kpi-note">${esc(k.note)}</div>
+  </div>`).join('');
+
+  return `
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">${esc(t('navEvaluation'))}</span>
+      <h1>${esc(t('effectivenessTitle'))}</h1>
+      <p>${esc(t('effectivenessSub'))}</p>
+    </div>
+    <div class="heading-actions">
+      <button class="quiet-button" type="button" data-action="export-kpis">${icon('download')} تصدير JSON</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px">${kpiCards}</div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>توزيع المواد حسب الموضوع</h2>
+      <div class="kpi-trend ${trendClass}">${trendIcon} ${esc(typeof trend==='string'&&trend===t('trendInsufficient')?trend:'اتجاه التدفق')}</div>
+    </div>
+    <svg viewBox="0 0 ${svgW} 140" preserveAspectRatio="xMidYMid meet" style="width:100%;max-height:160px">
+      ${bars}
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>التقييم النوعي</h2><p>مقياس 1-5 — محاكاة تجريبية</p></div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      ${[['الصلة','relevance',4],['التوقيت','timeliness',3],['التغطية','coverage',3],['قابلية الاستخدام','usability',4]].map(([label,key,val])=>`
+        <div style="padding:12px;background:var(--bg-surface-alt);border-radius:8px">
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">${esc(label)}</div>
+          <div style="display:flex;gap:4px;margin-bottom:6px">
+            ${[1,2,3,4,5].map(i=>`<span style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent-teal);background:${i<=val?'var(--accent-teal)':'transparent'};display:inline-block"></span>`).join('')}
+            <strong style="margin-inline-start:4px;font-size:12px">${val}/5</strong>
+          </div>
+          <p style="margin:0;font-size:10px;color:var(--text-muted)">تقييم تجريبي — ${simBadge()}</p>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// DETAIL DIALOGS — نوافذ التفاصيل
+// ============================================================
+function openItemDetail(itemId) {
+  const r = recordOf(itemId);
+  if (!r) return;
+  const src = sourceOf(r.sourceId);
+  const need = needOf(r.needId);
+  const an = state.analyses[r.id];
+  const related = state.items.filter(x=>x.topic===r.topic&&x.id!==r.id).slice(0,3);
+  const histHTML = (r.history||[]).map(h=>`<div style="font-size:10px;color:var(--text-muted);padding:3px 0;border-bottom:1px solid var(--border-light)">${esc(formatDate(h.createdAt))} — ${esc(h.key||h.value||'')}</div>`).join('');
+  const body = `
+  <div class="detail-hero">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+      ${statusBadge(r.status)} ${r.synthetic?simBadge(r.demoItem):''}
+    </div>
+    <h3>${esc(titleOf(r))}</h3>
+    <p>${esc(tl(r.summary))}</p>
+  </div>
+  <div class="detail-metrics">
+    <div><small>${esc(t('source'))}</small><strong>${esc(nameOf(src))}</strong></div>
+    <div><small>${esc(t('date'))}</small><strong>${esc(formatDate(r.createdAt,true))}</strong></div>
+    <div><small>${esc(t('priority'))}</small><strong>${num(r.priority)}</strong></div>
+  </div>
+  ${tl(r.body)?`<div style="margin-bottom:14px"><p style="font-size:12px;color:var(--text-muted);line-height:1.9">${esc(tl(r.body))}</p></div>`:''}
+  ${(r.keywords||[]).length?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">${r.keywords.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
+  ${an?`<div style="padding:10px;background:var(--accent-teal-light);border:1px solid #B6E8DF;border-radius:8px;margin-bottom:12px">
+    <div style="font-size:11px;font-weight:600;color:var(--accent-teal);margin-bottom:4px">التحليل: ${an.score>=80?t('high'):an.score>=60?t('medium'):t('low')} (${num(an.score)})</div>
+    <p style="margin:0;font-size:12px;color:var(--text-muted)">${esc(tl(an.summary))}</p>
+  </div>`:''}
+  ${need?`<div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">الاحتياج المرتبط: <strong>${esc(tl(need.title))}</strong></div>`:''}
+  ${histHTML?`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:600;margin-bottom:4px">${esc(t('processingHistory'))}</div>${histHTML}</div>`:''}
+  ${related.length?`<div><div style="font-size:11px;font-weight:600;margin-bottom:6px">${esc(t('relatedItems'))}</div>${related.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--border-light);font-size:12px"><button type="button" class="text-action" data-open-item="${esc(x.id)}" style="text-align:start">${esc(titleOf(x))}</button></div>`).join('')}</div>`:''}
+  <div class="form-actions" style="margin-top:14px">
+    <button class="quiet-button" type="button" data-toggle-save="${esc(r.id)}">${r.saved?esc(t('unsaveItem')):esc(t('saveItem'))}</button>
+    <button class="quiet-button" type="button" data-accept-item="${esc(r.id)}">${esc(t('acceptAnalyze'))}</button>
+    <button class="primary-button" type="button" data-create-alert="${esc(r.id)}">${icon('bell')} ${esc(t('createAlert'))}</button>
+  </div>`;
+  openDialog(titleOf(r), body);
+}
+
+function openNeedDetail(needId) {
+  const n = needOf(needId);
+  if (!n) return;
+  const domain = state.domains.find(d=>n.domainIds&&n.domainIds.includes(d.id));
+  const cov = computeCoverage(needId);
+  const profile = state.profiles.find(p=>p.needId===needId);
+  const body = `
+  <div class="detail-hero">
+    <div style="margin-bottom:6px">${priorityBadge(n.priority)} ${n.synthetic?simBadge():''}</div>
+    <h3>${esc(tl(n.title))}</h3>
+    <p>${esc(tl(n.description))}</p>
+  </div>
+  <div class="detail-metrics">
+    <div><small>${esc(t('needDomain'))}</small><strong>${esc(domain?tl(domain.name):'—')}</strong></div>
+    <div><small>${esc(t('needResponsible'))}</small><strong>${esc(tl(n.responsible))}</strong></div>
+    <div><small>${esc(t('needCoverage'))}</small><strong>${num(cov.percent)}%</strong></div>
+  </div>
+  ${(n.keywords||[]).length?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin:10px 0">${n.keywords.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
+  <div class="coverage-bar-track"><div class="coverage-bar-fill ${cov.status}" style="width:${cov.percent}%"></div></div>
+  <p style="font-size:11px;color:var(--text-muted);margin-top:4px">${num(cov.count)} مادة مرتبطة من أصل ${num(cov.total)}</p>
+  ${profile?`
+  <div style="margin-top:14px;padding:12px;background:var(--bg-surface-alt);border-radius:8px">
+    <div style="font-size:11px;font-weight:600;color:var(--accent-blue);margin-bottom:8px">${esc(t('profilesTitle'))}</div>
+    ${(profile.surveillanceQuestions||[]).map(q=>`<p style="font-size:12px;color:var(--text-muted);margin:0 0 6px">• ${esc(tl(q))}</p>`).join('')}
+    ${(profile.keyTerms||[]).length?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${profile.keyTerms.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
+  </div>`:''}`;
+  openDialog(tl(n.title), body);
+}
+
+// ============================================================
+// SOURCE MONITORING
+// ============================================================
+function monitorSource(srcId) {
+  const src = sourceOf(srcId);
+  if (!src) return;
+  if (src.status==='paused') { showToast(t('monitorPaused'),'error'); return; }
+  const domainIds = src.domainIds||[];
+  const relatedNeed = state.needs.find(n=>n.domainIds&&n.domainIds.some(d=>domainIds.includes(d)));
+  const domainId = domainIds[0];
+  const topics = {journal:'preservation',repository:'preservation',institution:'ai',rss:'metadata',network:'ai'};
+  const topic = topics[src.type]||'preservation';
+  const templates = [
+    {title:{ar:`مستجد حول ${tl(src.name)}`,fr:`Actualité de ${tl(src.name)}`,en:`Update from ${tl(src.name)}`},
+     summary:{ar:`مادة جديدة رُصدت من ${tl(src.name)} تتعلق بمجال ${domainId||'المعلومات'}.`,fr:'Élément simulé détecté.',en:'Simulated item detected.'}},
+    {title:{ar:`تحديث معياري من ${tl(src.name)}`,fr:`Mise à jour normative`,en:`Standard Update`},
+     summary:{ar:`رُصد تحديث في مجال ${domainId} من المصدر ${tl(src.name)}.`,fr:'Mise à jour simulée.',en:'Simulated update.'}},
+    {title:{ar:`إعلان جديد: ${tl(src.name)}`,fr:`Nouvelle annonce`,en:`New Announcement`},
+     summary:{ar:`إعلان جديد رُصد من المصدر ${tl(src.name)}.`,fr:'Annonce simulée.',en:'Simulated announcement.'}}
+  ];
+  const toAdd = Math.floor(Math.random()*2)+1;
+  let added=0, dups=0;
+  const existUrls = new Set(state.items.map(r=>normalizeUrl(r.syntheticUrl||'')));
+  for (let i=0;i<toAdd;i++){
+    const tmpl = templates[i%templates.length];
+    const synUrl = `${normalizeUrl(src.url)}/item/${uid()}`;
+    if (existUrls.has(normalizeUrl(synUrl))) { dups++; continue; }
+    existUrls.add(normalizeUrl(synUrl));
+    const newItem = {
+      id:`item-${uid()}`, sourceId:srcId,
+      needId:relatedNeed?.id||state.needs[0]?.id||'need-1',
+      domainId, topic,
+      title:tmpl.title, summary:tmpl.summary,
+      body:{ar:'مادة محاكاة أُنشئت عبر محاكاة الرصد التجريبي.',fr:'Élément simulé.',en:'Simulated item.'},
+      keywords:['محاكاة','رصد تجريبي'],
+      priority:Math.floor(Math.random()*30)+55,
+      status:'new', saved:false, reviewNote:null,
+      signalType:'policy', syntheticUrl:synUrl,
+      history:[{key:'recordCaptured',createdAt:nowISO2()}],
+      createdAt:nowISO2(), synthetic:true
+    };
+    state.items.unshift(newItem);
+    added++;
+  }
+  src.lastCheck = nowISO2();
+  save();
+  render();
+  showToast(t('monitorDone').replace('{added}',added).replace('{dup}',dups));
+}
+
+// ============================================================
+// ALERT ACTIONS
+// ============================================================
+function createAlertFromItem(itemId) {
+  const r = recordOf(itemId);
+  if (!r) return;
+  const existing = state.alerts.find(a=>a.itemId===itemId&&a.status!=='resolved');
+  if (existing) { showToast('يوجد تنبيه نشط لهذه المادة بالفعل.','error'); return; }
+  const an = state.analyses[itemId];
+  const title = an?{ar:`إشارة استراتيجية: ${titleOf(r).substring(0,40)}`,fr:`Signal: ${titleOf(r).substring(0,40)}`,en:`Signal: ${titleOf(r).substring(0,40)}`}:
+    {ar:titleOf(r),fr:titleOf(r),en:titleOf(r)};
+  const reason = an?an.reason:{ar:'مادة ذات أهمية مرتفعة.',fr:'Élément important.',en:'High importance item.'};
+  const newAlert = {
+    id:`alert-${uid()}`, itemId,
+    title, reason, type:r.signalType||'policy',
+    priority:an&&an.score>=80?'high':'medium',
+    impact:{ar:'يحتاج إلى تقييم من المختصين.',fr:'Nécessite évaluation.',en:'Requires specialist evaluation.'},
+    action:{ar:'مراجعة المادة واتخاذ إجراء مناسب.',fr:'Réviser et agir.',en:'Review and take appropriate action.'},
+    status:'new',
+    history:[{status:'new',createdAt:nowISO2()}],
+    createdAt:nowISO2(), synthetic:true
+  };
+  state.alerts.unshift(newAlert);
+  save(); render();
+  showToast(t('alertCreated'));
+}
+
+function updateAlertStatus(alertId, newStatus) {
+  const a = state.alerts.find(x=>x.id===alertId);
+  if (!a) return;
+  a.status = newStatus;
+  a.history = [...(a.history||[]),{status:newStatus,createdAt:nowISO2()}];
+  save(); render();
+  showToast(t('statusUpdated'));
+}
+
+// ============================================================
+// DEMO SCENARIO
+// ============================================================
+async function startDemo() {
+  if (state.demo?.running) { showToast(t('demoAlready'),'error'); return; }
+  const demoTopic = 'preservation';
+  state.demo = { running:true, completed:0, topic:demoTopic, lastLog:'', runId:Date.now(), itemId:null, reportId:null };
+  save(); render();
+
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
+  const logStep = (msg) => { if(state.demo) { state.demo.lastLog=msg; save(); const prog=$('#pageRoot .progress-track span'); if(prog) prog.style.width=`${Math.round(state.demo.completed/7*100)}%`; } };
+
+  try {
+    // Stage 1
+    logStep(`ضُبط مجال الرصد على: الحفظ الرقمي`);
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=1; save();
+
+    // Stage 2
+    const demoSrc = state.sources.find(s=>s.status==='active')||state.sources[0];
+    if(demoSrc) { demoSrc.lastCheck = nowISO2(); }
+    logStep(`شُغّل مسار رصد تجريبي على مصدر: ${nameOf(demoSrc)}`);
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=2; save();
+
+    // Stage 3
+    const demoItemId = `demo-${uid()}`;
+    state.demo.itemId = demoItemId;
+    state.items.unshift({
+      id:demoItemId, sourceId:demoSrc?.id||'src-2', needId:'need-1', domainId:'dom-1', topic:'preservation',
+      title:{ar:'إشارة استراتيجية: مستجد في الحفظ الرقمي',fr:'Signal stratégique: actualité préservation',en:'Strategic Signal: Digital Preservation Update'},
+      summary:{ar:'مادة تجريبية أُنشئت خلال سيناريو العرض التجريبي لمنظومة اليقظة المعلوماتية.',fr:'Élément créé pendant la démo.',en:'Item created during the demo scenario.'},
+      body:{ar:'هذه مادة محاكاة أُنشئت تلقائياً لإظهار دورة اليقظة المعلوماتية الكاملة.',fr:'Élément simulé automatiquement.',en:'Auto-generated simulated item demonstrating the full intelligence cycle.'},
+      keywords:['عرض تجريبي','يقظة','حفظ رقمي'],
+      priority:88, status:'new', saved:false, reviewNote:null, signalType:'policy',
+      syntheticUrl:`https://demo.mirsad.example/${demoItemId}`,
+      history:[{key:'recordCaptured',createdAt:nowISO2()}],
+      createdAt:nowISO2(), synthetic:true, demoItem:true
+    });
+    logStep('وصلت مادة تجريبية جديدة وربطت بالمصدر والاحتياج.');
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=3; save();
+
+    // Stage 4
+    const demoItem = recordOf(demoItemId);
+    if(demoItem) {
+      const an = createAnalysis(demoItem);
+      an.score = 90;
+      state.analyses[demoItemId] = an;
+      demoItem.status = 'analyzing';
+      (demoItem.history=demoItem.history||[]).push({key:'statusUpdated',value:'analyzing',createdAt:nowISO2()});
+    }
+    logStep('اكتمل قالب التحليل التجريبي — الأهمية: مرتفعة (90).');
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=4; save();
+
+    // Stage 5
+    logStep('رُفعت المادة إلى إشارة استراتيجية عالية الأهمية.');
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=5; save();
+
+    // Stage 6
+    const demoAlertId = `alert-demo-${uid()}`;
+    state.alerts.unshift({
+      id:demoAlertId, itemId:demoItemId,
+      title:{ar:'تنبيه مبكر: إشارة استراتيجية — الحفظ الرقمي',fr:'Alerte précoce: signal stratégique',en:'Early Warning: Strategic Signal - Digital Preservation'},
+      reason:{ar:'المادة التجريبية تكشف عن مستجد استراتيجي في مجال الحفظ الرقمي.',fr:'L\'élément révèle un développement stratégique.',en:'The demo item reveals a strategic development in digital preservation.'},
+      type:'policy', priority:'high',
+      impact:{ar:'تأثير محتمل على سياسات الحفظ المؤسسية.',fr:'Impact potentiel sur les politiques.',en:'Potential impact on institutional preservation policies.'},
+      action:{ar:'مراجعة عاجلة من فريق الحفظ الرقمي.',fr:'Révision urgente requise.',en:'Urgent review by digital preservation team.'},
+      status:'new',
+      history:[{status:'new',createdAt:nowISO2()}],
+      createdAt:nowISO2(), synthetic:true, demoAlert:true
+    });
+    logStep('أُنشئ تنبيه مبكر مرتبط بالمادة التجريبية.');
+    await sleep(1500); if (!state.demo?.running) return;
+    state.demo.completed=6; save();
+
+    // Stage 7
+    const demoRep = makeReport('تقرير العرض التجريبي — اليقظة المعلوماتية','preservation','7');
+    demoRep.synthetic = true;
+    state.demo.reportId = demoRep.id;
+    state.reports.unshift(demoRep);
+    state.currentReport = demoRep.id;
+    logStep('أُنشئت معاينة تقرير وملخص توصيات من البيانات الحالية.');
+    await sleep(1500);
+    state.demo.completed=7;
+    state.demo.running=false;
+    save(); render();
+    showToast(t('demoComplete'));
+  } catch(e) {
+    if(state.demo) state.demo.running=false;
+    save(); render();
+  }
+}
+
+// ============================================================
+// EVENTS — معالجة الأحداث
+// ============================================================
+let _mobileOpen = false;
+
+function attachPageEvents() {
+  renderRecordRegion();
+
+  // Page-level interactions
+  $('#pageRoot')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-nav],[data-open-item],[data-open-need],[data-toggle-save],[data-monitor],[data-change-status],[data-set-status],[data-accept-item],[data-archive-item],[data-ignore-item],[data-save-note],[data-create-alert],[data-alert-status],[data-open-report],[data-action],[data-select],[data-bulk-status],[data-filter],[data-topic-go],[data-dsm-click]');
+    if (!btn) return;
+    if (btn.dataset.openItem) { openItemDetail(btn.dataset.openItem); return; }
+    if (btn.dataset.openNeed) { openNeedDetail(btn.dataset.openNeed); return; }
+    if (btn.dataset.toggleSave) {
+      const r=recordOf(btn.dataset.toggleSave); if(r){r.saved=!r.saved; save(); render();}
+      return;
+    }
+    if (btn.dataset.monitor) { monitorSource(btn.dataset.monitor); return; }
+    if (btn.dataset.setStatus) {
+      const src=sourceOf(btn.dataset.setStatus); if(src){src.status=btn.dataset.status; save(); render();}
+      return;
+    }
+    if (btn.dataset.acceptItem) {
+      const r=recordOf(btn.dataset.acceptItem); if(r){r.status='analyzing'; r.history=[...(r.history||[]),{key:'accepted',createdAt:nowISO2()}]; state.selectedRecord=r.id; save(); setPage('analysis');} return;
+    }
+    if (btn.dataset.archiveItem) {
+      const r=recordOf(btn.dataset.archiveItem); if(r){r.status='reviewed'; r.history=[...(r.history||[]),{key:'archived',createdAt:nowISO2()}]; save(); render();} return;
+    }
+    if (btn.dataset.ignoreItem) {
+      const r=recordOf(btn.dataset.ignoreItem); if(r){r.status='reviewed'; r.history=[...(r.history||[]),{key:'ignored',createdAt:nowISO2()}]; save(); render();} return;
+    }
+    if (btn.dataset.saveNote) {
+      const ta=document.querySelector(`[data-note-item="${btn.dataset.saveNote}"]`);
+      const r=recordOf(btn.dataset.saveNote); if(r&&ta){r.reviewNote=ta.value; save(); showToast(t('saved'));} return;
+    }
+    if (btn.dataset.createAlert) { createAlertFromItem(btn.dataset.createAlert); return; }
+    if (btn.dataset.alertStatus) { updateAlertStatus(btn.dataset.alertStatus,btn.dataset.status); return; }
+    if (btn.dataset.openReport) { state.currentReport=btn.dataset.openReport; save(); render(); return; }
+    if (btn.dataset.topicGo) { state.filters.topic=btn.dataset.topicGo; setPage('records'); return; }
+    if (btn.dataset.select) {
+      const id=btn.dataset.select; const idx=state.selectedIds.indexOf(id);
+      if(idx>=0) state.selectedIds.splice(idx,1); else state.selectedIds.push(id);
+      save(); renderRecordRegion(); return;
+    }
+    if (btn.dataset.bulkStatus) {
+      state.selectedIds.forEach(id=>{const r=recordOf(id);if(r){r.status=btn.dataset.bulkStatus;r.history=[...(r.history||[]),{key:'bulkUpdate',value:btn.dataset.bulkStatus,createdAt:nowISO2()}];}});
+      state.selectedIds=[]; save(); render(); return;
+    }
+    if (btn.dataset.action==='run-analysis') {
+      const sel=$('#analysisSelect')?.value; if(sel){state.selectedRecord=sel; const an=createAnalysis(recordOf(sel)); state.analyses[sel]=an; save(); render();} return;
+    }
+    if (btn.dataset.action==='create-report') {
+      const title=$('#repTitle')?.value||t('demoReport');
+      const topic=$('#repTopic')?.value||'all';
+      const range=$('#repRange')?.value||'all';
+      const rep=makeReport(title,topic,range); state.reports.unshift(rep); state.currentReport=rep.id; save(); render();
+      showToast(t('reportSaved')); return;
+    }
+    if (btn.dataset.action==='reset-filters') { state.filters={q:'',topic:'all',source:'all',status:'all',range:'all',sort:'newest',saved:false,needId:'all',domainId:'all',sourceType:'all',sourceStatus:'all',sourceDomain:'all',alertStatus:'all',alertType:'all',distGroup:'all'}; save(); render(); return; }
+    if (btn.dataset.action==='export-csv') { exportCsv(); return; }
+    if (btn.dataset.action==='export-kpis') { exportKpis(); return; }
+    if (btn.dataset.action==='start-demo') { startDemo(); return; }
+    if (btn.dataset.action==='stop-demo') { if(state.demo) state.demo.running=false; state.demo=null; save(); render(); return; }
+    if (btn.dataset.action==='reset-data') { resetData(); return; }
+    if (btn.dataset.action==='export-data') { exportJson(); return; }
+  });
+
+  // Filter inputs
+  $('#pageRoot')?.addEventListener('change', e=>{
+    const el=e.target;
+    if (el.dataset.filter) { state.filters[el.dataset.filter]=el.value; save(); render(); }
+  });
+  $('#pageRoot')?.addEventListener('input', e=>{
+    const el=e.target;
+    if (el.dataset.filter==='q') { state.filters.q=el.value; renderRecordRegion(); }
+  });
+}
+
+// App-level events
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-nav],[data-action],[data-toggle],[data-open-item]');
+  if (!btn) { closeDropdowns(); return; }
+  if (btn.dataset.nav) { setPage(btn.dataset.nav); return; }
+  if (btn.dataset.action==='close-modal') { closeDialog(); return; }
+  if (btn.dataset.action==='toggle-sidebar') { state.collapsed=!state.collapsed; save(); render(); return; }
+  if (btn.dataset.action==='toggle-mobile') { state.mobileOpen=!state.mobileOpen; save(); render(); return; }
+  if (btn.dataset.action==='close-mobile') { state.mobileOpen=false; save(); render(); return; }
+  if (btn.dataset.action==='toggle-notif') { const m=$('#notifMenu'); if(m) m.hidden=!m.hidden; return; }
+  if (btn.dataset.action==='start-demo') { startDemo(); return; }
+  if (btn.dataset.action==='mark-all-read') { state.alerts.forEach(a=>{if(a.status==='new')a.status='investigating';}); save(); render(); return; }
+  if (btn.dataset.toggle) { toggleSection(btn.dataset.toggle); return; }
+  if (btn.dataset.openItem) { openItemDetail(btn.dataset.openItem); return; }
+  if (btn.dataset.openNeed) { openNeedDetail(btn.dataset.openNeed); return; }
+  if (btn.dataset.action==='reset-data') { resetData(); return; }
+});
+
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape') { closeDialog(); closeDropdowns(); }
+});
+
+$('#modalBackdrop')?.addEventListener('click', e=>{ if(e.target===$('#modalBackdrop')) closeDialog(); });
+
+// Global search
+document.addEventListener('input', e=>{
+  if (e.target.id==='globalSearchInput') {
+    state.globalSearch = e.target.value;
+    if (state.page!=='records') setPage('records');
+    else { state.filters.q=state.globalSearch; renderRecordRegion(); }
+  }
+});
+
+// Language switch
+document.addEventListener('change', e=>{
+  if (e.target.id==='langSelect') { state.language=e.target.value; save(); render(); }
+});
+
+function closeDropdowns() {
+  const nm=$('#notifMenu'); if(nm) nm.hidden=true;
+  const pm=$('#profileMenu'); if(pm) pm.hidden=true;
+}
+
+function toggleSection(sectionId) {
+  const idx = state.collapsedSections.indexOf(sectionId);
+  if (idx>=0) state.collapsedSections.splice(idx,1); else state.collapsedSections.push(sectionId);
+  save(); renderShell(); renderPage();
+}
+
+// ============================================================
+// EXPORT FUNCTIONS
+// ============================================================
+function exportJson() {
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mirsad-data.json'; a.click();
+  showToast(t('jsonReady'));
+}
+
+function exportCsv() {
+  const records=getFilteredRecords();
+  const hdr='ID,العنوان,المصدر,الموضوع,الحالة,الأولوية,التاريخ';
+  const rows=records.map(r=>[r.id,`"${titleOf(r).replace(/"/g,'""')}"`,nameOf(sourceOf(r.sourceId)),r.topic,r.status,r.priority,r.createdAt].join(','));
+  const csv=[hdr,...rows].join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mirsad-items.csv'; a.click();
+  showToast(t('csvReady'));
+}
+
+function exportKpis() {
+  const kpis=computeKPIs();
+  const data={...kpis, exportedAt:nowISO2(), itemCount:state.items.length};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mirsad-kpis.json'; a.click();
+  showToast('تم تصدير المؤشرات.');
+}
+
+// ============================================================
+// FORMS — نماذج الإضافة والتعديل
+// ============================================================
+
+function openNeedForm(needId) {
+  const n = needId ? needOf(needId) : null;
+  const domainOpts = state.domains.map(d=>`<option value="${esc(d.id)}"${n&&n.domainIds&&n.domainIds.includes(d.id)?' selected':''}>${esc(tl(d.name))}</option>`).join('');
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>${esc(t('needTitle'))} *</label><input type="text" id="nf-title" value="${esc(n?tl(n.title):'')}" placeholder="عنوان الاحتياج…"></div>
+    <div class="field full"><label>${esc(t('needDesc'))}</label><textarea id="nf-desc">${esc(n?tl(n.description):'')}</textarea></div>
+    <div class="field"><label>${esc(t('needPriority'))} *</label>
+      <select id="nf-priority">
+        <option value="عالية"${n&&n.priority==='عالية'?' selected':''}>عالية</option>
+        <option value="متوسطة"${n&&n.priority==='متوسطة'?' selected':''}>متوسطة</option>
+        <option value="منخفضة"${n&&n.priority==='منخفضة'?' selected':''}>منخفضة</option>
+      </select>
+    </div>
+    <div class="field"><label>${esc(t('needDomain'))} *</label>
+      <select id="nf-domain">${domainOpts}</select>
+    </div>
+    <div class="field"><label>${esc(t('needResponsible'))}</label><input type="text" id="nf-responsible" value="${esc(n?tl(n.responsible):'')}" placeholder="وحدة أو قسم…"></div>
+    <div class="field"><label>${esc(t('needKeywords'))}</label><input type="text" id="nf-keywords" value="${esc(n?(n.keywords||[]).join(', '):'')}" placeholder="كلمة، كلمة…"></div>
+    <div class="field"><label>${esc(t('needStartDate'))}</label><input type="date" id="nf-date" value="${esc(n?n.startDate:'')}"></div>
+  </div>
+  <div id="nf-error" style="color:var(--priority-high);font-size:11px;margin-top:4px"></div>
+  <div class="form-actions" style="margin-top:12px">
+    <button class="primary-button" type="button" id="nf-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(n ? tl(n.title) : t('addNeed'), body);
+  $('#nf-save')?.addEventListener('click', () => {
+    const title = $('#nf-title')?.value?.trim();
+    const priority = $('#nf-priority')?.value;
+    const domainId = $('#nf-domain')?.value;
+    if (!title) { $('#nf-error').textContent = 'الحقل «عنوان الاحتياج» مطلوب.'; return; }
+    if (!priority) { $('#nf-error').textContent = 'الحقل «الأولوية» مطلوب.'; return; }
+    if (!domainId) { $('#nf-error').textContent = 'الحقل «مجال اليقظة» مطلوب.'; return; }
+    const kw = $('#nf-keywords')?.value?.split(',').map(k=>k.trim()).filter(Boolean)||[];
+    if (n) {
+      n.title = {ar:title,fr:title,en:title};
+      n.description = {ar:$('#nf-desc')?.value||'',fr:$('#nf-desc')?.value||'',en:$('#nf-desc')?.value||''};
+      n.priority = priority; n.domainIds = [domainId];
+      n.responsible = {ar:$('#nf-responsible')?.value||'',fr:$('#nf-responsible')?.value||'',en:$('#nf-responsible')?.value||''};
+      n.keywords = kw; n.startDate = $('#nf-date')?.value||'';
+    } else {
+      state.needs.push({ id:`need-${uid()}`, domainIds:[domainId],
+        title:{ar:title,fr:title,en:title}, description:{ar:$('#nf-desc')?.value||'',fr:'',en:''},
+        priority, responsible:{ar:$('#nf-responsible')?.value||'',fr:'',en:''},
+        keywords:kw, startDate:$('#nf-date')?.value||'', coverageStatus:'none',
+        createdAt:nowISO2(), synthetic:false });
+    }
+    save(); closeDialog(); render(); showToast(t('saved'));
+  });
+}
+
+function openSourceForm(srcId) {
+  const s = srcId ? sourceOf(srcId) : null;
+  const domainOpts = state.domains.map(d=>`<option value="${esc(d.id)}"${s&&s.domainIds&&s.domainIds.includes(d.id)?' selected':''}>${esc(tl(d.name))}</option>`).join('');
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>${esc(t('sourceName'))} *</label><input type="text" id="sf-name" value="${esc(s?tl(s.name):'')}" placeholder="اسم المصدر…"></div>
+    <div class="field full"><label>${esc(t('sourceUrl'))} *</label><input type="url" id="sf-url" value="${esc(s?s.url:'')}" placeholder="https://…" dir="ltr"></div>
+    <div class="field"><label>${esc(t('sourceType'))}</label>
+      <select id="sf-type">
+        <option value="journal"${s&&s.type==='journal'?' selected':''}>دورية</option>
+        <option value="repository"${s&&s.type==='repository'?' selected':''}>مستودع</option>
+        <option value="institution"${s&&s.type==='institution'?' selected':''}>مؤسسة</option>
+        <option value="network"${s&&s.type==='network'?' selected':''}>شبكة مهنية</option>
+        <option value="rss"${s&&s.type==='rss'?' selected':''}>خلاصة RSS</option>
+      </select>
+    </div>
+    <div class="field"><label>${esc(t('sourceDomain'))}</label><select id="sf-domain">${domainOpts}</select></div>
+    <div class="field full"><label>${esc(t('sourceDesc'))}</label><textarea id="sf-desc">${esc(s?tl(s.description):'')}</textarea></div>
+  </div>
+  <p style="font-size:11px;color:var(--text-muted);margin-top:8px">تُسجَّل البطاقة محلياً — لا يبدأ اتصال خارجي.</p>
+  <div id="sf-error" style="color:var(--priority-high);font-size:11px"></div>
+  <div class="form-actions">
+    <button class="primary-button" type="button" id="sf-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(s ? tl(s.name) : t('addSource'), body);
+  $('#sf-save')?.addEventListener('click', () => {
+    const name = $('#sf-name')?.value?.trim();
+    const url = $('#sf-url')?.value?.trim();
+    if (!name) { $('#sf-error').textContent = 'الاسم مطلوب.'; return; }
+    if (!url || !/^https?:\/\//i.test(url)) { $('#sf-error').textContent = t('invalidUrl'); return; }
+    if (!s) {
+      const norm = normalizeUrl(url);
+      if (state.sources.some(x=>normalizeUrl(x.url)===norm)) { $('#sf-error').textContent = t('sourceDuplicate'); return; }
+      state.sources.push({ id:`src-${uid()}`,
+        name:{ar:name,fr:name,en:name}, url,
+        type:$('#sf-type')?.value||'institution',
+        description:{ar:$('#sf-desc')?.value||'',fr:'',en:''},
+        domainIds:[$('#sf-domain')?.value].filter(Boolean),
+        status:'active', monitoringFrequency:'weekly',
+        lastCheck:null, createdAt:nowISO2(), synthetic:false });
+    } else {
+      s.name={ar:name,fr:name,en:name}; s.url=url;
+      s.type=$('#sf-type')?.value||s.type;
+      s.description={ar:$('#sf-desc')?.value||'',fr:'',en:''};
+      s.domainIds=[$('#sf-domain')?.value].filter(Boolean);
+    }
+    save(); closeDialog(); render(); showToast(t('sourceAdded'));
+  });
+}
+
+function openAlertForm(itemId) {
+  const r = itemId ? recordOf(itemId) : null;
+  const an = itemId ? state.analyses[itemId] : null;
+  const preTitle = an ? tl(an.summary).substring(0,60) : (r ? titleOf(r).substring(0,60) : '');
+  const preReason = an ? tl(an.reason) : '';
+  const itemOpts = state.items.map(x=>`<option value="${esc(x.id)}"${x.id===itemId?' selected':''}>${esc(titleOf(x).substring(0,50))}</option>`).join('');
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>عنوان التنبيه *</label><input type="text" id="af-title" value="${esc(preTitle)}" placeholder="عنوان التنبيه…"></div>
+    <div class="field full"><label>${esc(t('alertReason'))}</label><textarea id="af-reason">${esc(preReason)}</textarea></div>
+    <div class="field"><label>${esc(t('eventType'))}</label>
+      <select id="af-type">
+        <option value="policy">سياسة أو معيار</option>
+        <option value="technology">تقنية</option>
+        <option value="continuity">استمرارية</option>
+        <option value="access">إتاحة</option>
+      </select>
+    </div>
+    <div class="field"><label>الأولوية</label>
+      <select id="af-priority">
+        <option value="high">مرتفعة</option>
+        <option value="medium">متوسطة</option>
+        <option value="low">منخفضة</option>
+      </select>
+    </div>
+    <div class="field full"><label>${esc(t('impact'))}</label><input type="text" id="af-impact" placeholder="الأثر المحتمل…"></div>
+    <div class="field full"><label>${esc(t('followup'))}</label><input type="text" id="af-action" placeholder="الإجراء المقترح…"></div>
+    <div class="field full"><label>المادة المرتبطة</label><select id="af-item"><option value="">— اختياري —</option>${itemOpts}</select></div>
+  </div>
+  <div class="form-actions">
+    <button class="primary-button" type="button" id="af-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(t('createAlert'), body);
+  $('#af-save')?.addEventListener('click', () => {
+    const title = $('#af-title')?.value?.trim();
+    if (!title) return;
+    state.alerts.unshift({
+      id:`alert-${uid()}`,
+      itemId:$('#af-item')?.value||itemId||null,
+      title:{ar:title,fr:title,en:title},
+      reason:{ar:$('#af-reason')?.value||'',fr:'',en:''},
+      type:$('#af-type')?.value||'policy',
+      priority:$('#af-priority')?.value||'medium',
+      impact:{ar:$('#af-impact')?.value||'',fr:'',en:''},
+      action:{ar:$('#af-action')?.value||'',fr:'',en:''},
+      status:'new',
+      history:[{status:'new',createdAt:nowISO2()}],
+      createdAt:nowISO2(), synthetic:false
+    });
+    save(); closeDialog(); render(); showToast(t('alertCreated'));
+  });
+}
+
+function openDistributionForm() {
+  const itemOpts = state.items.map(r=>`<option value="${esc(r.id)}">${esc(titleOf(r).substring(0,50))}</option>`).join('');
+  const repOpts = state.reports.map(r=>`<option value="${esc(r.id)}">${esc(tl(r.title).substring(0,50))}</option>`).join('');
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>${esc(t('distTitle'))} *</label><input type="text" id="df-title" placeholder="${esc(t('distTitle'))}…"></div>
+    <div class="field"><label>${esc(t('distGroup'))}</label><input type="text" id="df-group" placeholder="فريق التوثيق…"></div>
+    <div class="field"><label>${esc(t('distPriority'))}</label>
+      <select id="df-priority"><option value="عالية">عالية</option><option value="متوسطة" selected>متوسطة</option><option value="منخفضة">منخفضة</option></select>
+    </div>
+    <div class="field full"><label>${esc(t('distSummary'))}</label><textarea id="df-summary" placeholder="ملخص المحتوى…"></textarea></div>
+    <div class="field"><label>${esc(t('distItems'))}</label><select id="df-items" multiple style="min-height:80px">${itemOpts}</select></div>
+    <div class="field"><label>${esc(t('distReports'))}</label><select id="df-reports" multiple style="min-height:80px">${repOpts}</select></div>
+    <div class="field"><label>${esc(t('distDate'))}</label><input type="date" id="df-date" value="${new Date().toISOString().slice(0,10)}"></div>
+  </div>
+  <p style="font-size:10px;color:var(--text-muted);margin-top:6px">${esc(t('notSent'))}</p>
+  <div id="df-warn" style="color:var(--priority-medium);font-size:11px"></div>
+  <div class="form-actions">
+    <button class="primary-button" type="button" id="df-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(t('addDistribution'), body);
+  $('#df-save')?.addEventListener('click', () => {
+    const title = $('#df-title')?.value?.trim();
+    if (!title) return;
+    const selItems = Array.from($('#df-items')?.selectedOptions||[]).map(o=>o.value);
+    const selReps = Array.from($('#df-reports')?.selectedOptions||[]).map(o=>o.value);
+    if (!selItems.length && !selReps.length) {
+      $('#df-warn').textContent = 'تحذير: لم تُرتبط مواد أو تقارير — سيُحفظ مع هذه الملاحظة.';
+    }
+    state.distributions = state.distributions || [];
+    state.distributions.unshift({
+      id:`dist-${uid()}`,
+      title:{ar:title,fr:title,en:title},
+      recipientGroup:{ar:$('#df-group')?.value||'',fr:'',en:''},
+      contentSummary:{ar:$('#df-summary')?.value||'',fr:'',en:''},
+      priority:$('#df-priority')?.value||'متوسطة',
+      itemIds:selItems, reportIds:selReps,
+      distributionDate:$('#df-date')?.value||new Date().toISOString().slice(0,10),
+      createdAt:nowISO2(), synthetic:false
+    });
+    save(); closeDialog(); render(); showToast(t('saved'));
+  });
+}
+
+function openDomainForm() {
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>${esc(t('domainName'))} *</label><input type="text" id="dmf-name" placeholder="اسم المجال…"></div>
+    <div class="field full"><label>${esc(t('domainDesc'))}</label><textarea id="dmf-desc" placeholder="وصف المجال…"></textarea></div>
+    <div class="field"><label>${esc(t('domainColor'))}</label><input type="color" id="dmf-color" value="#2A7F6F" style="width:60px;height:36px;border:1px solid var(--border);border-radius:6px;cursor:pointer"></div>
+  </div>
+  <div class="form-actions">
+    <button class="primary-button" type="button" id="dmf-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(t('addDomain'), body);
+  $('#dmf-save')?.addEventListener('click', () => {
+    const name = $('#dmf-name')?.value?.trim();
+    if (!name) return;
+    state.domains.push({ id:`dom-${uid()}`, name:{ar:name,fr:name,en:name},
+      description:{ar:$('#dmf-desc')?.value||'',fr:'',en:''},
+      color:$('#dmf-color')?.value||'#2A7F6F', createdAt:nowISO2(), synthetic:false });
+    save(); closeDialog(); render(); showToast(t('saved'));
+  });
+}
+
+function openProfileForm() {
+  const needOpts = state.needs.map(n=>`<option value="${esc(n.id)}">${esc(tl(n.title).substring(0,50))}</option>`).join('');
+  const body = `
+  <div class="form-grid">
+    <div class="field full"><label>${esc(t('profileNeed'))} *</label><select id="pf-need">${needOpts}</select></div>
+    <div class="field full"><label>${esc(t('profileQuestions'))}</label><textarea id="pf-q" placeholder="سؤال يقظة واحد في كل سطر…" style="min-height:80px"></textarea></div>
+    <div class="field full"><label>${esc(t('profileCriteria'))}</label><textarea id="pf-crit" placeholder="معايير الرصد…"></textarea></div>
+    <div class="field full"><label>${esc(t('profileKeyTerms'))}</label><input type="text" id="pf-terms" placeholder="مصطلح، مصطلح…"></div>
+  </div>
+  <div class="form-actions">
+    <button class="primary-button" type="button" id="pf-save">${esc(t('save'))}</button>
+    <button class="quiet-button" type="button" data-action="close-modal">${esc(t('cancel'))}</button>
+  </div>`;
+  openDialog(t('addProfile'), body);
+  $('#pf-save')?.addEventListener('click', () => {
+    const needId = $('#pf-need')?.value;
+    if (!needId) return;
+    const qText = $('#pf-q')?.value||'';
+    const questions = qText.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({ar:s,fr:s,en:s}));
+    const terms = ($('#pf-terms')?.value||'').split(',').map(k=>k.trim()).filter(Boolean);
+    state.profiles.push({ id:`prof-${uid()}`, needId,
+      surveillanceQuestions:questions,
+      monitoringCriteria:{ar:$('#pf-crit')?.value||'',fr:'',en:''},
+      keyTerms:terms, createdAt:nowISO2(), synthetic:false });
+    save(); closeDialog(); render(); showToast(t('saved'));
+  });
+}
+
+// ============================================================
+// ACTION HANDLER EXTENSION — extend attachPageEvents
+// ============================================================
+// Patch: add form actions to app-level click handler
+const _origClick = document.onclick;
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === 'new-need') { openNeedForm(); return; }
+  if (action === 'new-source') { openSourceForm(); return; }
+  if (action === 'new-alert') { openAlertForm(); return; }
+  if (action === 'new-distribution') { openDistributionForm(); return; }
+  if (action === 'new-domain') { openDomainForm(); return; }
+  if (action === 'new-profile') { openProfileForm(); return; }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+loadState();
+render();
