@@ -1062,10 +1062,7 @@ function renderShell() {
   </aside>
   <div class="main-column" id="mainColumn">
     <header class="topbar">
-      <button class="mobile-menu icon-btn" type="button" data-action="toggle-mobile" aria-label="القائمة">
-        ${icon('menu')}
-      </button>
-      <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="طيّ القائمة" title="طيّ القائمة">
+      <button class="icon-btn" type="button" data-action="toggle-sidebar" aria-label="طيّ القائمة / فتح القائمة" title="طيّ القائمة">
         ${icon('menu')}
       </button>
       <div class="breadcrumbs">
@@ -2540,8 +2537,11 @@ document.addEventListener('click', e=>{
   if (!btn) { closeDropdowns(); return; }
   if (btn.dataset.nav) { setPage(btn.dataset.nav); return; }
   if (btn.dataset.action==='close-modal') { closeDialog(); return; }
-  if (btn.dataset.action==='toggle-sidebar') { state.collapsed=!state.collapsed; save(); render(); return; }
-  if (btn.dataset.action==='toggle-mobile') { state.mobileOpen=!state.mobileOpen; save(); render(); return; }
+  if (btn.dataset.action==='toggle-sidebar') {
+    if (window.innerWidth <= 660) { state.mobileOpen=!state.mobileOpen; }
+    else { state.collapsed=!state.collapsed; }
+    save(); render(); return;
+  }
   if (btn.dataset.action==='close-mobile') { state.mobileOpen=false; save(); render(); return; }
   if (btn.dataset.action==='toggle-notif') { const m=$('#notifMenu'); if(m) m.hidden=!m.hidden; return; }
   if (btn.dataset.action==='start-demo') { startDemo(); return; }

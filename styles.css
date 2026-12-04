@@ -1030,28 +1030,11 @@ p { margin: 0 0 var(--paragraph-gap); }
 /* ============================================================
    FOOTER
    ============================================================ */
-.app-footer {
-  position: fixed;
-  inset-inline-start: 260px;
-  bottom: 0;
-  inset-inline-end: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 36px;
-  padding: 0 20px;
-  border-top: 1px solid var(--border);
-  background: rgba(245,247,250,.95);
-  backdrop-filter: blur(10px);
-  font-size: 10px;
-  transition: inset-inline-start .22s;
-}
-.app-footer-brand { color: var(--text-muted); font: 700 9px Manrope, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
-.app-footer-sep { color: var(--border); }
-.app-footer-author { color: var(--text-muted); }
-.app-footer-author strong { color: var(--text-secondary); font-weight: 600; }
+.app-footer{position:fixed;inset-inline-start:260px;bottom:0;inset-inline-end:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;height:40px;padding:0 20px;border-top:2px solid var(--accent-teal);background:linear-gradient(90deg,var(--accent-blue),#1e4976);font-size:11px;transition:inset-inline-start .22s}
+.app-footer-brand{color:#A8D8EA;font:700 10px Manrope,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.app-footer-sep{color:rgba(255,255,255,.3)}
+.app-footer-author{color:rgba(255,255,255,.85);font-size:12px}
+.app-footer-author strong{color:#FFFFFF;font-weight:700;font-size:13px}
 
 /* WhatsApp FAB */
 .wa-fab {
@@ -1199,3 +1182,11 @@ p { margin: 0 0 var(--paragraph-gap); }
   .report-layout { display: block !important; }
   .report-preview { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
 }
+
+/* ============================================================
+   FOOTER VISIBILITY FIX
+   ============================================================ */
+.page-wrap { padding-bottom: 56px !important; }
+.is-collapsed .app-footer { inset-inline-start: 70px; }
+@media(max-width:900px){ .app-footer { inset-inline-start: 70px; } }
+@media(max-width:660px){ .app-footer { inset-inline-start: 0; height:36px; font-size:10px; } .app-footer-brand{display:none} }
