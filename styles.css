@@ -786,27 +786,27 @@ p { margin: 0 0 var(--paragraph-gap); }
 .report-preview {
   min-height: 420px;
   padding: clamp(18px, 3.5vw, 38px);
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #0D2B45;
+  color: var(--text-primary);
   box-shadow: var(--shadow-md);
 }
 .report-brand {
   display: flex; justify-content: space-between; gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #2A7F6F;
-  color: #2A7F6F;
+  border-bottom: 2px solid var(--accent-teal);
+  color: var(--accent-teal);
   font: 700 10px Manrope, sans-serif; letter-spacing: .8px;
 }
-.report-preview h1 { margin: 20px 0 4px; color: #1A3A5C; font-size: 22px; }
-.report-preview h2 { margin: 18px 0 7px; color: #2A7F6F; font-size: 14px; }
-.report-preview p, .report-preview li { color: #374151; font-size: 12px; line-height: 1.9; }
-.report-disclaimer { margin-top: 20px; padding: 8px 12px; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 6px; color: #92400E; font-size: 11px; }
+.report-preview h1 { margin: 20px 0 4px; color: var(--text-primary); font-size: 22px; }
+.report-preview h2 { margin: 18px 0 7px; color: var(--accent-teal); font-size: 14px; }
+.report-preview p, .report-preview li { color: var(--text-secondary); font-size: 12px; line-height: 1.9; }
+.report-disclaimer { margin-top: 20px; padding: 8px 12px; background: rgba(251,176,64,0.12); border: 1px solid rgba(251,176,64,0.3); border-radius: 6px; color: #FBB040; font-size: 11px; }
 .report-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-.report-meta-grid div { padding: 8px; border: 1px solid #DDE3ED; border-radius: 6px; background: #EEF2F7; }
-.report-meta-grid small { display: block; color: #64748B; font-size: 9px; margin-bottom: 3px; }
-.report-meta-grid strong { font-size: 11px; color: #0D2B45; }
+.report-meta-grid div { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: rgba(255,255,255,0.03); }
+.report-meta-grid small { display: block; color: var(--text-muted); font-size: 9px; margin-bottom: 3px; }
+.report-meta-grid strong { font-size: 11px; color: var(--text-primary); }
 .report-history { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
 .report-history h3 { margin: 0 0 8px; font-size: 11px; color: var(--text-muted); }
 .report-history button { display: block; width: 100%; padding: 7px 0; border: 0; border-bottom: 1px solid var(--border-light); background: none; text-align: start; color: var(--text-secondary); font-size: 11px; cursor: pointer; }
