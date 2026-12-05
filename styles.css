@@ -63,13 +63,27 @@ body{background:var(--bg);color:var(--text)}
 .page-heading p{color:var(--muted)}
 .eyebrow{color:var(--cyan)}
 .demo-topic-select{max-width:190px;min-width:125px;border-color:var(--line);color:var(--text);background:#fff}
-.stats-grid{gap:12px;margin-bottom:12px}
-.stat-card{border-color:var(--line);background:#fff;box-shadow:0 6px 18px #1c27330d}
-.stat-card::after{border-color:#1f56730f;box-shadow:0 0 0 12px #1f567306,0 0 0 25px #1f567304}
-.stat-top{color:#6c7a87}
-.stat-icon{border-color:#d7e4ec;background:#eef5f9;color:var(--cyan)}
-.stat-value{color:var(--text)}
-.stat-note{color:#8a97a3}
+.stats-grid{gap:14px;margin-bottom:16px}
+.stat-card{position:relative;overflow:hidden;padding:18px;border-color:#dcd7cb;background:linear-gradient(160deg,#fff,#f8f6f0);box-shadow:0 10px 24px #1c273312}
+.stat-card::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:4px;background:linear-gradient(90deg,#1f5673,#5f87a6)}
+.stat-card::after{border-color:#1f567312;box-shadow:0 0 0 12px #1f567308,0 0 0 24px #1f567304}
+.stat-top{color:#61707c}
+.stat-top span:first-child{font-weight:700}
+.stat-icon{border-color:#d7e4ec;background:#eef5f9;color:var(--cyan);box-shadow:inset 0 1px 0 #ffffffb3}
+.stat-value{margin-top:12px;color:var(--text);font-size:34px;line-height:1.1}
+.stat-note{margin-top:9px;color:#71808c;font-size:10px}
+.stats-grid .stat-card:nth-child(1){background:linear-gradient(160deg,#fff,#f5f1e8)}
+.stats-grid .stat-card:nth-child(1)::before{background:linear-gradient(90deg,#9a7b32,#c7a257)}
+.stats-grid .stat-card:nth-child(1) .stat-icon{border-color:#e7dbbc;background:#fbf5e8;color:#9a7b32}
+.stats-grid .stat-card:nth-child(2){background:linear-gradient(160deg,#fff,#eef4f8)}
+.stats-grid .stat-card:nth-child(2)::before{background:linear-gradient(90deg,#1f5673,#3f86ad)}
+.stats-grid .stat-card:nth-child(2) .stat-icon{background:#eaf3f8}
+.stats-grid .stat-card:nth-child(3){background:linear-gradient(160deg,#fff,#f3f1fb)}
+.stats-grid .stat-card:nth-child(3)::before{background:linear-gradient(90deg,#6c5b9e,#9184bc)}
+.stats-grid .stat-card:nth-child(3) .stat-icon{border-color:#ddd7ef;background:#f2effb;color:#6c5b9e}
+.stats-grid .stat-card:nth-child(4){background:linear-gradient(160deg,#fff,#fbf1f1)}
+.stats-grid .stat-card:nth-child(4)::before{background:linear-gradient(90deg,#7c2f39,#b55b64)}
+.stats-grid .stat-card:nth-child(4) .stat-icon{border-color:#ecd1d4;background:#faeeef;color:#8f3842}
 .overview-grid{gap:12px;margin-bottom:12px}
 .dashboard-lower{gap:12px;margin-bottom:12px}
 .panel{padding:16px;border-color:var(--line);background:#fff;box-shadow:0 8px 22px #1c27330c}
@@ -181,3 +195,47 @@ body{background:var(--bg);color:var(--text)}
 .toast{border-color:#243a52;background:#132234;color:#dbe4ec}
 .page-wrap{padding:22px 26px 38px}
 .page-heading{margin-bottom:18px}
+
+/* Topbar controls: keep the four top boxes crisp and legible on the light theme */
+.topbar{background:#fcfbf8f0;border-bottom:1px solid #ded9cd}
+.topbar .global-search,.topbar .lang-select,.topbar .icon-btn{background:#f0eee7;border-color:#dfdacf;color:#3d4a56}
+.topbar .global-search input{color:var(--text)}
+.topbar .global-search input::placeholder{color:#8d99a4}
+.topbar .global-search:hover,.topbar .lang-select:hover,.topbar .icon-btn:hover{border-color:#c9c2b2;background:#e8e5dc;color:var(--cyan)}
+.topbar .notif-dot{border-color:#f0eee7}
+.topbar .demo-button{box-shadow:0 6px 16px #1f567329}
+
+/* ============================================================
+   Typography pass — refined Arabic type scale & legibility
+   ============================================================ */
+html{font-size:16px}
+body{font-size:15px;line-height:1.8;letter-spacing:.15px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
+h1,h2,h3,h4{font-weight:700;line-height:1.45}
+.page-heading h1{font-size:clamp(24px,2.5vw,32px);line-height:1.4;letter-spacing:-.3px}
+.page-heading p{font-size:13px;line-height:1.85}
+.panel-head h2,.panel-head h3{font-size:16px;letter-spacing:-.15px}
+.section-toolbar h2{font-size:18px;letter-spacing:-.2px}
+.eyebrow{font-size:10.5px;letter-spacing:1.4px}
+.panel-kicker,.side-kicker{font-size:10px;letter-spacing:1.4px}
+.breadcrumbs small{font-size:9.5px;letter-spacing:1.3px}
+.nav-link{font-size:13.5px}
+.stat-top{font-size:12px}
+.stat-value{font-size:35px;font-variant-numeric:tabular-nums}
+.stat-note{font-size:10.5px;line-height:1.6}
+.source-description,.record-content p,.analysis-section p,.analysis-section ul,.decision-summary p,.decision-card p,.decision-card li,.score-copy p,.analysis-side-card p,.alert-head-main p,.recommendation p,.alert-detail span{font-size:11.5px;line-height:1.95;letter-spacing:.1px}
+.record-content h3{font-size:13.5px;line-height:1.75}
+.analysis-section h3,.alert-head-main h3,.decision-card h3,.analysis-side-card h3{font-size:13px}
+.chip,.tag,.demo-label{font-size:10px;letter-spacing:.1px}
+.record-meta,.source-meta,.alert-detail small,.detail-metrics small,.report-meta-grid small{font-size:10px}
+.source-host,.report-source,.report-subtitle,.field label,.field>span,.source-status,.source-meta{font-size:11px}
+.control,.field input,.field select,.field textarea,.filter-row select,.global-search input{font-size:12px}
+.empty-state strong{font-size:13.5px}
+.empty-state p{font-size:11.5px;line-height:1.85}
+.toast{font-size:12px}
+.entity-row{font-size:11px}
+.topic-bar-head,.topic-bar-head span:last-child{font-size:11.5px}
+.signal-copy strong,.activity-copy strong{font-size:11.5px}
+.signal-copy small,.activity-copy small{font-size:10px;line-height:1.6}
+.alert-head-main h3{line-height:1.6}
+.report-preview h1{line-height:1.5}
+.report-preview p,.report-preview li{font-size:11.5px;line-height:1.95}
