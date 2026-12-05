@@ -1228,3 +1228,139 @@ p { margin: 0 0 var(--paragraph-gap); }
   .report-layout { display: block !important; }
   .report-preview { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
 }
+
+/* ============================================================
+   COMPREHENSIVE FIXES — إصلاحات شاملة
+   ============================================================ */
+
+/* icon-button — الأيقونات الصغيرة داخل البطاقات */
+.icon-button {
+  width: 30px; height: 30px;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all .15s;
+  vertical-align: middle;
+}
+.icon-button svg { width: 14px; height: 14px; }
+.icon-button:hover { border-color: var(--accent-teal); color: var(--accent-teal); background: var(--accent-teal-dim); }
+
+/* Fix domain/needs cards accent-blue to use CSS var properly */
+.data-card strong { color: var(--text-primary) !important; }
+.data-card [style*="color:var(--accent-blue)"] { color: var(--accent-blue) !important; }
+
+/* Fix data-table rows hover */
+.data-table tr:hover td { background: rgba(14,210,200,0.04) !important; }
+.data-table th { color: var(--text-secondary) !important; background: rgba(255,255,255,0.03) !important; }
+
+/* Fix any remaining light backgrounds in panels */
+.panel { background: var(--bg-glass) !important; }
+.data-card { background: var(--bg-glass) !important; }
+
+/* Fix source-symbol icon background */
+.source-symbol {
+  background: rgba(14,210,200,0.08) !important;
+  border-color: rgba(14,210,200,0.2) !important;
+  color: var(--accent-teal) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Fix needs-list table rows */
+.needs-table td, .needs-table th { background: transparent !important; }
+
+/* Fix any white bg in inline styles from JS */
+[style*="background:#FEE"] {
+  background: rgba(248,113,113,0.12) !important;
+  color: var(--priority-high) !important;
+  border: 1px solid rgba(248,113,113,0.3) !important;
+  border-radius: 6px !important;
+}
+[style*="background:#FEF3C7"],
+[style*="background:#fef3c7"] {
+  background: rgba(251,176,64,0.12) !important;
+  color: #FBB040 !important;
+  border: 1px solid rgba(251,176,64,0.3) !important;
+}
+[style*="background:#EFF6FF"],
+[style*="background:#eff6ff"] {
+  background: rgba(56,189,248,0.1) !important;
+  color: var(--accent-blue) !important;
+}
+[style*="background:#F0FDF4"],
+[style*="background:#f0fdf4"] {
+  background: rgba(74,222,128,0.1) !important;
+  color: #4ADE80 !important;
+}
+[style*="background:#FEF2F2"],
+[style*="background:#fef2f2"] {
+  background: rgba(248,113,113,0.1) !important;
+  color: var(--priority-high) !important;
+}
+[style*="background:#FFFBEB"],
+[style*="background:#fffbeb"] {
+  background: rgba(251,176,64,0.1) !important;
+  color: #FBB040 !important;
+}
+
+/* Fix modal/dialog body light backgrounds */
+.dialog-body { background: var(--bg-surface) !important; }
+.dialog-header { background: rgba(15,22,41,0.95) !important; }
+
+/* Fix form inputs in dark mode */
+.field input, .field select, .field textarea {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+select option { background: var(--bg-surface) !important; color: var(--text-primary) !important; }
+
+/* KPI cards better contrast */
+.kpi-card {
+  background: linear-gradient(135deg, rgba(15,22,41,0.9), rgba(22,29,53,0.8)) !important;
+  border-color: rgba(99,131,183,0.2) !important;
+}
+
+/* Fix bottom nav dark */
+.bottom-nav {
+  background: rgba(7,9,26,0.97) !important;
+  border-top: 1px solid var(--border) !important;
+}
+.bottom-nav-item { color: var(--text-muted) !important; }
+.bottom-nav-item.active { color: var(--accent-teal) !important; }
+
+/* Fix breadcrumbs text */
+.breadcrumbs small { color: var(--accent-teal) !important; opacity: 0.7; }
+.breadcrumbs strong { color: var(--text-primary) !important; font-size: 14px !important; }
+
+/* Fix page heading */
+.page-heading h1 { color: var(--text-primary) !important; }
+.eyebrow { color: var(--accent-teal) !important; font-size: 11px !important; letter-spacing: 1.5px !important; }
+
+/* Fix sidebar section labels */
+.nav-section-header { font-size: 10px !important; letter-spacing: 1.5px !important; }
+
+/* Fix coverage bar labels */
+.coverage-pct { color: var(--text-secondary) !important; font-weight: 700 !important; font-size: 12px !important; }
+
+/* Fix chips and status badges */
+.chip { font-size: 12px !important; }
+
+/* Better panel heads */
+.panel-head h2, .panel-head h3 { font-size: 16px !important; color: var(--text-primary) !important; }
+.panel-kicker { font-size: 10px !important; letter-spacing: 1.5px !important; }
+
+/* Fix record cards */
+.record-content h3 { font-size: 14px !important; color: var(--text-primary) !important; }
+.record-meta { font-size: 11px !important; }
+
+/* Fix source description */
+.source-description { color: var(--text-secondary) !important; font-size: 13px !important; }
+.source-name-wrap h3 { font-size: 14px !important; }
+
+/* Fix alert cards */
+.alert-head-main h3 { font-size: 14px !important; }
+.alert-head-main p { font-size: 12px !important; color: var(--text-secondary) !important; }
