@@ -239,3 +239,51 @@ h1,h2,h3,h4{font-weight:700;line-height:1.45}
 .alert-head-main h3{line-height:1.6}
 .report-preview h1{line-height:1.5}
 .report-preview p,.report-preview li{font-size:11.5px;line-height:1.95}
+
+/* ============================================================
+   Navigation usability pass — mobile drawer + bottom tab bar
+   ============================================================ */
+.collapse-glyph{display:grid;place-items:center}
+.collapse-glyph.mobile-only{display:none}
+.sidebar-close{display:none;position:absolute;inset-block-start:calc(16px + env(safe-area-inset-top));inset-inline-end:14px;width:34px;height:34px;place-items:center;border:1px solid #2a4157;border-radius:10px;background:#12233a;color:#c2cfdb;z-index:2}
+.sidebar-close:hover{background:#1b2f45;color:#eef3f8}
+.crumb-home{border:0;background:none;padding:0;font:600 9.5px Manrope,sans-serif;letter-spacing:1.3px;color:#8a97a3;text-transform:uppercase;text-align:start;cursor:pointer;line-height:1.4}
+.crumb-home:hover{color:var(--cyan)}
+.crumb-home:focus-visible,.sidebar :focus-visible,.mobile-tabbar :focus-visible{outline-color:#eccf90}
+html.menu-open{overflow:hidden}
+.mobile-tabbar{display:none}
+
+@media(max-width:660px){
+  .collapse-glyph.desktop-only{display:none}
+  .collapse-glyph.mobile-only{display:grid}
+  .sidebar-close{display:grid}
+  .sidebar{overflow-y:auto;overscroll-behavior:contain;padding-block-start:calc(18px + env(safe-area-inset-top))}
+  .sidebar .nav-link{height:48px;min-height:48px}
+  .mobile-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0e1a28f2;border-top:1px solid #22384c;backdrop-filter:blur(16px);box-shadow:0 -8px 24px #020a1422}
+  .tab-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;padding:5px 2px;border:0;border-radius:11px;background:none;color:#93a7ba;font-size:10px;font-weight:600;line-height:1.2;transition:.16s}
+  .tab-btn .tab-icon{display:grid;place-items:center}
+  .tab-btn svg{width:21px;height:21px}
+  .tab-btn:hover{color:#eef3f8}
+  .tab-btn.active{color:#eccf90;background:linear-gradient(180deg,#c9a15a1c,#c9a15a05);box-shadow:inset 0 -2px #c9a15a}
+  .tab-btn .tab-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tab-btn .nav-count{position:absolute;inset-block-start:2px;inset-inline-start:calc(50% + 3px);min-width:16px;height:16px;padding-inline:4px;border-radius:6px;font-size:9px}
+  .page-wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+  .tab-btn{font-size:9px}
+  .tab-btn svg{width:19px;height:19px}
+}
+@media print{
+  .mobile-tabbar,.sidebar-close,.to-top,.scroll-progress{display:none!important}
+}
+
+/* ============================================================
+   Comfort pass — scroll progress, back-to-top, scroll memory
+   ============================================================ */
+.scroll-progress{position:fixed;inset-block-start:0;inset-inline-start:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 10px #48d9e555;pointer-events:none;transition:width .12s linear}
+.to-top{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;width:44px;height:44px;display:grid;place-items:center;border:1px solid #2b465a;border-radius:13px;background:#0f2334e6;color:#a7f3f4;backdrop-filter:blur(10px);box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s,border-color .18s,color .18s}
+.to-top svg{width:20px;height:20px}
+.to-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.to-top:hover{border-color:#3a7186;color:#d6feff}
+@media(max-width:660px){.to-top{inset-inline-end:14px;bottom:calc(80px + env(safe-area-inset-bottom));width:42px;height:42px}}
