@@ -1183,97 +1183,251 @@ function demoProgressHTML() {
 // OVERVIEW — لوحة القيادة
 // ============================================================
 function renderOverview() {
-  const kpis = computeKPIs();
-  const recentItems = [...state.items].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
-  const activeAlerts = state.alerts.filter(a=>a.status!=='resolved').slice(0,4);
-  const topicsData = {};
-  state.items.forEach(r=>{ topicsData[r.topic]=(topicsData[r.topic]||0)+1; });
-  const topicBars = Object.entries(topicsData).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([topic,count])=>{
-    const pct = Math.max(5,Math.round(count/state.items.length*100));
-    const name = {preservation:t('topicPreservation'),ai:t('topicAI'),metadata:t('topicMetadata'),continuity:t('kindContinuity')}[topic]||topic;
-    return `<div class="topic-row" data-topic-go="${esc(topic)}">
-      <div class="topic-bar-head"><span>${esc(name)}</span><span>${num(count)} · ${num(pct)}%</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+  // حساب الإحصاءات الحقيقية
+  const totalItems = state.items.length;
+  const activeSources = state.sources.filter(s => s.status === 'active').length;
+  const pendingItems = state.items.filter(i => i.status === 'new' || i.status === 'watching').length;
+  const newAlerts = state.alerts.filter(a => a.status === 'new').length;
+  const totalNeeds = state.needs.length;
+  const coveredNeeds = state.needs.filter(n => n.coverageStatus !== 'none').length;
+  const coverageRate = totalNeeds > 0 ? Math.round(coveredNeeds / totalNeeds * 100) : 0;
+
+  // توزيع الموضوعات
+  const domainCounts = {};
+  state.domains.forEach(d => { domainCounts[d.id] = 0; });
+  state.items.forEach(item => {
+    if (item.domainId && domainCounts[item.domainId] !== undefined) {
+      domainCounts[item.domainId]++;
+    }
+  });
+
+  // آخر 4 مواد
+  const latestItems = [...state.items]
+    .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 4);
+
+  // بناء صفوف الجدول
+  const itemRows = latestItems.map(item => {
+    const domain = state.domains.find(d => d.id === item.domainId);
+    const domainName = domain ? tl(domain.name) : '—';
+    const statusChip = {
+      'new': '<span class="chip status-new">جديدة</span>',
+      'watching': '<span class="chip status-watching">قيد الدراسة</span>',
+      'analyzing': '<span class="chip status-analyzing">تم تحليلها</span>',
+      'reviewed': '<span class="chip status-reviewed">تمت المعالجة</span>',
+    }[item.status] || `<span class="chip">${item.status}</span>`;
+
+    return `<tr>
+      <td style="max-width:300px">
+        <div style="font-weight:600;font-size:13px;color:var(--text-primary);line-height:1.5">${esc(tl(item.title))}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${esc(nameOf(state.sources.find(s=>s.id===item.sourceId)||{name:{ar:'—'}}))} · ${new Date(item.createdAt).toLocaleDateString('ar-SA')}</div>
+      </td>
+      <td><span class="tag" style="background:${domain?.color||'var(--accent-teal-dim)'}22;color:${domain?.color||'var(--accent-teal)'};border-color:${domain?.color||'var(--accent-teal)'}44">${domainName}</span></td>
+      <td style="font-weight:700;color:var(--accent-teal);text-align:center">${item.priority || 85}%</td>
+      <td>${statusChip}</td>
+      <td>
+        <button class="quiet-button" style="min-height:28px;font-size:11px" data-action="view-item" data-id="${esc(item.id)}">التفاصيل</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // بناء مخطط التوزيع
+  const topicBars = state.domains.map(d => {
+    const count = domainCounts[d.id] || 0;
+    const pct = totalItems > 0 ? Math.round(count / totalItems * 100) : 0;
+    return `<div class="topic-row" data-action="filter-domain" data-id="${esc(d.id)}">
+      <div class="topic-bar-head">
+        <span>${esc(tl(d.name))}</span>
+        <span>${count} مواد · ${pct}%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${d.color}"></div>
+      </div>
     </div>`;
   }).join('');
 
-  const coverageRate = kpis.coverageRate;
-  const cycleItems = [
-    {id:'needs-list',label:t('navNeedsList'),n:state.needs.length},
-    {id:'sources',label:t('navSourcesList'),n:state.sources.filter(s=>s.status==='active').length},
-    {id:'records',label:t('navRecords'),n:state.items.length},
-    {id:'analysis',label:t('navAnalysis'),n:Object.keys(state.analyses).length},
-    {id:'alerts',label:t('navAlertsList'),n:state.alerts.length},
-    {id:'reports',label:t('navReports'),n:state.reports.length}
-  ];
+  const today = new Date().toLocaleDateString('ar-SA', {year:'numeric', month:'long', day:'numeric'});
 
   return `
   <div class="page-heading">
     <div>
-      <span class="eyebrow">${esc(t('appName'))}</span>
+      <span class="eyebrow">مِرْصَاد · نموذج تجريبي</span>
       <h1>${esc(t('overviewTitle'))}</h1>
-      <p>${esc(t('overviewSub'))}</p>
+      <p>${esc(t('overviewSub'))} · <strong>${today}</strong></p>
     </div>
     <div class="heading-actions">
-      <button class="quiet-button" type="button" data-action="reset-data">${icon('refresh')} ${esc(t('resetData'))}</button>
-      <button class="primary-button" type="button" data-action="start-demo">${icon('play')} ${esc(t('startDemo'))}</button>
+      <button class="primary-button" data-action="start-demo">${icon('play')} ${esc(t('startDemo'))}</button>
     </div>
   </div>
 
-  <div class="stats-grid">
-    <div class="kpi-card"><div class="kpi-label">${esc(t('kpiItems'))}</div><div class="kpi-value">${num(kpis.totalItems)}</div><div class="kpi-note">${esc(t('kpiSources'))}: ${num(kpis.activeSources)}</div></div>
-    <div class="kpi-card amber-kpi"><div class="kpi-label">${esc(t('kpiPending'))}</div><div class="kpi-value">${num(reviewQueueItems().length)}</div><div class="kpi-note">${esc(t('kpiAnalysisRate'))}: ${num(kpis.analysisRate)}%</div></div>
-    <div class="kpi-card alert-kpi"><div class="kpi-label">${esc(t('kpiAlerts'))}</div><div class="kpi-value">${num(unreadAlerts())}</div><div class="kpi-note">${esc(t('kpiNeeds'))}: ${num(state.needs.length)}</div></div>
-    <div class="kpi-card blue-kpi"><div class="kpi-label">${esc(t('kpiCoverage'))}</div><div class="kpi-value">${num(coverageRate)}%</div><div class="kpi-note">${esc(t('kpiReports'))}: ${num(state.reports.length)}</div></div>
+  <div class="demo-notice">
+    <span class="demo-dot"></span>
+    <span>${esc(t('demoDisclaimer'))}</span>
   </div>
 
-  <div class="overview-grid">
+  <!-- KPI Cards - 6 بطاقات -->
+  <div class="stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="kpi-card">
+      <div class="kpi-label">${esc(t('kpiItems'))}</div>
+      <div class="kpi-value">${num(totalItems)}</div>
+      <div class="kpi-note">من ${activeSources} مصادر موثوقة</div>
+    </div>
+    <div class="kpi-card blue-kpi">
+      <div class="kpi-label">${esc(t('kpiSources'))}</div>
+      <div class="kpi-value">${num(activeSources)}</div>
+      <div class="kpi-note">آخر تحقق: ${new Date().toLocaleDateString('ar-SA', {month:'long', day:'numeric'})}</div>
+    </div>
+    <div class="kpi-card amber-kpi">
+      <div class="kpi-label">${esc(t('kpiPending'))}</div>
+      <div class="kpi-value">${num(pendingItems)}</div>
+      <div class="kpi-note">مواد تحتاج إلى المعالجة</div>
+    </div>
+    <div class="kpi-card alert-kpi">
+      <div class="kpi-label">${esc(t('kpiAlerts'))}</div>
+      <div class="kpi-value">${num(newAlerts)}</div>
+      <div class="kpi-note">مستجدات تستحق الانتباه</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${esc(t('kpiNeeds'))}</div>
+      <div class="kpi-value">${num(totalNeeds)}</div>
+      <div class="kpi-note">من ${totalNeeds} جهات مؤسسية</div>
+    </div>
+    <div class="kpi-card blue-kpi">
+      <div class="kpi-label">${esc(t('kpiCoverage'))}</div>
+      <div class="kpi-value">${coverageRate}%</div>
+      <div class="kpi-note">لكل حاجة مادة مرتبطة</div>
+    </div>
+  </div>
+
+  <!-- صف رئيسي: مخطط التوزيع + التنبيهات -->
+  <div class="overview-grid" style="margin-bottom:16px">
     <div class="panel">
       <div class="panel-head">
-        <div><span class="panel-kicker">${esc(t('topicDistribution'))}</span><h2>${esc(t('lastItems'))}</h2></div>
-        <button class="quiet-button" type="button" data-nav="records" style="font-size:11px">${esc(t('view'))} ←</button>
+        <div>
+          <span class="panel-kicker">توزيع</span>
+          <h2>توزيع الموضوعات المرصودة</h2>
+          <p>توزيع المواد حسب مجال المتابعة</p>
+        </div>
       </div>
-      ${topicBars || `<div class="empty-state"><p>${esc(t('noSignal'))}</p></div>`}
+      <div class="topic-bars">${topicBars || '<div class="empty-state"><p>' + esc(t('noSignal')) + '</p></div>'}</div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div><span class="panel-kicker">${esc(t('appName'))}</span><h2>${esc(t('activeAlerts'))}</h2></div></div>
-      ${activeAlerts.length ? activeAlerts.map(a=>`
-        <div class="activity-item">
-          <span class="activity-marker${a.priority==='medium'?' amber':a.priority==='high'?' red':''}"></span>
-          <div class="activity-copy">
-            <strong>${esc(tl(a.title))}</strong>
-            <small>${esc(formatDate(a.createdAt))}</small>
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">تنبيهات</span>
+          <h2>${esc(t('activeAlerts'))}</h2>
+          <p>أولوية المتابعة اليوم</p>
+        </div>
+        <button class="quiet-button" style="font-size:11px" data-nav="alerts">جميع التنبيهات</button>
+      </div>
+      <div class="alert-grid">
+        ${state.alerts.filter(a=>a.status!=='resolved').slice(0,2).map(a=>`
+          <div class="alert-card ${a.priority==='medium'?'medium':''}">
+            <div class="alert-head">
+              <div class="alert-priority">${a.priority==='high'?'ع':a.priority==='medium'?'م':'م'}</div>
+              <div class="alert-head-main">
+                <h3>${esc(tl(a.title))}</h3>
+                <p>${new Date(a.createdAt).toLocaleDateString('ar-SA', {year:'numeric',month:'long',day:'numeric'})} · ${a.priority==='high'?'عالية':'متوسطة'}</p>
+              </div>
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end">
+              <button class="quiet-button" style="font-size:11px;min-height:28px" data-action="mark-alert-read" data-id="${esc(a.id)}">تعليم كمقروء</button>
+            </div>
           </div>
-        </div>`).join('') : `<div class="empty-state"><p>لا توجد تنبيهات نشطة</p></div>`}
+        `).join('') || '<div class="empty-state"><p>لا توجد تنبيهات نشطة</p></div>'}
+      </div>
     </div>
   </div>
 
+  <!-- جدول أحدث المواد -->
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head">
+      <div>
+        <span class="panel-kicker">مواد</span>
+        <h2>${esc(t('lastItems'))}</h2>
+        <p>مواد مقترحة للمعالجة والمتابعة</p>
+      </div>
+      <button class="quiet-button" style="font-size:11px" data-nav="records">عرض جميع المواد</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>المادة</th>
+            <th>الموضوع</th>
+            <th style="text-align:center">الملاءمة</th>
+            <th>الحالة</th>
+            <th style="width:80px"></th>
+          </tr>
+        </thead>
+        <tbody>${itemRows || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">لا توجد مواد</td></tr>'}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- إجراءات سريعة + حالة مساحة العمل -->
   <div class="dashboard-lower">
     <div class="panel">
-      <div class="panel-head"><div><span class="panel-kicker">${esc(t('kpiItems'))}</span><h2>${esc(t('lastItems'))}</h2></div><button class="quiet-button" type="button" data-nav="records" style="font-size:11px">${esc(t('view'))} ←</button></div>
-      <div class="signal-list">
-        ${recentItems.map(r=>{
-          const src = sourceOf(r.sourceId);
-          const scoreClass = r.priority>=80?'':' medium';
-          return `<div class="signal-card">
-            <div class="signal-score${scoreClass}">${num(r.priority)}</div>
-            <div class="signal-copy">
-              <strong>${esc(titleOf(r))}</strong>
-              <small>${esc(nameOf(src))} · ${esc(formatDate(r.createdAt))}</small>
-            </div>
-            <button class="text-action" type="button" data-open-item="${esc(r.id)}">${esc(t('details'))}</button>
-          </div>`;
-        }).join('')}
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">تنقل</span>
+          <h2>${esc(t('quickActions'))}</h2>
+          <p>ابدأ الخطوة التالية في دورة العمل</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        ${[
+          {nav:'needs-list',ic:'target',label:'الاحتياجات'},
+          {nav:'sources',ic:'building',label:'المصادر'},
+          {nav:'records',ic:'inbox',label:'المواد المرصودة'},
+          {nav:'analysis',ic:'analysis',label:'التحليل والتلخيص'},
+          {nav:'reports',ic:'report',label:'التقارير'},
+          {nav:'effectiveness',ic:'spark',label:'قياس الأثر'}
+        ].map(a=>`
+          <button class="data-card" style="text-align:center;cursor:pointer;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg-glass)" data-nav="${a.nav}" type="button">
+            <span style="color:var(--accent-teal);opacity:.9">${icon(a.ic)}</span>
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">${a.label}</span>
+          </button>
+        `).join('')}
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div><span class="panel-kicker">${esc(t('appName'))}</span><h2>${esc(t('quickActions'))}</h2></div></div>
-      <div style="display:grid;gap:8px">
-        ${cycleItems.map(c=>`
-          <button class="quiet-button" type="button" data-nav="${esc(c.id)}" style="justify-content:space-between">
-            <span>${esc(c.label)}</span>
-            <span style="font-weight:700;color:var(--accent-teal)">${num(c.n)}</span>
-          </button>`).join('')}
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">الحالة</span>
+          <h2>حالة مساحة العمل</h2>
+          <p>ملخص الحالة التشغيلية</p>
+        </div>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-marker"></div>
+          <div class="activity-copy">
+            <strong>بيانات محلية</strong>
+            <small>آخر تحديث تجريبي: اليوم</small>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-marker amber"></div>
+          <div class="activity-copy">
+            <strong>دورة اليقظة نشطة</strong>
+            <small>${pendingItems} مراحل بانتظار التقدم</small>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-marker ${newAlerts > 0 ? 'red' : ''}"></div>
+          <div class="activity-copy">
+            <strong>${newAlerts > 0 ? newAlerts + ' تنبيهات جديدة تستحق الانتباه' : 'لا توجد تنبيهات عاجلة'}</strong>
+            <small>${state.reports.length} تقارير منشأة</small>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-marker"></div>
+          <div class="activity-copy">
+            <strong>معدل التغطية ${coverageRate}%</strong>
+            <small>${coveredNeeds} من ${totalNeeds} احتياجات مغطاة</small>
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
@@ -2722,6 +2876,17 @@ function attachPageEvents() {
     if (btn.dataset.action==='stop-demo') { if(state.demo) state.demo.running=false; state.demo=null; save(); render(); return; }
     if (btn.dataset.action==='reset-data') { resetData(); return; }
     if (btn.dataset.action==='export-data') { exportJson(); return; }
+    if (btn.dataset.action==='view-item') { openItemDetail(btn.dataset.id); return; }
+    if (btn.dataset.action==='mark-alert-read') {
+      const al = state.alerts.find(a => a.id === btn.dataset.id);
+      if (al) { al.status = 'investigating'; save(); render(); }
+      return;
+    }
+    if (btn.dataset.action==='filter-domain') {
+      state.filters.domainId = btn.dataset.id;
+      setPage('records');
+      return;
+    }
   });
 
   // Filter inputs

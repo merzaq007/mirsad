@@ -1364,3 +1364,24 @@ select option { background: var(--bg-surface) !important; color: var(--text-prim
 /* Fix alert cards */
 .alert-head-main h3 { font-size: 14px !important; }
 .alert-head-main p { font-size: 12px !important; color: var(--text-secondary) !important; }
+
+/* ============================================================
+   DASHBOARD REDESIGN — Quick Action Cards & Topic Bars
+   ============================================================ */
+
+/* Quick Action Cards hover */
+.panel [data-nav]:hover {
+  border-color: var(--accent-teal) !important;
+  box-shadow: var(--shadow-glow) !important;
+  transform: translateY(-2px);
+  transition: all .2s;
+}
+
+/* Stats grid 3 cols override */
+.stats-grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+/* Topic bar spacing */
+.topic-bars { display: grid; gap: 10px; }
+.topic-row { padding: 4px 0; cursor: pointer; }
+.topic-row:hover .bar-fill { opacity: 0.85; }
+.topic-bar-head { margin-bottom: 5px; font-size: 13px; }
