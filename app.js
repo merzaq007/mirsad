@@ -742,7 +742,7 @@ function makeSeed() {
   ];
 
   return {
-    version:4,
+    version:5,
     language:'ar',
     page:'overview',
     subPage:null,
@@ -768,7 +768,7 @@ function makeSeed() {
 // ============================================================
 // STATE — مخزن الحالة
 // ============================================================
-const STATE_KEY = 'mirsad_v4';
+const STATE_KEY = 'mirsad_v5';
 let state = {};
 
 function loadState() {
@@ -776,7 +776,7 @@ function loadState() {
     const raw = localStorage.getItem(STATE_KEY);
     if (!raw) { state = makeSeed(); return; }
     const parsed = JSON.parse(raw);
-    if (!parsed || parsed.version !== 4) { state = makeSeed(); return; }
+    if (!parsed || parsed.version !== 5) { state = makeSeed(); return; }
     state = parsed;
   } catch(e) { state = makeSeed(); }
 }
