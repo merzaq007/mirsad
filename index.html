@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#174a5b" />
+  <meta name="description" content="مِرْصَاد — منصة عربية لإدارة اليقظة المعلوماتية في المكتبات ومؤسسات الأرشيف." />
+  <title>مِرْصَاد — مركز متابعة الاحتياجات المعلوماتية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#dashboard" aria-label="مِرْصَاد — لوحة القيادة">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><b>مِرْصَاد</b><small>اليقظة تبدأ باحتياج</small></span>
+      </a>
+      <div class="workspace-label">مساحة العمل</div>
+      <nav id="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span><span>لوحة القيادة</span></button>
+        <button class="nav-link" data-page="needs"><span class="nav-icon">⌕</span><span>الاحتياجات المعلوماتية</span><em>08</em></button>
+        <button class="nav-link" data-page="domains"><span class="nav-icon">◈</span><span>مجالات اليقظة</span></button>
+        <button class="nav-link" data-page="sources"><span class="nav-icon">▤</span><span>مصادر المعلومات</span></button>
+        <button class="nav-link" data-page="materials"><span class="nav-icon">▧</span><span>المواد المرصودة</span><em class="nav-count">126</em></button>
+        <button class="nav-link" data-page="analysis"><span class="nav-icon">⌁</span><span>الانتقاء والتحليل</span></button>
+        <button class="nav-link" data-page="alerts"><span class="nav-icon">♧</span><span>التنبيهات والمستجدات</span><em class="nav-dot"></em></button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span><span>التقارير المعلوماتية</span></button>
+        <button class="nav-link" data-page="evaluation"><span class="nav-icon">◉</span><span>تقييم اليقظة</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="cycle-mini"><span class="cycle-mini-icon">↻</span><div><b>دورة اليقظة</b><small>7 مراحل مترابطة</small></div><span class="arrow-mini">‹</span></div>
+        <div class="profile"><div class="avatar">م</div><div><b>مساحة المكتبة</b><small>نموذج تجريبي</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumbs"><span>مِرْصَاد</span><b>/</b><strong id="breadcrumb-current">لوحة القيادة</strong></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="ابحث في المواد والاحتياجات..." aria-label="بحث شامل" /><kbd>⌘ K</kbd></label>
+          <button class="icon-button bell-button" id="bell-button" aria-label="التنبيهات">♧<i></i></button>
+          <div class="top-avatar" title="مساحة المكتبة">م</div>
+        </div>
+      </header>
+
+      <div class="demo-ribbon"><span class="demo-spark">✳</span><span><b>نموذج توضيحي</b> — الأرقام والمواد المعروضة أمثلة افتراضية وليست بيانات فعلية.</span><button id="dismiss-ribbon" aria-label="إخفاء التنبيه">×</button></div>
+
+      <div id="page-content" class="page-content"></div>
+      <footer class="footer"><span>مِرْصَاد <span class="footer-sep">·</span> منصة اليقظة المعلوماتية</span><span>واجهة تجريبية <i></i> البيانات غير فعلية</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
