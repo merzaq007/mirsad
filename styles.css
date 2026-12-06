@@ -340,3 +340,21 @@ html.menu-open{overflow:hidden}
 .to-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .to-top:hover{border-color:#3a7186;color:#d6feff}
 @media(max-width:660px){.to-top{inset-inline-end:14px;bottom:calc(80px + env(safe-area-inset-bottom));width:42px;height:42px}}
+
+@media(max-width:660px){
+  html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
+  html{overflow-x:clip}
+  .mobile-backdrop.active{position:fixed;inset:0;z-index:40;background:rgba(2,8,17,.72);touch-action:none}
+  .sidebar.mobile-open{width:100vw;z-index:41}
+  .is-collapsed .main-column{margin-inline-start:0}
+  .is-collapsed .sidebar.mobile-open{width:100vw;padding-inline:16px}
+  .is-collapsed .sidebar.mobile-open .brand-copy,
+  .is-collapsed .sidebar.mobile-open .nav-label,
+  .is-collapsed .sidebar.mobile-open .profile-copy{display:flex}
+  .is-collapsed .sidebar.mobile-open .side-kicker{display:block}
+  .is-collapsed .sidebar.mobile-open .nav-count{display:grid}
+  .is-collapsed .sidebar.mobile-open .side-note{display:block}
+  .is-collapsed .sidebar.mobile-open .brand{padding-inline:8px}
+  .is-collapsed .sidebar.mobile-open .nav-link{justify-content:flex-start;padding-inline:11px}
+  .is-collapsed .sidebar.mobile-open .profile-block{justify-content:flex-start}
+}
