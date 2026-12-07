@@ -358,3 +358,24 @@ html.menu-open{overflow:hidden}
   .is-collapsed .sidebar.mobile-open .nav-link{justify-content:flex-start;padding-inline:11px}
   .is-collapsed .sidebar.mobile-open .profile-block{justify-content:flex-start}
 }
+
+/* ============================================================
+   Arabic (RTL) typography fix
+   Reset letter-spacing & text-transform so Arabic letters
+   stay connected (cursive). These values are meant for Latin.
+   ============================================================ */
+html[dir="rtl"],
+html[dir="rtl"] *{
+  letter-spacing:normal !important;
+}
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .panel-kicker,
+html[dir="rtl"] .side-kicker,
+html[dir="rtl"] .legend-title,
+html[dir="rtl"] .crumb-home,
+html[dir="rtl"] .breadcrumbs small,
+html[dir="rtl"] .brand-copy strong,
+html[dir="rtl"] .side-note-mark,
+html[dir="rtl"] .report-brand{
+  text-transform:none;
+}
