@@ -307,6 +307,8 @@ html.menu-open{overflow:hidden}
 .mobile-tabbar{display:none}
 
 @media(max-width:660px),(pointer:coarse) and (hover:none){
+  /* Prevent Android auto-zoom by keeping form controls at 16px */
+  input,select,textarea{font-size:16px!important}
   .collapse-glyph.desktop-only{display:none}
   .collapse-glyph.mobile-only{display:grid}
   .sidebar-close{display:grid}
