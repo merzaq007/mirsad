@@ -305,6 +305,8 @@ h1,h2,h3,h4{font-weight:700;line-height:1.45}
 .crumb-home:focus-visible,.sidebar :focus-visible,.mobile-tabbar :focus-visible{outline-color:#eccf90}
 html.menu-open{overflow:hidden}
 .mobile-tabbar{display:none}
+/* إبقاء توقيع «تصميم وتطوير» ورابط الفيسبوك ظاهرين متى فُتح الشريط الجانبي على الهاتف */
+.sidebar.mobile-open .profile-copy{display:flex}
 
 @media(max-width:660px),(pointer:coarse) and (hover:none){
   /* ===== Prevent Android auto-zoom ===== */
@@ -333,6 +335,10 @@ html.menu-open{overflow:hidden}
   .sidebar.mobile-open{transform:translateX(0);visibility:visible}
   .sidebar-close{display:grid}
   .sidebar .nav-link{height:48px;min-height:48px}
+  /* ===== توقيع أسفل الشريط: تصميم وتطوير + أيقونة الفيسبوك ===== */
+  .sidebar .side-spacer{flex:1}
+  .sidebar .profile-block{display:flex;justify-content:center;flex-shrink:0;margin-top:8px;padding:12px 7px calc(6px + env(safe-area-inset-bottom))}
+  .sidebar .profile-copy{display:flex}
   .mobile-backdrop.active{position:fixed;inset:0;z-index:40;background:rgba(2,8,17,.7);touch-action:none}
 
   /* ===== Bottom navigation bar ===== */
