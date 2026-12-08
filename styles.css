@@ -331,13 +331,13 @@ html.menu-open{overflow:hidden}
   .demo-button span{display:none}
 
   /* ===== Sidebar drawer ===== */
-  .sidebar{position:fixed;inset-block:0;inset-inline-end:0;width:min(82vw,300px);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s;z-index:45;box-shadow:-4px 0 24px #0006;overflow-y:auto;overscroll-behavior:contain;padding-block-start:calc(16px + env(safe-area-inset-top))}
+  .sidebar{position:fixed;inset-block:0;inset-inline-end:0;width:min(82vw,300px);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s;z-index:45;box-shadow:-4px 0 24px #0006;overflow-y:auto;overscroll-behavior:contain;padding-block-start:calc(16px + env(safe-area-inset-top));padding-block-end:calc(66px + env(safe-area-inset-bottom))}
   .sidebar.mobile-open{transform:translateX(0);visibility:visible}
   .sidebar-close{display:grid}
   .sidebar .nav-link{height:48px;min-height:48px}
   /* ===== توقيع أسفل الشريط: تصميم وتطوير + أيقونة الفيسبوك ===== */
   .sidebar .side-spacer{flex:1}
-  .sidebar .profile-block{display:flex;justify-content:center;flex-shrink:0;margin-top:8px;padding:12px 7px calc(6px + env(safe-area-inset-bottom))}
+  .sidebar .profile-block{display:flex;justify-content:center;flex-shrink:0;margin-top:8px;padding:12px 7px 6px}
   .sidebar .profile-copy{display:flex}
   .mobile-backdrop.active{position:fixed;inset:0;z-index:40;background:rgba(2,8,17,.7);touch-action:none}
 
